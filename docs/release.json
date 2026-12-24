@@ -1,14 +1,14 @@
 {
-    "tag_name":  "v3.1.0",
+    "tag_name":  "v3.2.0",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66340536
+                       "size":  66344992
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  1232601
+                       "size":  1243353
                    }
                ],
-    "body":  "**New**\n- Get me more FPS: one button on the PC check that sets your games to their fastest settings, lifts a frame limit that sits below your screen\u0027s speed, and switches on what helps in Windows. Undo setup puts it all back.\n- What\u0027s new: this page. It opens once after an update, lists every version and has a button to GitHub.\n- The PC check also looks for background recording, games on the slow graphics chip, and recorders or overlays that are running.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n"
+    "body":  "**New**\n- A result card under Results \u003e Games: after \"Get me more FPS\" and a match, it shows your FPS before and after, measured in your own game. \"Copy as picture\" puts it on the clipboard.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n"
 }
