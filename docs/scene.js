@@ -3,66 +3,99 @@
 const calmly = matchMedia("(prefers-reduced-motion: reduce)");
 
 const RocketShape = (() => {
-  const SIDES = 8,
+  const SIDES = 48,
     TIP = 1.74,
     FIN_END = -0.3,
     NOZZLE = -0.13,
-    SHOULDER = 1.14;
+    SHOULDER = 1.16;
   const rgb = (r, g, b) => [r / 255, g / 255, b / 255];
-  const WHITE = rgb(244, 243, 240),
+  const WHITE = rgb(246, 245, 242),
     RED = rgb(255, 77, 46),
-    DARK = rgb(51, 54, 62),
-    RING = rgb(217, 218, 221),
-    GLASS = rgb(23, 25, 29),
-    CORE = rgb(255, 214, 178);
+    DARK = rgb(58, 61, 70),
+    RING = rgb(200, 203, 209),
+    GLASS = rgb(74, 160, 214),
+    SHINE = rgb(208, 238, 255),
+    CORE = rgb(255, 224, 160);
   const data = [];
 
-  function triangle(a, b, c, color, fire) {
+  // Without normals of its own a face is flat.
+  function triangle(points, normals, color, fire) {
+    const [a, b, c] = points;
     const u = b.map((v, i) => v - a[i]),
       w = c.map((v, i) => v - a[i]);
-    const n = [
+    const flat = [
       u[1] * w[2] - u[2] * w[1],
       u[2] * w[0] - u[0] * w[2],
       u[0] * w[1] - u[1] * w[0],
     ];
-    const long = Math.hypot(...n);
-    if (long < 1e-9) return; // At the tip two corners are the same.
-    for (const p of [a, b, c])
-      data.push(...p, ...n.map((v) => v / long), ...color, fire);
+    const long = Math.hypot(...flat);
+    if (long < 1e-9) return; // At a tip two corners are the same.
+    points.forEach((p, i) =>
+      data.push(...p, ...(normals ? normals[i] : flat.map((v) => v / long)), ...color, fire),
+    );
   }
-  function side(a, b, c, d, color, fire = 0) {
-    triangle(a, b, c, color, fire);
-    triangle(a, c, d, color, fire);
+  function side(p, color, fire = 0, n) {
+    for (const [i, j, k] of [[0, 1, 2], [0, 2, 3]])
+      triangle([p[i], p[j], p[k]], n && [n[i], n[j], n[k]], color, fire);
   }
-  // Takes an outline once around the upright axis.
-  function turned(outline, color, place = (p) => p, fire = 0) {
-    const at = ([x, y], i) => {
-      const angle = Math.PI / SIDES + (i * 2 * Math.PI) / SIDES;
-      return place([x * Math.sin(angle), y, x * Math.cos(angle)]);
+  // A smooth line through the given [radius, height] points.
+  function smooth(points, steps = 6) {
+    const out = [];
+    for (let i = 0; i + 1 < points.length; i++) {
+      const [a, b, c, d] = [points[i - 1] || points[i], points[i], points[i + 1], points[i + 2] || points[i + 1]];
+      for (let s = 0; s < steps; s++) {
+        const t = s / steps;
+        out.push(
+          [0, 1].map(
+            (k) =>
+              0.5 *
+              (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t),
+          ),
+        );
+      }
+    }
+    out.push(points.at(-1));
+    return out.map(([r, y]) => [Math.max(0, r), y]);
+  }
+  // Takes an outline once around the upright axis, shaded round.
+  function turned(outline, color, place = (p) => p, fire = 0, turn = (n) => n) {
+    const middle = outline.reduce((sum, p) => sum + p[1], 0) / outline.length;
+    const lean = outline.map((p, i) => {
+      const a = outline[Math.max(0, i - 1)],
+        b = outline[Math.min(outline.length - 1, i + 1)];
+      let out = b[1] - a[1],
+        up = a[0] - b[0];
+      // Away from the axis, or away from the middle where the outline runs flat.
+      if (out < -1e-9 || (Math.abs(out) <= 1e-9 && up * (p[1] - middle) < 0)) [out, up] = [-out, -up];
+      const long = Math.hypot(out, up) || 1;
+      return [out / long, up / long];
+    });
+    const at = (i, s) => {
+      const angle = (s * 2 * Math.PI) / SIDES,
+        [r, y] = outline[i],
+        [out, up] = lean[i];
+      return [
+        place([r * Math.sin(angle), y, r * Math.cos(angle)]),
+        turn([out * Math.sin(angle), up, out * Math.cos(angle)]),
+      ];
     };
     for (let i = 0; i + 1 < outline.length; i++)
-      for (let s = 0; s < SIDES; s++)
-        side(
-          at(outline[i], s),
-          at(outline[i], s + 1),
-          at(outline[i + 1], s + 1),
-          at(outline[i + 1], s),
-          color,
-          fire,
-        );
+      for (let s = 0; s < SIDES; s++) {
+        const four = [at(i, s), at(i, s + 1), at(i + 1, s + 1), at(i + 1, s)];
+        side(four.map((v) => v[0]), color, fire, four.map((v) => v[1]));
+      }
   }
   const curve = (from, over, to, t) =>
     from.map((v, i) => (1 - t) ** 2 * v + 2 * (1 - t) * t * over[i] + t * t * to[i]);
   function fin(angle, startsLower) {
-    const STEPS = 6,
-      INSIDE = 0.224,
-      start = startsLower ? -0.2 : 0,
-      end = [1.008, FIN_END];
+    const STEPS = 20,
+      INSIDE = 0.24,
+      start = startsLower ? -0.18 : 0;
     const steps = [...Array(STEPS + 1).keys()].map((i) => i / STEPS);
-    const upper = steps.map((t) => curve([0.37, 0.74 + start], [0.896, 0.52 + start], end, t));
-    const lower = steps.map((t) => curve([INSIDE, 0.06], [0.627, 0.1], end, t));
+    const upper = steps.map((t) => curve([0.4, 0.66 + start], [0.86, 0.5 + start], [0.9, -0.02], t));
+    const lower = steps.map((t) => curve([INSIDE, 0.04], [0.6, 0.12], [0.72, FIN_END], t));
     const at = ([x, y], s) => {
-      const half = ((s * 0.12) / 2) * (1 - (0.6 * (x - INSIDE)) / (end[0] - INSIDE));
+      const half = ((s * 0.11) / 2) * (1 - (0.5 * (x - INSIDE)) / (0.9 - INSIDE));
       return [
         x * Math.sin(angle) + half * Math.cos(angle),
         y,
@@ -71,31 +104,43 @@ const RocketShape = (() => {
     };
     for (let i = 0; i < STEPS; i++) {
       const [a, b, c, d] = [upper[i], upper[i + 1], lower[i + 1], lower[i]];
-      side(at(a, 1), at(d, 1), at(c, 1), at(b, 1), RED);
-      side(at(a, -1), at(b, -1), at(c, -1), at(d, -1), RED);
-      side(at(a, 1), at(b, 1), at(b, -1), at(a, -1), RED);
-      side(at(d, 1), at(d, -1), at(c, -1), at(c, 1), RED);
+      side([at(a, 1), at(d, 1), at(c, 1), at(b, 1)], RED);
+      side([at(a, -1), at(b, -1), at(c, -1), at(d, -1)], RED);
+      side([at(a, 1), at(b, 1), at(b, -1), at(a, -1)], RED);
+      side([at(d, 1), at(d, -1), at(c, -1), at(c, 1)], RED);
     }
+    // The blunt end of the fin.
+    side([at(upper[STEPS], 1), at(lower[STEPS], 1), at(lower[STEPS], -1), at(upper[STEPS], -1)], RED);
   }
 
-  turned([[0.302, 0], [0.437, 0.34], [0.47, 0.72], [0.398, SHOULDER]], WHITE);
-  turned([[0.398, SHOULDER], [0.258, 1.44], [0, TIP]], RED);
-  turned([[0, -0.02], [0.263, -0.02], [0.297, NOZZLE], [0, NOZZLE]], DARK);
+  const hull = smooth([[0.29, 0], [0.41, 0.24], [0.47, 0.6], [0.455, 0.92], [0.385, SHOULDER]], 8);
+  turned(hull, WHITE);
+  turned(smooth([[0.385, SHOULDER], [0.3, 1.38], [0.17, 1.6], [0.07, 1.71], [0, TIP]], 6), RED);
+  // Two trims, a hair above the hull.
+  turned([[0.392, SHOULDER - 0.035], [0.394, SHOULDER], [0.386, SHOULDER + 0.015]], RING);
+  turned([[0.335, 0.075], [0.375, 0.15]], RED);
+  turned([[0, -0.01], [0.27, -0.01], [0.29, 0.01]], DARK);
+  turned([[0.25, 0], [0.3, NOZZLE]], DARK);
+  turned([[0.3, NOZZLE], [0, NOZZLE]], DARK);
   fin(0, true); // Stays clear of the window.
   fin((2 * Math.PI) / 3, false);
   fin((-2 * Math.PI) / 3, false);
-  const lean = (83 * Math.PI) / 180;
-  const onHull = ([x, y, z]) => [
+  // The round window, set on the front.
+  const lean = (84 * Math.PI) / 180;
+  const roll = ([x, y, z]) => [
     x,
-    y * Math.cos(lean) - z * Math.sin(lean) + 0.93,
-    y * Math.sin(lean) + z * Math.cos(lean) + 0.37,
+    y * Math.cos(lean) - z * Math.sin(lean),
+    y * Math.sin(lean) + z * Math.cos(lean),
   ];
-  turned([[0.14, 0], [0.14, 0.09], [0.213, 0.09], [0.235, 0]], RING, onHull);
-  turned([[0.157, 0.05], [0, 0.055]], GLASS, onHull);
+  const onHull = (p) => roll(p).map((v, i) => v + [0, 0.83, 0.43][i]);
+  turned(smooth([[0.235, -0.04], [0.245, 0.04], [0.215, 0.085], [0.18, 0.075], [0.17, 0.03]], 4), RING, onHull, 0, roll);
+  turned(smooth([[0.172, 0.04], [0.13, 0.085], [0.07, 0.105], [0, 0.11]], 5), GLASS, onHull, 0, roll);
+  const glint = (p) => onHull([p[0] - 0.062, p[1], p[2] - 0.062]);
+  turned([[0.038, 0.112], [0, 0.118]], SHINE, glint, 0, roll);
   const body = data.length / 10;
   const below = ([x, y, z]) => [x, y + NOZZLE, z];
-  turned([[0.213, 0], [0.252, -0.15], [0.168, -0.36], [0, -0.66]], RED, below, 1);
-  turned([[0.112, 0], [0.14, -0.1], [0.09, -0.24], [0, -0.42]], CORE, below, 1);
+  turned(smooth([[0.22, 0], [0.265, -0.13], [0.19, -0.34], [0.08, -0.52], [0, -0.68]], 5), RED, below, 1);
+  turned(smooth([[0.13, 0], [0.155, -0.1], [0.085, -0.27], [0, -0.44]], 5), CORE, below, 1);
   return { data: new Float32Array(data), body, all: data.length / 10, NOZZLE, MIDDLE: 0.72, FIN_END };
 })();
 
@@ -128,12 +173,13 @@ void main() {
     return;
   }
   vec3 n = normalize(vn);
-  if (n.z < 0.) n = -n;
+  if (n.z < -.25) n = -n;
   float key = max(dot(n, normalize(vec3(-.5, .75, .62))), 0.);
   float back = max(dot(n, normalize(vec3(.9, .1, .25))), 0.);
   float fire = max(dot(n, normalize(vec3(-.25, -1., .2))), 0.) * min(burn, 1.6);
   float shine = pow(max(dot(n, normalize(vec3(-.28, .42, .86))), 0.), 26.);
-  vec3 color = vc * (.3 + key * .74 + back * .16) + vec3(1., .3, .12) * fire * .36 * (.35 + vc) + shine * .16;
+  float rim = pow(1. - clamp(n.z, 0., 1.), 3.);
+  vec3 color = vc * (.34 + key * .7 + back * .16) + rim * .1 + vec3(1., .3, .12) * fire * .36 * (.35 + vc) + shine * .16;
   gl_FragColor = vec4(color, 1.);
 }`;
 // Round lights: the shine around the fire, and sparks.
