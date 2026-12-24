@@ -1,0 +1,14 @@
+{
+    "tag_name":  "v3.0.2",
+    "assets":  [
+                   {
+                       "name":  "UltraRocket.exe",
+                       "size":  66331032
+                   },
+                   {
+                       "name":  "UltraRocket-small.exe",
+                       "size":  1206489
+                   }
+               ],
+    "body":  "**Fixed**\n- **Updates really come by themselves now.** With something like Roblox Studio open, or Boost left on, the app never looked for one. Now it looks every few hours, and never while you play.\n- Updates also work when Windows Security has blocked or removed an older version.\n\n**New**\n- Open UltraRocket from the tray when an update is ready, and it opens as the new version.\n- \"Check now\" under Settings \u003e App, with a line that says what came of it.\n\n**Better**\n- A real 3D rocket as the icon, the logo and in the opening (new since 3.0.1).\n\n**Does your GameBoost or UltraRocket not update?** Download `UltraRocket.exe` once and open it. Your settings and history come along.\n\n**Which file?**\n- `UltraRocket.exe` works on every Windows 10 and 11 PC. Take this one if you are not sure.\n- `UltraRocket-small.exe` is much smaller, but needs the .NET 8 Desktop Runtime.\n"
+}

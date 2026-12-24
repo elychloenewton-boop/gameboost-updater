@@ -6,6 +6,8 @@ For Windows 10 and 11. Free, no account, no ads. It used to be called GameBoost.
 
 ### [Download UltraRocket](https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket.exe)
 
+[See the website](https://elychloenewton-boop.github.io/gameboost-updater/)
+
 ![The Play page with your games](pictures/play.jpg)
 
 ## What it does
