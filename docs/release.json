@@ -1,17 +1,24 @@
 {
-    "tag_name":  "v3.6.0",
+    "tag_name":  "v3.7.0",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66534775
+                       "size":  66535133
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  1485017
+                       "size":  1486041
                    }
                ],
-    "body":  "**New**\r\n- An Account page under Settings: who you are signed in as, and your plan.\r\n- The sign-in screen shows what the app looks like.\r\n\r\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New**\r\n- A \"Join our Discord\" button on the sign-in screen and the Account page.\r\n\r\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "3.6.0",
+                      "lines":  [
+                                    "An Account page under Settings: who you are signed in as, and your plan.",
+                                    "The sign-in screen shows what the app looks like."
+                                ]
+                  },
                   {
                       "version":  "3.5.0",
                       "lines":  [
@@ -32,16 +39,6 @@
                       "lines":  [
                                     "No more switching things over while a game loads: when Boost starts by itself, it now waits a minute and a half after the game opens.",
                                     "Boost no longer clears memory or the internet address cache while a game is running."
-                                ]
-                  },
-                  {
-                      "version":  "3.3.1",
-                      "lines":  [
-                                    "A livelier opening: the rocket takes off with sparks, a ring across the floor and a shaking camera, snow falls if you have it on, and the window slides into place.",
-                                    "Updates open by themselves: once a new version is downloaded and you are not playing, it goes in and opens on \"What\u0027s new\".",
-                                    "Stutters that fix themselves: a program that keeps making a game stutter is slowed down by Boost from then on. Voice chat, music, recorders and anything Windows or anti-cheat needs are left alone. There is a switch under Results.",
-                                    "Screens with nothing to list yet now say so and tell you what to do.",
-                                    "The PC check no longer says \"Nothing to fix\" above things that have a button."
                                 ]
                   }
               ]

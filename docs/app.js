@@ -616,7 +616,7 @@ all(".reveal").forEach((el) => {
   el.classList.add("waiting");
   reveal.observe(el);
 });
-const links = all(".bar nav a"),
+const links = all('.bar nav a[href^="#"]'),
   places = links.map((link) => $(link.getAttribute("href")));
 const here = new IntersectionObserver(
   (entries) => entries.forEach((e) => links[places.indexOf(e.target)].toggleAttribute("aria-current", e.isIntersecting)),
