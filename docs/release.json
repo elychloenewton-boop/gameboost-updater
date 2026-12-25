@@ -1,17 +1,23 @@
 {
-    "tag_name":  "v3.7.0",
+    "tag_name":  "v3.8.0",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66535133
+                       "size":  66535960
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  1486041
+                       "size":  1487577
                    }
                ],
-    "body":  "**New**\r\n- A \"Join our Discord\" button on the sign-in screen and the Account page.\r\n\r\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New**\r\n- **What\u0027s new reads like a change list:** headings, points and the name of each change in bold.\r\n\r\n**Improved**\r\n- **Fuller notes:** the notes inside the app are shown, with the date from GitHub.\r\n\r\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "3.7.0",
+                      "lines":  [
+                                    "Join our Discord: a button on the sign-in screen and the Account page."
+                                ]
+                  },
                   {
                       "version":  "3.6.0",
                       "lines":  [
@@ -32,13 +38,6 @@
                       "lines":  [
                                     "Memory cleans itself: when it runs low and no game is running, unused memory is taken back from background apps. There is a switch under Health \u003e Memory.",
                                     "Show on Discord: friends can see that you are using UltraRocket and what you play. It is off until you turn it on under Settings \u003e App."
-                                ]
-                  },
-                  {
-                      "version":  "3.3.2",
-                      "lines":  [
-                                    "No more switching things over while a game loads: when Boost starts by itself, it now waits a minute and a half after the game opens.",
-                                    "Boost no longer clears memory or the internet address cache while a game is running."
                                 ]
                   }
               ]
