@@ -91,6 +91,25 @@ function newerFirst(a, b) {
   const [x, y] = [parts(a), parts(b)];
   return y[0] - x[0] || y[1] - x[1] || y[2] - x[2] || 0;
 }
+// The versions before the newest one, each folded shut.
+function history(older) {
+  $("#older").replaceChildren(
+    ...(Array.isArray(older) ? older : []).map((v) => {
+      const box = document.createElement("details"),
+        name = document.createElement("summary");
+      name.textContent = "Version " + v.version;
+      box.append(
+        name,
+        ...v.lines.map((t) => {
+          const p = document.createElement("p");
+          p.textContent = t;
+          return p;
+        }),
+      );
+      return box;
+    }),
+  );
+}
 // Without GitHub: the newest of what this browser saw last and release.json, which goes online with every version.
 async function known() {
   const found = [];
@@ -103,7 +122,11 @@ async function known() {
   } catch {}
   try {
     const response = await fetch("release.json", { cache: "no-cache" });
-    if (response.ok) add(await response.json());
+    if (response.ok) {
+      const r = await response.json();
+      add(r);
+      history(r.older);
+    }
   } catch {}
   return found.sort(newerFirst)[0] || null;
 }

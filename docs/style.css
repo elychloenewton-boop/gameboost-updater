@@ -1292,6 +1292,16 @@ footer {
   border: 0;
   padding-top: 0;
 }
+#older {
+  margin: 6px 0 14px;
+}
+#older details,
+#older details:last-child {
+  border-color: var(--line);
+}
+#older details p {
+  color: var(--soft);
+}
 .read {
   display: inline-flex;
   align-items: center;

@@ -10,5 +10,39 @@
                        "size":  1323225
                    }
                ],
-    "body":  "**Better**\n- A new rocket: smooth and round with a blue window, in the opening, the logo and the icons. It now matches the website.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n"
+    "body":  "**Better**\n- A new rocket: smooth and round with a blue window, in the opening, the logo and the icons. It now matches the website.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "older":  [
+                  {
+                      "version":  "3.2.0",
+                      "lines":  [
+                                    "A result card under Results \u003e Games: after \"Get me more FPS\" and a match, it shows your FPS before and after, measured in your own game. \"Copy as picture\" puts it on the clipboard."
+                                ]
+                  },
+                  {
+                      "version":  "3.1.0",
+                      "lines":  [
+                                    "Get me more FPS: one button on the PC check that sets your games to their fastest settings, lifts a frame limit that sits below your screen\u0027s speed, and switches on what helps in Windows. Undo setup puts it all back.",
+                                    "What\u0027s new: this page. It opens once after an update, lists every version and has a button to GitHub.",
+                                    "The PC check also looks for background recording, games on the slow graphics chip, and recorders or overlays that are running."
+                                ]
+                  },
+                  {
+                      "version":  "3.0.2",
+                      "lines":  [
+                                    "Updates really come by themselves now. With something like Roblox Studio open, or Boost left on, the app never looked for one. Now it looks every few hours, and never while you play.",
+                                    "Updates also work when Windows Security has blocked or removed an older version.",
+                                    "Open UltraRocket from the tray when an update is ready, and it opens as the new version.",
+                                    "\"Check now\" under Settings \u003e App, with a line that says what came of it.",
+                                    "A real 3D rocket as the icon, the logo and in the opening (new since 3.0.1).",
+                                    "Does your GameBoost or UltraRocket not update? Download UltraRocket.exe once and open it. Your settings and history come along."
+                                ]
+                  },
+                  {
+                      "version":  "3.0.1",
+                      "lines":  [
+                                    "A real rocket. The icon, the logo and the opening show a proper 3D rocket now, and it takes off with fire.",
+                                    "The icon in the tray is sharper. Its fins and engine turn red while Boost is on."
+                                ]
+                  }
+              ]
 }
