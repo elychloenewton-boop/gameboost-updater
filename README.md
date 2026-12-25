@@ -2,7 +2,7 @@
 
 **Gives your games more of your PC while you play, and puts everything back when you stop.**
 
-For Windows 10 and 11. Free, no account, no ads. It used to be called GameBoost.
+For Windows 10 and 11. Free, no ads; you sign in with Discord. It used to be called GameBoost.
 
 ### [Download UltraRocket](https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket.exe)
 
