@@ -1784,3 +1784,25 @@ html:has(#viewer[open]) {
     translate: none;
   }
 }
+
+/* Live download counts */
+#live {
+  margin-top: 28px;
+}
+#live p {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 6px 0;
+}
+#live p[hidden] {
+  display: none;
+}
+#live b {
+  min-width: 3ch;
+  font: 700 2.2rem/1.1 var(--display);
+  color: var(--live);
+}
+#live small {
+  opacity: 0.65;
+}

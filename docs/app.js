@@ -167,10 +167,38 @@ async function refresh() {
 known().then((r) => {
   if (r && !answered) display(r, "waiting");
 });
+// How often UltraRocket was downloaded. GitHub counts that itself; hidden when it does not answer.
+const isApp = (a) => /^(UltraRocket|GameBoost)(-small)?\.exe$/.test(a.name);
+const downloadsOf = (r) => r.assets.filter(isApp).reduce((sum, a) => sum + (Number(a.download_count) || 0), 0);
+async function count() {
+  if (document.hidden) return;
+  try {
+    const response = await fetch(api.replace("/latest", "?per_page=100"), {
+      cache: "no-store",
+      signal: AbortSignal.timeout(9500),
+    });
+    if (!response.ok) throw Error();
+    const releases = (await response.json()).filter((r) => !r.draft && !r.prerelease);
+    if (!releases.length) return;
+    $("#downloads").textContent = releases.reduce((sum, r) => sum + downloadsOf(r), 0).toLocaleString("en");
+    const newest = downloadsOf(releases[0]);
+    $("#newest").textContent = newest.toLocaleString("en");
+    $("#newest").parentElement.hidden = !newest; // Just out: nothing to show yet.
+    $("#versions").textContent = releases.length;
+    $("#live").hidden = false;
+  } catch {}
+}
 refresh();
-setInterval(refresh, 10 * 60 * 1000);
+count();
+setInterval(() => {
+  refresh();
+  count();
+}, 10 * 60 * 1000);
 document.addEventListener("visibilitychange", () => {
-  if (Date.now() - lastCheck > 60000) refresh();
+  if (Date.now() - lastCheck > 60000) {
+    refresh();
+    count();
+  }
 });
 
 // ---- Snow ----
