@@ -1,17 +1,24 @@
 {
-    "tag_name":  "v3.3.2",
+    "tag_name":  "v3.4.0",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66429424
+                       "size":  66434865
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  1337049
+                       "size":  1351385
                    }
                ],
-    "body":  "**Better**\n- No more switching things over while a game loads: when Boost starts by itself, it now waits a minute and a half after the game opens.\n- Boost no longer clears memory or the internet address cache while a game is running.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New**\n- Memory cleans itself: when it runs low and no game is running, unused memory is taken back from background apps. There is a switch under Health \u003e Memory.\n- Show on Discord: friends can see that you are using UltraRocket and what you play. It is off until you turn it on under Settings \u003e App.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "3.3.2",
+                      "lines":  [
+                                    "No more switching things over while a game loads: when Boost starts by itself, it now waits a minute and a half after the game opens.",
+                                    "Boost no longer clears memory or the internet address cache while a game is running."
+                                ]
+                  },
                   {
                       "version":  "3.3.1",
                       "lines":  [
@@ -32,14 +39,6 @@
                       "version":  "3.2.0",
                       "lines":  [
                                     "A result card under Results \u003e Games: after \"Get me more FPS\" and a match, it shows your FPS before and after, measured in your own game. \"Copy as picture\" puts it on the clipboard."
-                                ]
-                  },
-                  {
-                      "version":  "3.1.0",
-                      "lines":  [
-                                    "Get me more FPS: one button on the PC check that sets your games to their fastest settings, lifts a frame limit that sits below your screen\u0027s speed, and switches on what helps in Windows. Undo setup puts it all back.",
-                                    "What\u0027s new: this page. It opens once after an update, lists every version and has a button to GitHub.",
-                                    "The PC check also looks for background recording, games on the slow graphics chip, and recorders or overlays that are running."
                                 ]
                   }
               ]
