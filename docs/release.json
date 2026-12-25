@@ -1,17 +1,27 @@
 {
-    "tag_name":  "v3.3.1",
+    "tag_name":  "v3.3.2",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66429020
+                       "size":  66429424
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  1335513
+                       "size":  1337049
                    }
                ],
-    "body":  "**New**\n- A livelier opening: the rocket takes off with sparks, a ring across the floor and a shaking camera, snow falls if you have it on, and the window slides into place.\n- Updates open by themselves: once a new version is downloaded and you are not playing, it goes in and opens on \"What\u0027s new\".\n- Stutters that fix themselves: a program that keeps making a game stutter is slowed down by Boost from then on. Voice chat, music, recorders and anything Windows or anti-cheat needs are left alone. There is a switch under Results.\n\n**Better**\n- Screens with nothing to list yet now say so and tell you what to do.\n- The PC check no longer says \"Nothing to fix\" above things that have a button.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**Better**\n- No more switching things over while a game loads: when Boost starts by itself, it now waits a minute and a half after the game opens.\n- Boost no longer clears memory or the internet address cache while a game is running.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "3.3.1",
+                      "lines":  [
+                                    "A livelier opening: the rocket takes off with sparks, a ring across the floor and a shaking camera, snow falls if you have it on, and the window slides into place.",
+                                    "Updates open by themselves: once a new version is downloaded and you are not playing, it goes in and opens on \"What\u0027s new\".",
+                                    "Stutters that fix themselves: a program that keeps making a game stutter is slowed down by Boost from then on. Voice chat, music, recorders and anything Windows or anti-cheat needs are left alone. There is a switch under Results.",
+                                    "Screens with nothing to list yet now say so and tell you what to do.",
+                                    "The PC check no longer says \"Nothing to fix\" above things that have a button."
+                                ]
+                  },
                   {
                       "version":  "3.3.0",
                       "lines":  [
@@ -30,17 +40,6 @@
                                     "Get me more FPS: one button on the PC check that sets your games to their fastest settings, lifts a frame limit that sits below your screen\u0027s speed, and switches on what helps in Windows. Undo setup puts it all back.",
                                     "What\u0027s new: this page. It opens once after an update, lists every version and has a button to GitHub.",
                                     "The PC check also looks for background recording, games on the slow graphics chip, and recorders or overlays that are running."
-                                ]
-                  },
-                  {
-                      "version":  "3.0.2",
-                      "lines":  [
-                                    "Updates really come by themselves now. With something like Roblox Studio open, or Boost left on, the app never looked for one. Now it looks every few hours, and never while you play.",
-                                    "Updates also work when Windows Security has blocked or removed an older version.",
-                                    "Open UltraRocket from the tray when an update is ready, and it opens as the new version.",
-                                    "\"Check now\" under Settings \u003e App, with a line that says what came of it.",
-                                    "A real 3D rocket as the icon, the logo and in the opening (new since 3.0.1).",
-                                    "Does your GameBoost or UltraRocket not update? Download UltraRocket.exe once and open it. Your settings and history come along."
                                 ]
                   }
               ]
