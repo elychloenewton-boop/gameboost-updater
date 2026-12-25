@@ -1,17 +1,25 @@
 {
-    "tag_name":  "v3.5.0",
+    "tag_name":  "v3.6.0",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66444876
+                       "size":  66534775
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  1384665
+                       "size":  1485017
                    }
                ],
-    "body":  "**New**\n- Sign in with Discord: you sign in once in your browser to use UltraRocket. Your Discord name and ID, and when you last used the app, are saved in the developer\u0027s private list.\n- The Discord status now has the rocket icon and stays up while you play.\n- The PC check now looks at your Wi-Fi: a weak signal or the crowded 2.4 GHz band is pointed out.\r\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New**\r\n- An Account page under Settings: who you are signed in as, and your plan.\r\n- The sign-in screen shows what the app looks like.\r\n\r\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "3.5.0",
+                      "lines":  [
+                                    "Sign in with Discord: you sign in once in your browser to use UltraRocket. Your Discord name and ID, and when you last used the app, are saved in the developer\u0027s private list.",
+                                    "The Discord status now has the rocket icon and stays up while you play.",
+                                    "The PC check now looks at your Wi-Fi: a weak signal or the crowded 2.4 GHz band is pointed out."
+                                ]
+                  },
                   {
                       "version":  "3.4.0",
                       "lines":  [
@@ -34,12 +42,6 @@
                                     "Stutters that fix themselves: a program that keeps making a game stutter is slowed down by Boost from then on. Voice chat, music, recorders and anything Windows or anti-cheat needs are left alone. There is a switch under Results.",
                                     "Screens with nothing to list yet now say so and tell you what to do.",
                                     "The PC check no longer says \"Nothing to fix\" above things that have a button."
-                                ]
-                  },
-                  {
-                      "version":  "3.3.0",
-                      "lines":  [
-                                    "A new rocket: smooth and round with a blue window, in the opening, the logo and the icons. It now matches the website."
                                 ]
                   }
               ]
