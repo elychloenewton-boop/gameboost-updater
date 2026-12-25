@@ -1,17 +1,23 @@
 {
-    "tag_name":  "v3.3.0",
+    "tag_name":  "v3.3.1",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66424147
+                       "size":  66429020
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  1323225
+                       "size":  1335513
                    }
                ],
-    "body":  "**Better**\n- A new rocket: smooth and round with a blue window, in the opening, the logo and the icons. It now matches the website.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New**\n- A livelier opening: the rocket takes off with sparks, a ring across the floor and a shaking camera, snow falls if you have it on, and the window slides into place.\n- Updates open by themselves: once a new version is downloaded and you are not playing, it goes in and opens on \"What\u0027s new\".\n- Stutters that fix themselves: a program that keeps making a game stutter is slowed down by Boost from then on. Voice chat, music, recorders and anything Windows or anti-cheat needs are left alone. There is a switch under Results.\n\n**Better**\n- Screens with nothing to list yet now say so and tell you what to do.\n- The PC check no longer says \"Nothing to fix\" above things that have a button.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "3.3.0",
+                      "lines":  [
+                                    "A new rocket: smooth and round with a blue window, in the opening, the logo and the icons. It now matches the website."
+                                ]
+                  },
                   {
                       "version":  "3.2.0",
                       "lines":  [
@@ -35,13 +41,6 @@
                                     "\"Check now\" under Settings \u003e App, with a line that says what came of it.",
                                     "A real 3D rocket as the icon, the logo and in the opening (new since 3.0.1).",
                                     "Does your GameBoost or UltraRocket not update? Download UltraRocket.exe once and open it. Your settings and history come along."
-                                ]
-                  },
-                  {
-                      "version":  "3.0.1",
-                      "lines":  [
-                                    "A real rocket. The icon, the logo and the opening show a proper 3D rocket now, and it takes off with fire.",
-                                    "The icon in the tray is sharper. Its fins and engine turn red while Boost is on."
                                 ]
                   }
               ]
