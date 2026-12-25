@@ -1,17 +1,24 @@
 {
-    "tag_name":  "v3.8.0",
+    "tag_name":  "v3.8.1",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66535960
+                       "size":  66536252
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  1487577
+                       "size":  1488601
                    }
                ],
-    "body":  "**New**\r\n- **What\u0027s new reads like a change list:** headings, points and the name of each change in bold.\r\n\r\n**Improved**\r\n- **Fuller notes:** the notes inside the app are shown, with the date from GitHub.\r\n\r\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**Fixed**\r\n- **Updates after an update:** a PC that had just updated could not get the next version, and was told to check its internet.\r\n\r\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\r\n",
     "older":  [
+                  {
+                      "version":  "3.8.0",
+                      "lines":  [
+                                    "What\u0027s new reads like a change list: headings, points and the name of each change in bold.",
+                                    "Fuller notes: the notes inside the app are shown, with the date from GitHub."
+                                ]
+                  },
                   {
                       "version":  "3.7.0",
                       "lines":  [
@@ -31,13 +38,6 @@
                                     "Sign in with Discord: you sign in once in your browser to use UltraRocket. Your Discord name and ID, and when you last used the app, are saved in the developer\u0027s private list.",
                                     "The Discord status now has the rocket icon and stays up while you play.",
                                     "The PC check now looks at your Wi-Fi: a weak signal or the crowded 2.4 GHz band is pointed out."
-                                ]
-                  },
-                  {
-                      "version":  "3.4.0",
-                      "lines":  [
-                                    "Memory cleans itself: when it runs low and no game is running, unused memory is taken back from background apps. There is a switch under Health \u003e Memory.",
-                                    "Show on Discord: friends can see that you are using UltraRocket and what you play. It is off until you turn it on under Settings \u003e App."
                                 ]
                   }
               ]
