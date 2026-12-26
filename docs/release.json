@@ -1,20 +1,39 @@
 {
-    "tag_name":  "v4.0.0",
-    "published_at":  "2026-12-26T22:06:03Z",
+    "tag_name":  "v4.0.1",
+    "published_at":  "2026-12-26T22:57:51Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66796751,
-                       "digest":  "sha256:b3f948f46e8b2616b100d3029647c168a0f86087a2cc47c3becd90e542bbff4a"
+                       "size":  66800452,
+                       "digest":  "sha256:ba4dfc724f82793b6ea239d6e48197ab6e7c5a6d719b3c1b58ff22ef37140d25"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  2258137,
-                       "digest":  "sha256:4381de2c30ef46cfd9b8c4bfcbda1746d7e6bd5909f413210fc0ed9e5b79ffa1"
+                       "size":  2267865,
+                       "digest":  "sha256:1c558bc0fcdfb89507ce5c12dcaf313de36307b22bd79e52425bd5f08cd6a917"
                    }
                ],
-    "body":  "**New**\n- **Boost profiles:** Balanced, Competitive, Streaming, Silent, Maximum and Laptop, or your own with a name. Each game can have its own.\n- **Your games:** search, favorites, collections, covers, and a page for each game with your playtime and results.\n- **Deeper results:** what made a session stutter, how sure that is, and what you can do. Compare any two sessions.\n- **Live performance:** graphs of your choice while you work or play, and a small window with your numbers for a second screen.\n- **Your PC and disks:** your hardware at a glance, old files you can remove, and copies of your game settings.\n- **Keyboard and mouse test**, and a history of your ping tests with what is using your connection.\n- **Light and black looks**, four sizes, less motion, and a window you can resize.\n- **Help and Privacy pages:** answers, a report you can copy, everything that leaves your PC, and buttons to save or delete your data.\n\n**Improved**\n- **Tune:** more presets, single settings with their own values, presets as files, and two more games: Skyrim and Fallout 4.\n- **Play page:** tiles you can move, add and take away.\n- **Notifications:** a list behind the bell, with a switch for each kind.\n- **Updates:** see the download, say \"Not now\", try test versions if you want, or go back to the version before.\n- **Put everything back** is one button now, and settings you changed yourself in the meantime stay.\n\n**Fixed**\n- **Tune and Boost settings** could say that no game was chosen when the app opened on that page.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New**\n- **Fix all:** one button on the PC check page does every safe fix on the list: Game Mode, background recording, windowed games, the fast graphics chip and your screen\u0027s full refresh rate.\n- **No Sticky Keys question in your game:** pressing Shift five times no longer takes you out of a match. Part of Fix all and of the automatic setup, and Undo setup puts it back.\n\n**Improved**\n- **Controller page:** new pictures, one for Xbox and one for PlayStation controllers. It shows the one you plug in.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "4.0.0",
+                      "lines":  [
+                                    "Boost profiles: Balanced, Competitive, Streaming, Silent, Maximum and Laptop, or your own with a name. Each game can have its own.",
+                                    "Your games: search, favorites, collections, covers, and a page for each game with your playtime and results.",
+                                    "Deeper results: what made a session stutter, how sure that is, and what you can do. Compare any two sessions.",
+                                    "Live performance: graphs of your choice while you work or play, and a small window with your numbers for a second screen.",
+                                    "Your PC and disks: your hardware at a glance, old files you can remove, and copies of your game settings.",
+                                    "Keyboard and mouse test, and a history of your ping tests with what is using your connection.",
+                                    "Light and black looks, four sizes, less motion, and a window you can resize.",
+                                    "Help and Privacy pages: answers, a report you can copy, everything that leaves your PC, and buttons to save or delete your data.",
+                                    "Tune: more presets, single settings with their own values, presets as files, and two more games: Skyrim and Fallout 4.",
+                                    "Play page: tiles you can move, add and take away.",
+                                    "Notifications: a list behind the bell, with a switch for each kind.",
+                                    "Updates: see the download, say \"Not now\", try test versions if you want, or go back to the version before.",
+                                    "Put everything back is one button now, and settings you changed yourself in the meantime stay.",
+                                    "Tune and Boost settings could say that no game was chosen when the app opened on that page."
+                                ]
+                  },
                   {
                       "version":  "3.13.0",
                       "lines":  [
@@ -39,14 +58,6 @@
                                     "Updates take off: the rocket launches when an update starts, and climbs up to the new version number when it opens.",
                                     "The menu is back on top, with every page one click away. Settings are in the menu under your picture.",
                                     "For every game: the game you played last stands in front, and Ping shows servers for all games first."
-                                ]
-                  },
-                  {
-                      "version":  "3.10.0",
-                      "lines":  [
-                                    "One list for everything: every page is on the left now, one click away. No more tabs under tabs.",
-                                    "The controller on the Controller page is redrawn, with an Xbox and a PlayStation shape. What you press glows.",
-                                    "Your menu is shorter: your account, what\u0027s new, the tour and our Discord."
                                 ]
                   }
               ]

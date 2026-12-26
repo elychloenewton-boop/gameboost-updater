@@ -2,6 +2,15 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 4.0.1 (2026-12-27)
+
+**New**
+- **Fix all:** one button on the PC check page does every safe fix on the list: Game Mode, background recording, windowed games, the fast graphics chip and your screen's full refresh rate.
+- **No Sticky Keys question in your game:** pressing Shift five times no longer takes you out of a match. Part of Fix all and of the automatic setup, and Undo setup puts it back.
+
+**Improved**
+- **Controller page:** new pictures, one for Xbox and one for PlayStation controllers. It shows the one you plug in.
+
 ## 4.0.0 (2026-12-27)
 
 **New**
