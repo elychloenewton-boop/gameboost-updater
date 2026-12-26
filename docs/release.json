@@ -1,17 +1,28 @@
 {
-    "tag_name":  "v3.9.0",
+    "tag_name":  "v3.10.0",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66555594
+                       "size":  66566005
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  1534681
+                       "size":  1546971
                    }
                ],
-    "body":  "**New**\r\n- **Your menu:** click your Discord picture at the top for your account, plans, settings, what\u0027s new and our Discord, from any page.\r\n- **Controller page:** see every button and stick live, test for stick drift and slow reports, and get the dead zone to set in your game. Find it under Health.\r\n- **USB ports stay awake** while Boost is on, so a controller is less likely to drop out.\r\n- **A short tour:** shows you around once. \"Show me around\" in the menu starts it again.\r\n- **Plans:** the Account page says what Free includes and what Pro will add. Nothing is for sale yet.\r\n\r\n**Fixed**\r\n- **CPU threads:** the PC check could count too few of them when UltraRocket was opened from an app that Boost was slowing down.\r\n\r\n**Which file?**\r\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\r\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\r\n",
+    "body":  "**New**\n- **One list for everything:** every page is on the left now, one click away. No more tabs under tabs.\n- **The controller** on the Controller page is redrawn, with an Xbox and a PlayStation shape. What you press glows.\n\n**Improved**\n- **Your menu** is shorter: your account, what\u0027s new, the tour and our Discord.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "3.9.0",
+                      "lines":  [
+                                    "Your menu: click your Discord picture at the top for your account, plans, settings, what\u0027s new and our Discord, from any page.",
+                                    "Controller page: see every button and stick live, test for stick drift and slow reports, and get the dead zone to set in your game. Find it under Health.",
+                                    "USB ports stay awake while Boost is on, so a controller is less likely to drop out.",
+                                    "A short tour: shows you around once. \"Show me around\" in the menu starts it again.",
+                                    "Plans: the Account page says what Free includes and what Pro will add. Nothing is for sale yet.",
+                                    "CPU threads: the PC check could count too few of them when UltraRocket was opened from an app that Boost was slowing down."
+                                ]
+                  },
                   {
                       "version":  "3.8.1",
                       "lines":  [
@@ -29,13 +40,6 @@
                       "version":  "3.7.0",
                       "lines":  [
                                     "Join our Discord: a button on the sign-in screen and the Account page."
-                                ]
-                  },
-                  {
-                      "version":  "3.6.0",
-                      "lines":  [
-                                    "An Account page under Settings: who you are signed in as, and your plan.",
-                                    "The sign-in screen shows what the app looks like."
                                 ]
                   }
               ]
