@@ -1,17 +1,26 @@
 {
-    "tag_name":  "v3.11.0",
+    "tag_name":  "v3.12.0",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66564035
+                       "size":  66576849
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  1553115
+                       "size":  1592027
                    }
                ],
-    "body":  "**New**\n- **A new opening:** the rocket races past and the name lights up behind it, then it bursts through into the app. A click skips it.\n- **Updates take off:** the rocket launches when an update starts, and climbs up to the new version number when it opens.\n\n**Improved**\n- **The menu is back on top**, with every page one click away. Settings are in the menu under your picture.\n- **For every game:** the game you played last stands in front, and Ping shows servers for all games first.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New**\n- **Full controller test:** see how round your sticks turn, how often and how evenly the controller reports, and whether a button presses twice by itself. Works for PlayStation controllers too.\n- **Setup guide** for your own controller, with the dead zones the test measured.\n- **Switch apps while you play:** the app you open, like Spotify, runs at full speed again until you leave it.\n\n**Improved**\n- **Games with an anti-cheat** are never touched while they run. Windows gives them their priority when they start.\n- **The controller is left alone** as soon as a game or its anti-cheat starts.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "3.11.0",
+                      "lines":  [
+                                    "A new opening: the rocket races past and the name lights up behind it, then it bursts through into the app. A click skips it.",
+                                    "Updates take off: the rocket launches when an update starts, and climbs up to the new version number when it opens.",
+                                    "The menu is back on top, with every page one click away. Settings are in the menu under your picture.",
+                                    "For every game: the game you played last stands in front, and Ping shows servers for all games first."
+                                ]
+                  },
                   {
                       "version":  "3.10.0",
                       "lines":  [
@@ -35,13 +44,6 @@
                       "version":  "3.8.1",
                       "lines":  [
                                     "Updates after an update: a PC that had just updated could not get the next version, and was told to check its internet."
-                                ]
-                  },
-                  {
-                      "version":  "3.8.0",
-                      "lines":  [
-                                    "What\u0027s new reads like a change list: headings, points and the name of each change in bold.",
-                                    "Fuller notes: the notes inside the app are shown, with the date from GitHub."
                                 ]
                   }
               ]
