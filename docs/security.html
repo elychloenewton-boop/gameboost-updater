@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Security: UltraRocket</title>
+    <meta name="description" content="How UltraRocket checks its updates, what it never touches, and how to report a security problem privately." />
+    <link rel="canonical" href="https://elychloenewton-boop.github.io/gameboost-updater/security.html" />
+    <meta name="theme-color" content="#0d0e11" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="UltraRocket" />
+    <meta property="og:title" content="Security: UltraRocket" />
+    <meta property="og:description" content="How UltraRocket checks its updates, what it never touches, and how to report a security problem privately." />
+    <meta property="og:url" content="https://elychloenewton-boop.github.io/gameboost-updater/security.html" />
+    <meta property="og:image" content="https://elychloenewton-boop.github.io/gameboost-updater/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="UltraRocket, a game booster for Windows" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg class="shapes" aria-hidden="true">
+      <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fcfdff" />
+        <stop offset=".55" stop-color="#ecf1f8" />
+        <stop offset="1" stop-color="#c9d6e6" />
+      </linearGradient>
+      <linearGradient id="snowshade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c4d2e4" stop-opacity="0" />
+        <stop offset="1" stop-color="#9fb3cb" stop-opacity=".85" />
+      </linearGradient>
+      <symbol id="win" viewBox="0 0 24 24">
+        <path d="M1 4l10-1.4v8.6H1zm12-1.7L23 1v10.2H13zM1 13h10v8.5L1 20zm12 0h10v10l-10-1.3z" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12" /></symbol>
+      <symbol id="menu-sign" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="motion" viewBox="0 0 24 24">
+        <path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9zM19 16v5M16.5 18.5h5" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header>
+      <div class="glass bar" data-snow="19">
+        <a class="brand" href="./"><img src="icon-48.png" alt="" width="28" height="28" />UltraRocket</a>
+        <nav id="menu" popover aria-label="Main">
+          <a href="./#tour">Overview</a>
+          <a href="./#features">Features</a>
+          <a href="./#benchmarks">Benchmarks</a>
+          <a href="./#updates">Updates</a>
+          <a href="./#support">Support</a>
+          <a href="https://discord.gg/tJJMPaShnv">Discord</a>
+          <a class="only-menu" href="./#games">Supported games</a>
+          <a class="only-menu" href="getting-started.html">Getting started</a>
+        </nav>
+        <button class="round look-key" popovertarget="look" aria-label="Animation and season">
+          <svg><use href="#motion" /></svg>
+        </button>
+        <a class="key small" href="./#download">Download</a>
+        <button class="round menu-key" popovertarget="menu" aria-label="Menu">
+          <svg><use href="#menu-sign" /></svg>
+        </button>
+      </div>
+    </header>
+    <form id="look" popover aria-label="Animation and season">
+      <label class="switch"><span>Animations</span><input type="checkbox" name="moves" checked /></label>
+      <fieldset>
+        <legend>Season</legend>
+        <label><input type="radio" name="season" value="auto" checked /> By the calendar</label>
+        <label><input type="radio" name="season" value="none" /> None</label>
+      </fieldset>
+    </form>
+    <main class="paper" id="main">
+<h1>Security</h1>
+
+<h2 id="report">Report a security problem</h2>
+<p>Please don’t post it in public. Open a ticket in <a href="https://discord.gg/tJJMPaShnv">our Discord</a> and write “security” in the first line. Only you and our team can read a ticket. Tell us the version, what you did and what happened. Please give us time to fix it before you share it.</p>
+
+<h2>How updates are checked</h2>
+<p>Every version comes with a list of its files and their SHA-256 fingerprints. We sign that list with a key that never leaves our own PC. The app holds the matching public key and refuses an update when the signature or a fingerprint is wrong.</p>
+
+<h2>Check your download</h2>
+<p>Open PowerShell in the folder of the file and type:</p>
+<p><code>Get-FileHash .\UltraRocket.exe</code></p>
+<p>The result has to be the same as the one under “Check your download” on <a href="./#download">the download page</a>. Only download UltraRocket from this website or from <a href="https://github.com/elychloenewton-boop/gameboost-updater/releases">our releases on GitHub</a>.</p>
+
+<h2>Unknown publisher</h2>
+<p>Windows shows this because the app has no paid signing certificate. Our own signature protects updates, but Windows doesn’t know it. We scan every version with Microsoft Defender before it goes online.</p>
+
+<h2>What it never does</h2>
+<ul>
+  <li>switch off your antivirus, Windows security or anti-cheat</li>
+  <li>read or change a game’s memory, or load anything into a game</li>
+  <li>install drivers, or press keys for you</li>
+  <li>see your Discord password</li>
+</ul>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div>
+          <a class="brand" href="./"><img src="icon-48.png" alt="" width="28" height="28" />UltraRocket</a>
+          <p>A free game booster for Windows 10 and 11.</p>
+        </div>
+        <nav aria-label="Product">
+          <h2>Product</h2>
+          <a href="./#features">Features</a>
+          <a href="./#benchmarks">Benchmarks</a>
+          <a href="games.html">Supported games</a>
+          <a href="./#plans">Plans</a>
+          <a href="./#download">Download</a>
+        </nav>
+        <nav aria-label="Help">
+          <h2>Help</h2>
+          <a href="getting-started.html">Getting started</a>
+          <a href="support.html">Support</a>
+          <a href="support.html#troubleshooting">Troubleshooting</a>
+          <a href="changelog.html">Changelog</a>
+        </nav>
+        <nav aria-label="Community">
+          <h2>Community</h2>
+          <a href="https://discord.gg/tJJMPaShnv">Discord</a>
+          <a href="https://github.com/elychloenewton-boop/gameboost-updater">GitHub</a>
+        </nav>
+        <nav aria-label="Rules">
+          <h2>Trust</h2>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+          <a href="security.html">Security and contact</a>
+        </nav>
+        <small>© 2026 UltraRocket. Not made or supported by Epic Games, Roblox, Microsoft or any other game company. All names belong to their owners.</small>
+      </div>
+    </footer>
+    <script src="page.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help in Discord
+    url: https://discord.gg/tJJMPaShnv
+    about: Open a ticket. Only you and our helpers can read it.
+  - name: Troubleshooting
+    url: https://elychloenewton-boop.github.io/gameboost-updater/support.html#troubleshooting
+    about: The steps that solve most problems.

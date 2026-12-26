@@ -1,0 +1,51 @@
+name: Something does not work
+description: Tell us about a bug in UltraRocket.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Everyone can read this. For anything private, open a ticket in our Discord. Security problems never belong here.
+  - type: input
+    id: version
+    attributes:
+      label: Version of UltraRocket
+      description: It is under App settings.
+      placeholder: "4.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options: [Windows 11, Windows 10]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do just before?
+      placeholder: |
+        1. I opened ...
+        2. I pressed ...
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Report from the app
+      description: Help page, "Copy the report". Read it before you paste it here.
+  - type: checkboxes
+    id: sure
+    attributes:
+      label: Before you send it
+      options:
+        - label: I tried the steps on the support page.
+          required: true
+        - label: There is nothing private in this text.
+          required: true

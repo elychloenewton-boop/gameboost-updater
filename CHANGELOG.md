@@ -1,0 +1,177 @@
+# Changelog
+
+Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
+
+## 4.0.0 (2026-12-27)
+
+**New**
+- **Boost profiles:** Balanced, Competitive, Streaming, Silent, Maximum and Laptop, or your own with a name. Each game can have its own.
+- **Your games:** search, favorites, collections, covers, and a page for each game with your playtime and results.
+- **Deeper results:** what made a session stutter, how sure that is, and what you can do. Compare any two sessions.
+- **Live performance:** graphs of your choice while you work or play, and a small window with your numbers for a second screen.
+- **Your PC and disks:** your hardware at a glance, old files you can remove, and copies of your game settings.
+- **Keyboard and mouse test**, and a history of your ping tests with what is using your connection.
+- **Light and black looks**, four sizes, less motion, and a window you can resize.
+- **Help and Privacy pages:** answers, a report you can copy, everything that leaves your PC, and buttons to save or delete your data.
+
+**Improved**
+- **Tune:** more presets, single settings with their own values, presets as files, and two more games: Skyrim and Fallout 4.
+- **Play page:** tiles you can move, add and take away.
+- **Notifications:** a list behind the bell, with a switch for each kind.
+- **Updates:** see the download, say "Not now", try test versions if you want, or go back to the version before.
+- **Put everything back** is one button now, and settings you changed yourself in the meantime stay.
+
+**Fixed**
+- **Tune and Boost settings** could say that no game was chosen when the app opened on that page.
+
+## 3.13.0 (2026-12-26)
+
+**New**
+- **Colors for the app:** ice blue, violet, mint, gold and pink next to rocket red, under App settings. Everyone can try them. Keeping one comes with Pro.
+- **The price of Pro:** the Account page shows it, also in your own currency with the rate of the day. Pro is not for sale yet.
+
+## 3.12.0 (2026-12-26)
+
+**New**
+- **Full controller test:** see how round your sticks turn, how often and how evenly the controller reports, and whether a button presses twice by itself. Works for PlayStation controllers too.
+- **Setup guide** for your own controller, with the dead zones the test measured.
+- **Switch apps while you play:** the app you open, like Spotify, runs at full speed again until you leave it.
+
+**Improved**
+- **Games with an anti-cheat** are never touched while they run. Windows gives them their priority when they start.
+- **The controller is left alone** as soon as a game or its anti-cheat starts.
+
+## 3.11.0 (2026-12-26)
+
+**New**
+- **A new opening:** the rocket races past and the name lights up behind it, then it bursts through into the app. A click skips it.
+- **Updates take off:** the rocket launches when an update starts, and climbs up to the new version number when it opens.
+
+**Improved**
+- **The menu is back on top**, with every page one click away. Settings are in the menu under your picture.
+- **For every game:** the game you played last stands in front, and Ping shows servers for all games first.
+
+## 3.10.0 (2026-12-26)
+
+**New**
+- **One list for everything:** every page is on the left now, one click away. No more tabs under tabs.
+- **The controller** on the Controller page is redrawn, with an Xbox and a PlayStation shape. What you press glows.
+
+**Improved**
+- **Your menu** is shorter: your account, what's new, the tour and our Discord.
+
+## 3.9.0 (2026-12-26)
+
+**New**
+- **Your menu:** click your Discord picture at the top for your account, plans, settings, what's new and our Discord, from any page.
+- **Controller page:** see every button and stick live, test for stick drift and slow reports, and get the dead zone to set in your game. Find it under Health.
+- **USB ports stay awake** while Boost is on, so a controller is less likely to drop out.
+- **A short tour:** shows you around once. "Show me around" in the menu starts it again.
+- **Plans:** the Account page says what Free includes and what Pro will add. Nothing is for sale yet.
+
+**Fixed**
+- **CPU threads:** the PC check could count too few of them when UltraRocket was opened from an app that Boost was slowing down.
+
+## 3.8.1 (2026-12-26)
+
+**Fixed**
+- **Updates after an update:** a PC that had just updated could not get the next version, and was told to check its internet.
+
+## 3.8.0 (2026-12-26)
+
+**New**
+- **What's new reads like a change list:** headings, points and the name of each change in bold.
+
+**Improved**
+- **Fuller notes:** the notes inside the app are shown, with the date from GitHub.
+
+## 3.7.0 (2026-12-26)
+
+**New**
+- **Join our Discord:** a button on the sign-in screen and the Account page.
+
+## 3.6.0 (2026-12-25)
+
+**New**
+- **An Account page under Settings:** who you are signed in as, and your plan.
+- The sign-in screen shows what the app looks like.
+
+## 3.5.0 (2026-12-25)
+
+**New**
+- **Sign in with Discord:** you sign in once in your browser to use UltraRocket. Your Discord name and ID, and when you last used the app, are saved in the developer's private list.
+- The Discord status now has the rocket icon and stays up while you play.
+- **The PC check now looks at your Wi-Fi:** a weak signal or the crowded 2.4 GHz band is pointed out.
+
+## 3.4.0 (2026-12-25)
+
+**New**
+- **Memory cleans itself:** when it runs low and no game is running, unused memory is taken back from background apps. There is a switch under Health > Memory.
+- **Show on Discord:** friends can see that you are using UltraRocket and what you play. It is off until you turn it on under Settings > App.
+
+## 3.3.2 (2026-12-25)
+
+**Better**
+- **No more switching things over while a game loads:** when Boost starts by itself, it now waits a minute and a half after the game opens.
+- Boost no longer clears memory or the internet address cache while a game is running.
+
+## 3.3.1 (2026-12-25)
+
+**New**
+- **A livelier opening:** the rocket takes off with sparks, a ring across the floor and a shaking camera, snow falls if you have it on, and the window slides into place.
+- **Updates open by themselves:** once a new version is downloaded and you are not playing, it goes in and opens on "What's new".
+- **Stutters that fix themselves:** a program that keeps making a game stutter is slowed down by Boost from then on. Voice chat, music, recorders and anything Windows or anti-cheat needs are left alone. There is a switch under Results.
+
+**Better**
+- Screens with nothing to list yet now say so and tell you what to do.
+- The PC check no longer says "Nothing to fix" above things that have a button.
+
+## 3.3.0 (2026-12-25)
+
+**Better**
+- **A new rocket:** smooth and round with a blue window, in the opening, the logo and the icons. It now matches the website.
+
+## 3.2.0 (2026-12-25)
+
+**New**
+- **A result card under Results > Games:** after "Get me more FPS" and a match, it shows your FPS before and after, measured in your own game. "Copy as picture" puts it on the clipboard.
+
+## 3.1.0 (2026-12-24)
+
+**New**
+- **Get me more FPS:** one button on the PC check that sets your games to their fastest settings, lifts a frame limit that sits below your screen's speed, and switches on what helps in Windows. Undo setup puts it all back.
+- **What's new:** this page. It opens once after an update, lists every version and has a button to GitHub.
+- The PC check also looks for background recording, games on the slow graphics chip, and recorders or overlays that are running.
+
+## 3.0.2 (2026-12-24)
+
+**Fixed**
+- **Updates really come by themselves now.** With something like Roblox Studio open, or Boost left on, the app never looked for one. Now it looks every few hours, and never while you play.
+- Updates also work when Windows Security has blocked or removed an older version.
+
+**New**
+- Open UltraRocket from the tray when an update is ready, and it opens as the new version.
+- "Check now" under Settings > App, with a line that says what came of it.
+
+**Better**
+- A real 3D rocket as the icon, the logo and in the opening (new since 3.0.1).
+
+**Does your GameBoost or UltraRocket not update?** Download `UltraRocket.exe` once and open it. Your settings and history come along.
+
+## 3.0.1 (2026-12-24)
+
+**Better**
+- **A real rocket.** The icon, the logo and the opening show a proper 3D rocket now, and it takes off with fire.
+- The icon in the tray is sharper. Its fins and engine turn red while Boost is on.
+
+## 3.0.0 (2026-12-24)
+
+**GameBoost is called UltraRocket now.** Same app, new name, new rocket. Your settings, your history and your shortcuts move over by themselves.
+
+**New**
+- **Finds what makes your game stutter.** After you play, it names the programs that were busy when your game stuttered. "Slow it down" holds one back next time. It is under Results > Games.
+- **Checks that Boost really helps.** While you play, it compares your FPS with and without Boost now and then. What does not help a game is switched off for it. You can turn this off under Results > Boost test.
+
+**Better**
+- **Five pages instead of nine:** Play, Tune, Health, Results and Settings.
+- A new opening to go with the name.

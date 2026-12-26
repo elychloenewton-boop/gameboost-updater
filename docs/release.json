@@ -1,17 +1,27 @@
 {
-    "tag_name":  "v3.13.0",
+    "tag_name":  "v4.0.0",
+    "published_at":  "2026-12-26T22:06:03Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66584714
+                       "size":  66796751,
+                       "digest":  "sha256:b3f948f46e8b2616b100d3029647c168a0f86087a2cc47c3becd90e542bbff4a"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  1613019
+                       "size":  2258137,
+                       "digest":  "sha256:4381de2c30ef46cfd9b8c4bfcbda1746d7e6bd5909f413210fc0ed9e5b79ffa1"
                    }
                ],
-    "body":  "**New**\n- **Colors for the app:** ice blue, violet, mint, gold and pink next to rocket red, under App settings. Everyone can try them. Keeping one comes with Pro.\n- **The price of Pro:** the Account page shows it, also in your own currency with the rate of the day. Pro is not for sale yet.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New**\n- **Boost profiles:** Balanced, Competitive, Streaming, Silent, Maximum and Laptop, or your own with a name. Each game can have its own.\n- **Your games:** search, favorites, collections, covers, and a page for each game with your playtime and results.\n- **Deeper results:** what made a session stutter, how sure that is, and what you can do. Compare any two sessions.\n- **Live performance:** graphs of your choice while you work or play, and a small window with your numbers for a second screen.\n- **Your PC and disks:** your hardware at a glance, old files you can remove, and copies of your game settings.\n- **Keyboard and mouse test**, and a history of your ping tests with what is using your connection.\n- **Light and black looks**, four sizes, less motion, and a window you can resize.\n- **Help and Privacy pages:** answers, a report you can copy, everything that leaves your PC, and buttons to save or delete your data.\n\n**Improved**\n- **Tune:** more presets, single settings with their own values, presets as files, and two more games: Skyrim and Fallout 4.\n- **Play page:** tiles you can move, add and take away.\n- **Notifications:** a list behind the bell, with a switch for each kind.\n- **Updates:** see the download, say \"Not now\", try test versions if you want, or go back to the version before.\n- **Put everything back** is one button now, and settings you changed yourself in the meantime stay.\n\n**Fixed**\n- **Tune and Boost settings** could say that no game was chosen when the app opened on that page.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "3.13.0",
+                      "lines":  [
+                                    "Colors for the app: ice blue, violet, mint, gold and pink next to rocket red, under App settings. Everyone can try them. Keeping one comes with Pro.",
+                                    "The price of Pro: the Account page shows it, also in your own currency with the rate of the day. Pro is not for sale yet."
+                                ]
+                  },
                   {
                       "version":  "3.12.0",
                       "lines":  [
@@ -37,17 +47,6 @@
                                     "One list for everything: every page is on the left now, one click away. No more tabs under tabs.",
                                     "The controller on the Controller page is redrawn, with an Xbox and a PlayStation shape. What you press glows.",
                                     "Your menu is shorter: your account, what\u0027s new, the tour and our Discord."
-                                ]
-                  },
-                  {
-                      "version":  "3.9.0",
-                      "lines":  [
-                                    "Your menu: click your Discord picture at the top for your account, plans, settings, what\u0027s new and our Discord, from any page.",
-                                    "Controller page: see every button and stick live, test for stick drift and slow reports, and get the dead zone to set in your game. Find it under Health.",
-                                    "USB ports stay awake while Boost is on, so a controller is less likely to drop out.",
-                                    "A short tour: shows you around once. \"Show me around\" in the menu starts it again.",
-                                    "Plans: the Account page says what Free includes and what Pro will add. Nothing is for sale yet.",
-                                    "CPU threads: the PC check could count too few of them when UltraRocket was opened from an app that Boost was slowing down."
                                 ]
                   }
               ]

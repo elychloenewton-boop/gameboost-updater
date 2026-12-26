@@ -1,6 +1,27 @@
 // The app's own rocket and snow, drawn live. No library: the shapes are the ones from the app, see
 // GameBoost\Stage\RocketModel.cs, SnowCrystal.cs and SnowLedge.cs.
-const calmly = matchMedia("(prefers-reduced-motion: reduce)");
+// "calmly" says if the page should stand still, see page.js.
+
+// How well this device keeps up. Fewer flakes and a coarser rocket when it does not; it never goes back up, so nothing flickers.
+const pace = {
+  quality: 1,
+  slow: 0,
+  seen: 0,
+  onChange: [],
+  // gone: milliseconds since the last picture. Long pauses are a hidden tab, not a slow device.
+  note(gone) {
+    if (gone > 250 || this.quality < 0.5) return;
+    this.seen++;
+    if (gone > 26) this.slow++;
+    if (this.seen < 90) return;
+    if (this.slow > 45) {
+      this.quality *= 0.7;
+      this.onChange.forEach((tell) => tell());
+    }
+    this.seen = this.slow = 0;
+  },
+};
+if ((navigator.deviceMemory ?? 8) <= 4 || (navigator.hardwareConcurrency ?? 8) <= 4) pace.quality = 0.7;
 
 const RocketShape = (() => {
   const SIDES = 48,
@@ -212,6 +233,7 @@ class Rocket {
     this.biggest = gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1];
     canvas.addEventListener("webglcontextlost", () => this.giveUp());
     new ResizeObserver(() => this.resize()).observe(canvas);
+    pace.onChange.push(() => this.gl && this.resize());
     new IntersectionObserver(([entry]) => {
       this.seen = entry.isIntersecting;
       this.wake();
@@ -245,7 +267,7 @@ class Rocket {
     return { program, uniforms, places: names.map((name) => gl.getAttribLocation(program, name)) };
   }
   resize() {
-    this.ratio = Math.min(devicePixelRatio || 1, 1.5);
+    this.ratio = Math.min(devicePixelRatio || 1, 1.5) * pace.quality;
     this.width = this.canvas.clientWidth;
     this.height = this.canvas.clientHeight;
     this.canvas.width = Math.max(1, Math.round(this.width * this.ratio));
@@ -362,14 +384,60 @@ const CRYSTALS = [
 ];
 // Snow over the whole page. It lands on panels and buttons and builds heaps there, until something knocks it off.
 const near = (v) => Math.max(0, Math.min(v, 1));
+
+// What falls in each season: colours on dark and on light, and the shapes instead of ice crystals. Sizes are around a
+// middle of 0, up to 44 to each side. Only winter builds heaps.
+const DRESSES = {
+  winter: { colors: [["#fff"], ["#7d95b3"]], heaps: true },
+  newyear: {
+    colors: [["#ffd76a", "#fff3cf", "#ff8468", "#ffffff"], ["#a87400", "#8a6a1c", "#d23a1d", "#6b7484"]],
+    shapes: [star, star, ribbon, star],
+  },
+  halloween: { colors: [["#ff8a3c", "#8b6fd6", "#ff8a3c", "#a9acb5"], ["#c45410", "#4b3594", "#c45410", "#4b505b"]], shapes: [leaf, bat, leaf, bat] },
+  release: { colors: [["#ff4d2e", "#ffffff", "#ff8468", "#b9bcc4"], ["#d23a1d", "#2c2e35", "#b52c12", "#6b7484"]], shapes: [ribbon, star, ribbon, ribbon] },
+};
+DRESSES.birthday = DRESSES.release;
+function star(pen) {
+  pen.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const far = i % 2 ? 9 : 42;
+    pen.lineTo(far * Math.cos((i * Math.PI) / 4), far * Math.sin((i * Math.PI) / 4));
+  }
+  pen.fill();
+}
+function ribbon(pen) {
+  pen.beginPath();
+  pen.roundRect(-13, -30, 26, 60, 5);
+  pen.fill();
+}
+function leaf(pen) {
+  pen.beginPath();
+  pen.moveTo(0, -42);
+  pen.quadraticCurveTo(34, -8, 0, 30);
+  pen.quadraticCurveTo(-34, -8, 0, -42);
+  pen.fill();
+  pen.fillRect(-2, 26, 4, 16);
+}
+function bat(pen) {
+  pen.beginPath();
+  pen.moveTo(0, 14);
+  for (const way of [1, -1]) {
+    pen.moveTo(0, 16);
+    pen.quadraticCurveTo(way * 12, 4, way * 22, 14);
+    pen.quadraticCurveTo(way * 30, 4, way * 44, 8);
+    pen.quadraticCurveTo(way * 34, -18, way * 10, -14);
+    pen.lineTo(way * 7, -22);
+    pen.lineTo(0, -14);
+  }
+  pen.fill();
+}
 class Snowfall {
   constructor(canvas) {
     Object.assign(this, {
       canvas, pen: canvas.getContext("2d"), flakes: [], clumps: [], ledges: [], grounds: [], quiet: [],
       width: 0, height: 0, last: 0, frame: 0, scrolled: scrollY, isOn: true, mouse: null,
     });
-    // White on dark, blue-grey on the light parts of the page.
-    this.stamps = ["#fff", "#7d95b3"].map((color) => [...CRYSTALS.map((shape) => this.crystal(shape, color)), this.dot(color)]);
+    pace.onChange.push(() => this.resize());
     new ResizeObserver(() => this.resize()).observe(canvas);
     calmly.addEventListener("change", () => this.wake());
     addEventListener("scroll", () => this.wake(), { passive: true });
@@ -383,6 +451,21 @@ class Snowfall {
         vx: mouse ? (e.clientX - mouse.x) / gone : 0, vy: mouse ? (e.clientY - mouse.y) / gone : 0,
       };
     });
+  }
+  // One set of stamps for the dark parts of the page and one for the light parts; the dot is always the last of each.
+  dress(season) {
+    const { colors, shapes, heaps } = DRESSES[season];
+    this.heaps = !!heaps;
+    this.stamps = colors.map((set) => [
+      ...CRYSTALS.map((crystal, i) => (shapes ? this.shape(shapes[i], set[i]) : this.crystal(crystal, set[0]))),
+      this.dot(set[0]),
+    ]);
+  }
+  shape(draw, color) {
+    const [canvas, pen] = this.sheet();
+    pen.fillStyle = color;
+    draw(pen);
+    return canvas;
   }
   sheet() {
     const canvas = document.createElement("canvas"),
@@ -428,14 +511,15 @@ class Snowfall {
   }
   resize() {
     const { clientWidth: width, clientHeight: height } = this.canvas;
-    this.ratio = Math.min(devicePixelRatio || 1, 1.5);
+    this.ratio = Math.min(devicePixelRatio || 1, 1.5) * pace.quality;
     this.canvas.width = Math.round(width * this.ratio);
     this.canvas.height = Math.round(height * this.ratio);
     // Flakes that are already falling stay where they are.
     this.flakes.forEach((flake) => (flake.x *= width / (this.width || width)));
     this.width = width;
     this.height = height;
-    const count = Math.round(Math.max(34, Math.min(150, (width * height) / 9500)));
+    // Phones get fewer: less to see through, and kinder to the battery.
+    const count = Math.round(Math.max(20, Math.min(150, (width * height) / (width < 700 ? 13000 : 9500))) * pace.quality ** 2);
     this.flakes.length = Math.min(this.flakes.length, count);
     while (this.flakes.length < count) this.flakes.push(this.flake(this.flakes.length % 2 === 0, Math.random() * height));
     this.wake();
@@ -466,11 +550,11 @@ class Snowfall {
     this.wake();
   }
   wake() {
-    if (this.isOn && this.width && !this.frame) this.frame = requestAnimationFrame((now) => this.draw(now));
+    if (this.isOn && this.stamps && this.width && !this.frame) this.frame = requestAnimationFrame((now) => this.draw(now));
   }
   // Something bumped into these: their snow comes off.
   shake(ledges = this.ledges, push = 0) {
-    if (!this.isOn || calmly.matches) return;
+    if (!this.isOn || !this.heaps || calmly.matches) return;
     for (const ledge of ledges) {
       const { left, top } = ledge.panel.getBoundingClientRect();
       if (top < -20 || top > this.height) continue;
@@ -525,6 +609,7 @@ class Snowfall {
     const calm = calmly.matches,
       gone = now - this.last;
     if (!calm && gone >= 0 && gone < 12) return this.wake(); // Fast screens do not need every frame.
+    if (!calm) pace.note(gone);
     this.last = now;
     const seconds = calm ? 0 : Math.max(0, Math.min(0.05, gone / 1000)),
       { pen, width, height, mouse } = this,
@@ -552,7 +637,7 @@ class Snowfall {
       return 1;
     };
     const edges = [];
-    for (const ledge of this.ledges) {
+    for (const ledge of this.heaps ? this.ledges : []) {
       const { left, top, width: wide } = ledge.panel.getBoundingClientRect(),
         before = ledge.top ?? top;
       Object.assign(ledge, { left, top });

@@ -1,0 +1,14 @@
+{
+  "name": "UltraRocket",
+  "short_name": "UltraRocket",
+  "description": "A free game booster for Windows 10 and 11",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#0d0e11",
+  "theme_color": "#0d0e11",
+  "icons": [
+    { "src": "icon-48.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "rocket.png", "sizes": "256x256", "type": "image/png" }
+  ]
+}

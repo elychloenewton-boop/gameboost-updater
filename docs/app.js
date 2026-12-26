@@ -1,251 +1,199 @@
-const $ = (s) => document.querySelector(s),
-  all = (s) => [...document.querySelectorAll(s)];
 const repo = "https://github.com/elychloenewton-boop/gameboost-updater";
-const api =
-  "https://api.github.com/repos/elychloenewton-boop/gameboost-updater/releases/latest";
-const key = "ultrarocket.public.release.3";
-function clean(r) {
-  if (
-    !/^v?\d[\w.-]{0,40}$/.test(r.tag_name) ||
-    r.draft ||
-    r.prerelease ||
-    !Array.isArray(r.assets)
-  )
-    throw Error();
-  const size = (file) =>
-    r.assets.find(
-      (a) => a.name === file && Number.isFinite(a.size) && a.size > 0,
-    )?.size || 0;
-  const lines = String(r.body || "")
+const api = "https://api.github.com/repos/elychloenewton-boop/gameboost-updater/releases?per_page=100";
+
+// ---- The newest version ----
+const isVersion = (r) => /^v\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(r?.tag_name) && !r.draft && Array.isArray(r.assets);
+const sizeOf = (r, file) => r.assets.find((a) => a.name === file && a.size > 0)?.size || 0;
+const megabytes = (bytes) => (bytes / 1e6).toFixed(1) + " MB";
+const newerFirst = (a, b) => {
+  const [x, y] = [a, b].map((r) => r.tag_name.slice(1).split(".").map(Number));
+  return y[0] - x[0] || y[1] - x[1] || y[2] - x[2];
+};
+function linesOf(r) {
+  return String(r.body || "")
     .split(/\*\*Which file/i)[0]
     .split(/\r?\n/)
-    .map((v) =>
-      v
-        .trim()
-        .replace(/^[-*+] /, "")
-        .replace(/[*_`]/g, "")
-        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
-    )
+    .map((v) => v.trim().replace(/^[-*+] /, "").replace(/[*_`]/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"))
     .filter((v) => v.length > 12 && !v.startsWith("#"))
     .slice(0, 4)
     .map((v) => v.slice(0, 500));
-  return {
-    version: r.tag_name,
-    full: size("UltraRocket.exe"),
-    small: size("UltraRocket-small.exe"),
-    lines,
-  };
 }
-// state: "live" straight from GitHub, "waiting" while GitHub is being asked, "offline" when it did not answer.
-function display(r, state) {
-  const data = r && clean(r),
-    offline = state !== "live";
-  $("#version").textContent = data
-    ? data.version + " is here"
-    : "Releases on GitHub";
-  $("#release").textContent = data?.version.replace(/^v/, "") || "Latest";
-  $("#release").href = data
-    ? repo + "/releases/tag/" + data.version
-    : repo + "/releases/latest";
-  $("#status").textContent =
-    state === "live"
-      ? "Latest stable release on GitHub"
-      : state === "waiting"
-        ? "Checking GitHub…"
-        : data
-          ? "GitHub did not answer. This is the newest version this page knows of."
-          : "GitHub did not answer. You can still find every version under “All releases”.";
-  $("#changes").replaceChildren(
-    ...(data?.lines || []).map((t) => {
-      const li = document.createElement("li");
-      li.textContent = t;
-      return li;
-    }),
-  );
-  for (const [type, file] of [
-    ["full", "UltraRocket.exe"],
-    ["small", "UltraRocket-small.exe"],
+const node = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+// The page already shows the version it was made for. This only changes it when there is a newer one.
+function display(r) {
+  const [full, small] = [sizeOf(r, "UltraRocket.exe"), sizeOf(r, "UltraRocket-small.exe")],
+    version = r.tag_name.slice(1),
+    made = new Date(r.published_at);
+  sums(r);
+  $("#version").textContent = $("#release").textContent = version;
+  $("#release").href = repo + "/releases/tag/" + r.tag_name;
+  if (!isNaN(made)) {
+    const day = made.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    for (const time of ["#heroDate", "#released time"].map($)) {
+      time.textContent = day;
+      time.dateTime = r.published_at;
+    }
+  }
+  $("#changes").replaceChildren(...linesOf(r).map((text) => node("li", text)));
+  if (full) $("#heroSize").textContent = megabytes(full);
+  $("#bothSizes").textContent = full && small ? `${megabytes(full)}, or ${megabytes(small)} without the .NET runtime` : full ? megabytes(full) : "";
+  for (const [bytes, file, links, note] of [
+    [full, "UltraRocket.exe", ".full", "#fullSize"],
+    [small, "UltraRocket-small.exe", ".compact", "#smallSize"],
   ]) {
-    const bytes = data?.[type],
-      missing = data && !bytes && !offline;
-    $("#" + type + "Size").textContent = bytes
-      ? data.version +
-        ", " +
-        (bytes / 1e6).toFixed(1) +
-        " MB"
-      : missing
-        ? "Build unavailable in this release"
-        : "";
-    all("." + (type === "full" ? "full" : "compact")).forEach((a) => {
-      a.href = repo + "/releases/latest" + (missing ? "" : "/download/" + file);
-      a.querySelector("span").textContent = missing
-        ? "View releases"
-        : a.classList.contains("primary")
-          ? "Download for Windows"
-          : file;
+    $(note).textContent = bytes ? `${version}, ${megabytes(bytes)}` : "Not in this version";
+    all(links).forEach((a) => {
+      a.href = repo + "/releases/latest" + (bytes ? "/download/" + file : "");
+      a.querySelector("span").textContent = !bytes ? "See all versions" : a.matches(".primary") ? "Download for Windows" : file;
     });
   }
 }
-const parts = (r) => r.tag_name.replace(/^v/, "").split(".").map(Number);
-function newerFirst(a, b) {
-  const [x, y] = [parts(a), parts(b)];
-  return y[0] - x[0] || y[1] - x[1] || y[2] - x[2] || 0;
+// The fingerprints of the files, from the same place as the version. Hidden when there are none.
+function sums(r) {
+  const found = ["UltraRocket.exe", "UltraRocket-small.exe"].flatMap((name) => {
+    const [, sum] = /^sha256:([0-9a-f]{64})$/i.exec(r.assets.find((a) => a.name === name)?.digest || "") || [];
+    return sum ? [node("dt", `${name} ${r.tag_name.slice(1)}`), node("dd", sum.toUpperCase())] : [];
+  });
+  $("#sums dl").replaceChildren(...found);
+  $("#sums").hidden = !found.length;
 }
 // The versions before the newest one, each folded shut.
-function history(older) {
+function showOlder(older) {
   $("#older").replaceChildren(
-    ...(Array.isArray(older) ? older : []).map((v) => {
-      const box = document.createElement("details"),
-        name = document.createElement("summary");
-      name.textContent = "Version " + v.version;
-      box.append(
-        name,
-        ...v.lines.map((t) => {
-          const p = document.createElement("p");
-          p.textContent = t;
-          return p;
-        }),
-      );
+    ...older.slice(0, 4).map(({ version, lines }) => {
+      const box = document.createElement("details");
+      box.append(node("summary", "Version " + version), ...lines.map((text) => node("p", text)));
       return box;
     }),
   );
 }
-// Without GitHub: the newest of what this browser saw last and release.json, which goes online with every version.
-async function known() {
-  const found = [];
-  const add = (r) => {
-    clean(r);
-    found.push(r);
-  };
-  try {
-    add(JSON.parse(localStorage.getItem(key)));
-  } catch {}
-  try {
-    const response = await fetch("release.json", { cache: "no-cache" });
-    if (response.ok) {
-      const r = await response.json();
-      add(r);
-      history(r.older);
-    }
-  } catch {}
-  return found.sort(newerFirst)[0] || null;
-}
-let fetching = false,
-  answered = false,
-  lastCheck = 0;
-async function refresh() {
-  if (fetching || document.hidden) return;
-  fetching = true;
-  lastCheck = Date.now();
-  try {
-    const response = await fetch(api, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(9500),
-    });
-    if (!response.ok) throw Error();
-    const r = await response.json();
-    display(r, "live");
-    answered = true;
-    try {
-      localStorage.setItem(
-        key,
-        JSON.stringify({
-          tag_name: r.tag_name,
-          assets: r.assets.map(({ name, size }) => ({ name, size })),
-          body: r.body,
-        }),
-      );
-    } catch {}
-  } catch {
-    const r = await known();
-    display(r, "offline");
-    answered = true;
-  } finally {
-    fetching = false;
-  }
-}
-known().then((r) => {
-  if (r && !answered) display(r, "waiting");
-});
-// How often UltraRocket was downloaded. GitHub counts that itself; hidden when it does not answer.
+// How often UltraRocket was downloaded. GitHub counts that itself.
 const isApp = (a) => /^(UltraRocket|GameBoost)(-small)?\.exe$/.test(a.name);
-const downloadsOf = (r) => r.assets.filter(isApp).reduce((sum, a) => sum + (Number(a.download_count) || 0), 0);
-async function count() {
-  if (document.hidden) return;
-  try {
-    const response = await fetch(api.replace("/latest", "?per_page=100"), {
-      cache: "no-store",
-      signal: AbortSignal.timeout(9500),
-    });
-    if (!response.ok) throw Error();
-    const releases = (await response.json()).filter((r) => !r.draft && !r.prerelease);
-    if (!releases.length) return;
-    $("#downloads").textContent = releases.reduce((sum, r) => sum + downloadsOf(r), 0).toLocaleString("en");
-    const newest = downloadsOf(releases[0]);
-    $("#newest").textContent = newest.toLocaleString("en");
-    $("#newest").parentElement.hidden = !newest; // Just out: nothing to show yet.
-    $("#versions").textContent = releases.length;
-    $("#live").hidden = false;
-  } catch {}
+function showCounts({ downloads, versions }) {
+  if (!downloads) return;
+  $("#downloads").textContent = downloads.toLocaleString("en");
+  $("#versions").textContent = versions;
+  $("#live").hidden = false;
 }
-refresh();
-count();
-setInterval(() => {
-  refresh();
-  count();
-}, 10 * 60 * 1000);
-document.addEventListener("visibilitychange", () => {
-  if (Date.now() - lastCheck > 60000) {
-    refresh();
-    count();
+function showAll({ stable, test, older, counts }) {
+  display(stable);
+  showOlder(older);
+  showCounts(counts);
+  const beta = $("#beta");
+  beta.hidden = !test;
+  if (test) beta.replaceChildren("For testers: ", Object.assign(node("a", "test version " + test.slice(1)), { href: repo + "/releases/tag/" + test }), ". It can have faults.");
+}
+// One question to GitHub brings everything. It answers 60 an hour for one connection, so an answer counts for ten minutes,
+// also in other tabs and after a reload.
+const FRESH = 10 * 60 * 1000;
+function remembered() {
+  try {
+    const kept = JSON.parse(remember.get("releases.4"));
+    return isVersion(kept.stable) && Array.isArray(kept.older) ? kept : null;
+  } catch {
+    return null;
   }
-});
+}
+async function askGitHub() {
+  const releases = [];
+  for (let page = 1; page <= 10; page++) {
+    const response = await fetch(`${api}&page=${page}`, { signal: AbortSignal.timeout(9500) });
+    if (!response.ok) throw Error("GitHub: " + response.status);
+    const some = await response.json();
+    releases.push(...some);
+    if (some.length < 100) break;
+  }
+  const good = releases.filter(isVersion).sort(newerFirst),
+    stable = good.filter((r) => !r.prerelease),
+    first = stable[0];
+  if (!first) throw Error("No version");
+  return {
+    when: Date.now(),
+    stable: {
+      tag_name: first.tag_name,
+      published_at: first.published_at,
+      body: first.body,
+      assets: first.assets.map(({ name, size, digest }) => ({ name, size, digest })),
+    },
+    test: good[0].prerelease ? good[0].tag_name : null,
+    older: stable.slice(1, 5).map((r) => ({ version: r.tag_name.slice(1), lines: linesOf(r) })),
+    counts: {
+      downloads: stable.reduce((sum, r) => sum + r.assets.filter(isApp).reduce((all, a) => all + (Number(a.download_count) || 0), 0), 0),
+      versions: stable.length,
+    },
+  };
+}
+// release.json goes online with every version, for when GitHub does not answer.
+async function fromHere() {
+  const r = await (await fetch("release.json", { cache: "no-cache" })).json();
+  if (!isVersion(r)) throw Error("release.json");
+  return { stable: r, test: null, older: r.older ?? [], counts: r.counts ?? {} };
+}
+let isAsking = false;
+async function refresh() {
+  const kept = remembered();
+  if (isAsking || document.hidden || (kept && Date.now() - kept.when < FRESH)) return;
+  isAsking = true;
+  try {
+    const now = await askGitHub();
+    remember.set("releases.4", JSON.stringify(now));
+    showAll(now);
+    $("#status").textContent = "";
+  } catch {
+    $("#status").textContent = "GitHub did not answer just now. This is the newest version this page knows of.";
+  } finally {
+    isAsking = false;
+  }
+}
+(async () => {
+  const kept = remembered();
+  const here = await fromHere().catch(() => null);
+  const best = [kept, here].filter(Boolean).sort((a, b) => newerFirst(a.stable, b.stable))[0];
+  if (best) showAll(best);
+  await refresh();
+})();
+setInterval(refresh, FRESH);
+document.addEventListener("visibilitychange", refresh);
 
 // ---- Snow ----
-const snowfall = new Snowfall($(".snowfall")),
-  snowKey = $(".flake");
+const snowfall = new Snowfall($(".snowfall"));
 let stageCold = 0; // How light the tour's background is right now.
-snowfall.ledges = all("[data-snow], .key:not(.small), .wasd button").map((panel) => new Ledge(panel));
-snowfall.quiet = all(".dock, .board, .panels, .boost h2 + p, .hint, .download p, .download small, .caption p").map((node) => ({
+snowfall.quiet = all(".facts, .intro p, .intro small, .board, .panels, .chart, .bench h2 + p, .boost h2 + p, .hint, .download p, .download small, .caption p, .how li, .people dl, .also, .tier").map((node) => ({
   node,
   keys: [...node.querySelectorAll(".key")],
   light: node.matches(".glass") ? 0.16 : 0.3,
 }));
 snowfall.grounds = [
   { node: $("#features"), cold: () => 1, over: 32 },
+  { node: $("#games"), cold: () => 1 },
   { node: $("#faq"), cold: () => 1, over: 32 },
   { node: $(".stage"), cold: () => stageCold },
 ];
-snowBank($("#boost"), "#e4eaf1", "#b4c1d1");
-snowBank($("#updates"), "#f3f6f9", "#bccad9");
+snowBank($("#benchmarks"), "#e4eaf1", "#b4c1d1");
+snowBank($("#support"), "#f3f6f9", "#bccad9");
 all(".key:not(.small)").forEach((key) => key.addEventListener("click", () => snowfall.knock(key, 110)));
-function setSnow(isOn) {
-  snowfall.on = isOn;
-  document.documentElement.classList.toggle("no-snow", !isOn);
-  snowKey.setAttribute("aria-pressed", isOn);
+function setSeason() {
+  const season = seasonNow();
+  if (season in DRESSES) snowfall.dress(season);
+  if (snowfall.heaps && !snowfall.ledges.length) snowfall.ledges = all("[data-snow], .key:not(.small), .wasd button").map((panel) => new Ledge(panel));
+  document.documentElement.classList.toggle("no-snow", !snowfall.heaps || season === "none");
+  snowfall.on = season in DRESSES;
 }
-let snows = true;
-try {
-  snows = localStorage.getItem("ultrarocket.snow") !== "off";
-} catch {}
-setSnow(snows);
-snowKey.onclick = () => {
-  setSnow((snows = !snows));
-  try {
-    localStorage.setItem("ultrarocket.snow", snows ? "on" : "off");
-  } catch {}
-};
+setSeason();
+addEventListener("season", setSeason);
 
 // ---- First screen: both lines as wide as each other, whatever font this device has ----
 const clamp = (x) => Math.max(0, Math.min(x, 1));
 const follow = (v, to, rate) => (Math.abs(v - to) < 0.0001 ? to : v + (to - v) * rate);
 const hero = $(".hero"),
   title = $(".hero h1"),
-  dock = $(".dock"),
+  intro = $(".intro"),
+  space = $(".space"),
   narrow = matchMedia("(max-width: 900px)");
 function fitTitle() {
   const lines = all(".line span"),
-    room = narrow.matches ? hero.offsetHeight * 0.3 : hero.offsetHeight - dock.offsetHeight - 210;
+    others = [...intro.children].slice(1).reduce((sum, part) => sum + part.offsetHeight + parseFloat(getComputedStyle(part).marginTop), 0),
+    room = narrow.matches ? innerHeight * 0.24 : intro.clientHeight - others - 12;
   lines.forEach((line) => (line.style.fontSize = "100px"));
   const sizes = lines.map((line) => (100 * title.clientWidth) / line.offsetWidth),
     tall = sizes.reduce((sum, size) => sum + size * 0.8, 0),
@@ -271,10 +219,10 @@ const flying = new Rocket($(".flight canvas"), (time, seconds, w, h) => {
   const left = 1 - clamp(calm ? 1 : time / flightTime),
     arriving = left ** 3 - 0.35 * left * (1 - left) ** 2 * 0.5;
   const tilt = narrow.matches ? -0.5 : -0.62,
-    unit = narrow.matches ? Math.min(w * 0.23, h * 0.125) : Math.min(h * 0.285, w * 0.17),
+    unit = narrow.matches ? Math.min(w * 0.2, space.offsetHeight * 0.32) : Math.min(h * 0.27, w * 0.16),
     away = -arriving * h * 1.35 + gone ** 1.7 * h * 1.5,
-    x = (narrow.matches ? 0.53 : 0.745) * w,
-    y = (narrow.matches ? 0.5 : 0.41) * h;
+    x = (narrow.matches ? 0.53 : 0.775) * w,
+    y = narrow.matches ? space.offsetTop + space.offsetHeight * 0.45 : 0.43 * h;
   return {
     x: x + Math.sin(-tilt) * away + leaning[0] * 14,
     y: y - Math.cos(tilt) * away + Math.sin(time * 1.1) * h * 0.009 + leaning[1] * 10,
@@ -335,21 +283,31 @@ all(".download .full, .download .compact").forEach((link) => {
 });
 
 // ---- Laptop ----
-const shots = all(".shots img"),
-  viewer = $("#viewer"),
+// Real pictures of the app with example games and numbers in it. "until" is how far along the tour each one stays.
+const screens = [
+  { name: "Dashboard", file: "play", until: 0.18, head: "Just launch your game.", text: "Pick a game here, or let UltraRocket switch on by itself when one starts.", alt: "The Play page with the games side by side and one Boost button" },
+  { name: "Games", file: "games", until: 0.39, head: "All your games in one place.", text: "From every store, each with its own settings. The games here are examples.", alt: "The page of a game with its Boost and graphics settings" },
+  { name: "Boost", file: "boost", until: 0.52, head: "You decide what steps back.", text: "Apps keep running, just slower. Nothing is frozen unless you ask for it.", alt: "Boost settings with a switch for each change" },
+  { name: "Performance", file: "live", until: 0.68, head: "See how hard your PC works.", text: "Live, on its own page or a second screen. These numbers are examples.", alt: "Live graphs of processor, memory, graphics card and network" },
+  { name: "Insights", file: "results", until: 0.84, head: "What caused that stutter?", text: "See which program was busy when your FPS dropped. These numbers are examples.", alt: "Results of a match with FPS, stutters and their causes" },
+  { name: "Network", file: "ping", until: 1, head: "Find out where the lag starts.", text: "Your Wi-Fi, your internet or the server. These numbers are examples.", alt: "A connection test with the ping to each part of the way" },
+];
+const shots = screens.map(({ file, alt }) => {
+  const img = new Image(1200, 720);
+  Object.assign(img, { loading: "lazy", decoding: "async", alt, sizes: "(max-width: 900px) 82vw, min(62vw, 940px)" });
+  img.srcset = `pictures/${file}-640.webp 640w, pictures/${file}-1200.webp 1200w`;
+  img.src = `pictures/${file}-1200.webp`;
+  $(".shots").append(img);
+  return img;
+});
+const viewer = $("#viewer"),
   controls = all("#viewer button"),
   steps = $(".steps");
-const screens = [
-  ["Play", "Just launch your game.", "Pick a game here, or let UltraRocket switch on by itself when one starts."],
-  ["Tune", "Pick a graphics preset.", "See every change next to your own settings before you apply it."],
-  ["Settings", "Keep background apps in check.", "They keep running, just slower. Nothing is frozen unless you ask for it."],
-  ["Results", "What caused that stutter?", "See which programs were busy when your frame rate dropped. These numbers are an example."],
-];
 // How far along the tour each page is best seen.
-const stops = [0, 0.345, 0.665, 1];
+const stops = [0, 0.3, 0.455, 0.6, 0.76, 1];
 let section = -1,
   zoomIndex = 0;
-screens.forEach(([name], i) => {
+screens.forEach(({ name }, i) => {
   const button = document.createElement("button");
   button.textContent = name;
   button.onclick = () => (calmly.matches ? show((section = i)) : scrollTo({ top: origin + span * stops[i] }));
@@ -358,9 +316,9 @@ screens.forEach(([name], i) => {
 function show(i) {
   shots.forEach((img, k) => img.classList.toggle("current", k === i));
   [...steps.children].forEach((button, k) => button.toggleAttribute("aria-current", k === i));
-  $(".shots").setAttribute("aria-label", "Enlarge " + screens[i][0] + " screenshot");
-  $(".caption h2").textContent = screens[i][1];
-  $(".caption p").textContent = screens[i][2];
+  $(".shots").setAttribute("aria-label", "Enlarge the picture of " + screens[i].name);
+  $(".caption h2").textContent = screens[i].head;
+  $(".caption p").textContent = screens[i].text;
 }
 function zoom(i) {
   zoomIndex = (i + shots.length) % shots.length;
@@ -368,7 +326,7 @@ function zoom(i) {
     image = viewer.querySelector("img");
   image.src = source.src;
   image.alt = source.alt;
-  viewer.querySelector("span").textContent = screens[zoomIndex][0] + " · " + (zoomIndex + 1) + " / " + shots.length;
+  viewer.querySelector("span").textContent = screens[zoomIndex].name + " · " + (zoomIndex + 1) + " / " + shots.length;
 }
 $(".shots").onclick = () => {
   zoom(Math.max(section, 0));
@@ -460,7 +418,7 @@ function render(time) {
     const a = curve(0.025, 0.335, p),
       b = smooth(0.365, 0.645, p),
       c = smooth(0.685, 0.975, p);
-    const next = p < 0.18 ? 0 : p < 0.505 ? 1 : p < 0.83 ? 2 : 3;
+    const next = screens.findIndex(({ until }) => p < until || until === 1);
     if (section < 0 || (!calm && section !== next)) show((section = next));
     const red = smooth(0.125, 0.235, p),
       cold = smooth(0.45, 0.56, p),
@@ -478,11 +436,12 @@ function render(time) {
     lid.style.transform = `rotateX(${-5 + 6 * a - 5 * b + Math.sin(Math.PI * c) * 31 - (1 - settle) * 62}deg)`;
     shadow.style.transform = `scale(${scale - 0.13 * arc}) translateY(${-60 * settle}%)`;
     shadow.style.opacity = 0.75 - 0.36 * arc;
-    const gap = Math.min(Math.abs(0.18 - p), Math.abs(0.505 - p), Math.abs(0.83 - p)),
-      showText = curve(0.004, 0.06, gap);
+    const gap = Math.min(...screens.slice(0, -1).map(({ until }) => Math.abs(until - p))),
+      showText = curve(0.004, 0.04, gap);
     caption.style.opacity = showText;
     caption.style.transform = `translateY(${(1 - showText) * 10}px)`;
   }
+  hero.classList.toggle("past", scroll > heroHeight);
   if (scroll < heroHeight) {
     const lift = calm ? 0 : curve(0, 0.95, scroll / heroHeight);
     title.style.transform = `translateY(${lift * heroHeight * 0.16}px)`;
@@ -586,16 +545,148 @@ all(".apps button").forEach((button) => {
   };
 });
 showFree();
-[[62, 74], [66, 73], [58, 71], [64, 76], [61, 70], [65, 78], [60, 72], [63, 75]].forEach((pair, i) => {
-  const group = document.createElement("span");
-  pair.forEach((fps, k) => {
-    const bar = document.createElement("i");
-    bar.style.setProperty("--fps", fps);
-    bar.style.setProperty("--n", i + k * 0.5);
-    group.append(bar);
+// ---- The sample minute ----
+// Made up, and the page says so. The same every time, so the text beside it always fits.
+const chance = (seed) => {
+  const v = Math.sin(seed * 127.1) * 43758.5453;
+  return v - Math.floor(v);
+};
+const seconds = [...Array(61).keys()];
+const hiccups = { off: { 7: 34, 8: 58, 15: 41, 23: 30, 24: 52, 33: 44, 41: 28, 42: 55, 50: 39, 56: 47 }, on: { 24: 71, 42: 66, 51: 74 } };
+const fps = {
+  off: seconds.map((t) => hiccups.off[t] ?? Math.round(84 + 5 * Math.sin(t / 6) + 9 * (chance(t + 1) - 0.5))),
+  on: seconds.map((t) => hiccups.on[t] ?? Math.round(91 + 4 * Math.sin(t / 6) + 5 * (chance(t + 90) - 0.5))),
+};
+const steady = (list) => list.map((v) => Math.round(10000 / v) / 10);
+const measures = [
+  { name: "FPS", unit: "FPS", ...fps, say: (off, on) => `On average ${off} FPS, then ${on} with Boost.` },
+  { name: "Frame times", unit: "ms", off: steady(fps.off), on: steady(fps.on), say: () => "Every peak is a frame that took long: you feel it as a stutter. Lower is better." },
+  {
+    name: "Stutters", unit: "stutters", bars: true, off: [2, 1, 2, 1, 2, 2], on: [0, 0, 1, 0, 1, 1],
+    say: (_, __, off, on) => `${off} stutters in this minute, then ${on} with Boost.`,
+  },
+  {
+    name: "Background use", unit: "% CPU", say: (off, on) => `Other programs took ${off}% of the processor, then ${on}%.`,
+    off: seconds.map((t) => Math.round(17 + 6 * Math.sin(t / 4) + 7 * chance(t + 200) + (hiccups.off[t] ? 12 : 0))),
+    on: seconds.map((t) => Math.round(5 + 2 * Math.sin(t / 5) + 3 * chance(t + 300) + (hiccups.on[t] ? 6 : 0))),
+  },
+];
+const plot = $(".plot"),
+  chips = $(".chart .chips");
+let measureNow = 0;
+const sum = (list) => list.reduce((a, b) => a + b, 0),
+  mean = (list) => Math.round(sum(list) / list.length);
+const drawn = (tag, attributes, text) => {
+  const part = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [name, value] of Object.entries(attributes)) part.setAttribute(name, value);
+  if (text !== undefined) part.textContent = text;
+  return part;
+};
+function drawChart() {
+  const { name, unit, off, on, bars, say } = measures[measureNow],
+    w = plot.clientWidth,
+    h = plot.clientHeight,
+    [left, right, top, bottom] = [38, 8, 14, 28];
+  if (!w) return;
+  $(".sum").textContent = say(mean(off), mean(on), sum(off), sum(on));
+  const high = Math.max(...off, ...on),
+    step = [1, 5, 10, 20, 25, 50].find((s) => high / s <= 5),
+    most = Math.ceil((high * 1.02) / step) * step,
+    atY = (v) => top + (h - top - bottom) * (1 - v / most),
+    wide = w - left - right,
+    atX = (i) => left + (bars ? (wide / off.length) * (i + 0.5) : (wide * i) / (off.length - 1));
+  const svg = drawn("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h, role: "img", "aria-label": `${name}, sample data. ${$(".sum").textContent}` });
+  for (let v = 0; v <= most; v += step) {
+    svg.append(drawn("line", { x1: left, x2: w - right, y1: atY(v), y2: atY(v), class: "rule" }));
+    svg.append(drawn("text", { x: left - 8, y: atY(v) + 4, "text-anchor": "end" }, v));
+  }
+  const spans = bars ? off.map((_, i) => [atX(i), `${i * 10}–${i * 10 + 10}`]) : [0, 15, 30, 45, 60].map((t) => [atX(t), t ? t + " s" : "0"]);
+  spans.forEach(([x, text], i) => svg.append(drawn("text", { x, y: h - 6, "text-anchor": bars || (i && i < spans.length - 1) ? "middle" : i ? "end" : "start" }, text)));
+  const pointer = drawn("line", { y1: top, y2: h - bottom, class: "pointer", visibility: "hidden" });
+  svg.append(pointer);
+  const dots = [];
+  for (const [kind, values] of [["off", off], ["on", on]]) {
+    if (bars) {
+      const thick = Math.min(24, wide / off.length / 3);
+      values.forEach((v, i) => {
+        if (!v) return;
+        const x = atX(i) + (kind === "off" ? -thick - 1 : 1),
+          [y, floor] = [atY(v), atY(0)];
+        svg.append(drawn("path", { class: "bar-" + kind, d: `M${x} ${floor}V${y + 4}q0-4 4-4h${thick - 8}q4 0 4 4V${floor}z` }));
+      });
+    } else {
+      svg.append(drawn("path", { class: "line-" + kind, d: "M" + values.map((v, i) => `${atX(i).toFixed(1)} ${atY(v).toFixed(1)}`).join("L") }));
+      dots.push([values, svg.appendChild(drawn("circle", { r: 4.5, class: "dot-" + kind, visibility: "hidden" }))]);
+    }
+  }
+  const tip = node("div", "");
+  tip.className = "tip";
+  tip.hidden = true;
+  const point = (i) => {
+    const x = atX(i);
+    pointer.setAttribute("visibility", bars ? "hidden" : "visible");
+    pointer.setAttribute("x1", x);
+    pointer.setAttribute("x2", x);
+    dots.forEach(([values, dot]) => {
+      dot.setAttribute("cx", x);
+      dot.setAttribute("cy", atY(values[i]));
+      dot.setAttribute("visibility", "visible");
+    });
+    const lines = [["off", "Boost off", off[i]], ["on", "Boost on", on[i]]].map(([kind, label, v]) => {
+      const line = node("span", `${v} ${unit} `);
+      line.className = kind;
+      line.append(node("small", label));
+      return line;
+    });
+    tip.replaceChildren(node("b", bars ? `Second ${i * 10} to ${i * 10 + 10}` : `Second ${i}`), ...lines);
+    tip.hidden = false;
+    tip.style.left = Math.max(0, Math.min(w - tip.offsetWidth, x > w / 2 ? x - tip.offsetWidth - 12 : x + 12)) + "px";
+  };
+  const leave = () => {
+    tip.hidden = true;
+    [pointer, ...dots.map(([, dot]) => dot)].forEach((part) => part.setAttribute("visibility", "hidden"));
+  };
+  let spot = 0;
+  const last = off.length - 1;
+  svg.addEventListener("pointermove", (e) => {
+    const along = (e.clientX - svg.getBoundingClientRect().left - left) / wide;
+    point((spot = Math.max(0, Math.min(last, bars ? Math.floor(along * off.length) : Math.round(along * last)))));
   });
-  $(".bars").append(group);
+  svg.addEventListener("pointerleave", leave);
+  plot.onkeydown = (e) => {
+    const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!way) return;
+    e.preventDefault();
+    point((spot = Math.max(0, Math.min(last, spot + way))));
+  };
+  plot.onfocus = () => plot.matches(":focus-visible") && point(spot);
+  plot.onblur = leave;
+  plot.replaceChildren(svg, tip);
+
+  const table = document.createElement("table"),
+    row = (cells, tag) => {
+      const line = document.createElement("tr");
+      line.append(...cells.map((text) => node(tag, text)));
+      return line;
+    };
+  const every = bars ? 1 : 5;
+  table.append(row(["Second", "Boost off", "Boost on"], "th"), ...off.flatMap((v, i) => (i % every ? [] : [row([bars ? `${i * 10} to ${i * 10 + 10}` : i, `${v} ${unit}`, `${on[i]} ${unit}`], "td")])));
+  $(".table").replaceChildren(table);
+}
+plot.tabIndex = 0;
+plot.setAttribute("aria-label", "Graph. Left and right arrow keys read it second by second.");
+plot.setAttribute("role", "group");
+measures.forEach(({ name }, i) => {
+  const chip = node("button", name);
+  chip.setAttribute("aria-pressed", i === 0);
+  chip.onclick = () => {
+    measureNow = i;
+    [...chips.children].forEach((one, k) => one.setAttribute("aria-pressed", k === i));
+    drawChart();
+  };
+  chips.append(chip);
 });
+new ResizeObserver(drawChart).observe(plot);
 
 // ---- Coming into view ----
 const reveal = new IntersectionObserver(
@@ -616,8 +707,8 @@ all(".reveal").forEach((el) => {
   el.classList.add("waiting");
   reveal.observe(el);
 });
-const links = all('.bar nav a[href^="#"]'),
-  places = links.map((link) => $(link.getAttribute("href")));
+const links = all('.bar nav a[href*="#"]:not(.only-menu)'),
+  places = links.map((link) => $(link.hash));
 const here = new IntersectionObserver(
   (entries) => entries.forEach((e) => links[places.indexOf(e.target)].toggleAttribute("aria-current", e.isIntersecting)),
   { rootMargin: "-45% 0px -54% 0px" },

@@ -1,0 +1,23 @@
+name: An idea
+description: Something UltraRocket should be able to do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it help you with?
+    validations:
+      required: true
+  - type: checkboxes
+    id: fair
+    attributes:
+      label: Good to know
+      options:
+        - label: It is not a macro or a cheat, and does not change a game's memory. We never build those.
+          required: true
