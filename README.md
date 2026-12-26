@@ -45,7 +45,8 @@ There is nothing to set up. Open the file, and make it an app with one click if 
 - **Every version is scanned with Microsoft Defender** before it goes online. If your antivirus still blocks it, leave it blocked and wait for the next version.
 - **It leaves games alone.** It never reads or changes a game's memory, puts nothing into it, and never touches anti-cheat programs. Presets only change settings files, and only when you say so.
 - **It writes down what was there before** it changes anything, and puts it back when Boost ends, even after a crash.
-- **It sends nothing about you.** It goes online to look for updates on this page, and for the ping test when you start one.
+- **What it saves about you.** Signing in saves your Discord name and ID, your plan, and when you first and last used UltraRocket. Only the developer can see that, and will remove you if you ask in our [Discord](https://discord.gg/tJJMPaShnv). Never your password, email or messages.
+- **What stays on your PC.** Your games, FPS results and settings. The app also goes online for updates, the price of Pro, and the ping test when you start one.
 - **The source code is not public.** Updates are signed, and the app refuses any that are not.
 
 ## Remove it

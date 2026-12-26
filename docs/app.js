@@ -623,3 +623,52 @@ const here = new IntersectionObserver(
   { rootMargin: "-45% 0px -54% 0px" },
 );
 places.forEach((place) => here.observe(place));
+
+// ---- The price in the visitor's own money ----
+// The clock of the device says best where someone is: many people outside the USA have their browser in US English.
+const zones = {
+  AUD: /^Australia\//,
+  BRL: /^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Manaus|Belem|Cuiaba|Campo_Grande|Porto_Velho|Maceio|Araguaina)$/,
+  CAD: /^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Moncton|Montreal|Whitehorse|Yellowknife)$/,
+  CHF: /^Europe\/(Zurich|Vaduz)$/,
+  CNY: /^Asia\/(Shanghai|Chongqing|Urumqi)$/,
+  CZK: /^Europe\/Prague$/,
+  DKK: /^Europe\/Copenhagen$/,
+  GBP: /^Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)$/,
+  HKD: /^Asia\/Hong_Kong$/,
+  HUF: /^Europe\/Budapest$/,
+  IDR: /^Asia\/(Jakarta|Makassar|Jayapura|Pontianak)$/,
+  ILS: /^Asia\/(Jerusalem|Tel_Aviv)$/,
+  INR: /^Asia\/(Kolkata|Calcutta)$/,
+  ISK: /^Atlantic\/Reykjavik$/,
+  JPY: /^Asia\/Tokyo$/,
+  KRW: /^Asia\/Seoul$/,
+  MXN: /^America\/(Mexico_City|Monterrey|Merida|Tijuana|Cancun|Chihuahua|Hermosillo|Mazatlan)$/,
+  MYR: /^Asia\/(Kuala_Lumpur|Kuching)$/,
+  NOK: /^Europe\/Oslo$/,
+  NZD: /^Pacific\/(Auckland|Chatham)$/,
+  PHP: /^Asia\/Manila$/,
+  PLN: /^Europe\/Warsaw$/,
+  RON: /^Europe\/Bucharest$/,
+  SEK: /^Europe\/Stockholm$/,
+  SGD: /^Asia\/Singapore$/,
+  THB: /^Asia\/Bangkok$/,
+  TRY: /^(Europe|Asia)\/Istanbul$/,
+  ZAR: /^Africa\/Johannesburg$/,
+  EUR: /^Europe\/(Amsterdam|Andorra|Athens|Berlin|Bratislava|Brussels|Busingen|Dublin|Helsinki|Lisbon|Ljubljana|Luxembourg|Madrid|Malta|Mariehamn|Monaco|Paris|Podgorica|Riga|Rome|San_Marino|Sofia|Tallinn|Vatican|Vienna|Vilnius|Zagreb)$|^Asia\/(Nicosia|Famagusta)$|^Atlantic\/(Canary|Madeira|Azores)$|^Africa\/Ceuta$/,
+};
+const currencyOf = (zone) => Object.keys(zones).find((code) => zones[code].test(zone)) ?? "USD";
+async function showLocalPrice(zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "") {
+  const currency = currencyOf(zone);
+  if (currency === "USD") return;
+  try {
+    const answer = await fetch("https://ujwtfmkosqjxbylnjayu.supabase.co/functions/v1/prices");
+    const { pro, rates } = await answer.json();
+    if (!(rates[currency] > 0)) return;
+    const money = new Intl.NumberFormat(navigator.language, { style: "currency", currency, currencyDisplay: "narrowSymbol" });
+    $("#local-price").textContent = `, about ${money.format(pro.usd * rates[currency])} ${currency}`;
+  } catch {
+    // The price in dollars is already there.
+  }
+}
+showLocalPrice();

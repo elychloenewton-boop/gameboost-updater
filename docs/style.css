@@ -1834,6 +1834,14 @@ html:has(#viewer[open]) {
   padding-left: 18px;
   line-height: 1.9;
 }
+.plans p.price {
+  color: inherit;
+  margin: 0 0 14px;
+  font-size: 17px;
+}
+.plans .price b {
+  font: 700 30px var(--display);
+}
 .plans p {
   color: var(--soft);
   margin: 0;
