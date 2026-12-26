@@ -296,7 +296,8 @@ header {
 }
 .bar nav a {
   position: relative;
-  padding: 8px 12px;
+  white-space: nowrap;
+  padding: 8px 10px;
   font: 600 15px var(--display);
   color: #d0d2d7;
   transition: color 0.2s;
@@ -1805,4 +1806,35 @@ html:has(#viewer[open]) {
 }
 #live small {
   opacity: 0.65;
+}
+
+/* Free and Pro, side by side. */
+.plans {
+  padding: 90px 0;
+}
+.plans .tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+.plans .tier {
+  padding: 28px 30px;
+  border-radius: 28px;
+}
+.plans h3 {
+  font-size: 26px;
+  margin: 0 0 14px;
+}
+.plans .pro h3 {
+  color: #ff4d2e;
+}
+.plans ul {
+  margin: 0 0 22px;
+  padding-left: 18px;
+  line-height: 1.9;
+}
+.plans p {
+  color: var(--soft);
+  margin: 0;
 }
