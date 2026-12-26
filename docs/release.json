@@ -1,17 +1,25 @@
 {
-    "tag_name":  "v3.10.0",
+    "tag_name":  "v3.11.0",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66566005
+                       "size":  66564035
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  1546971
+                       "size":  1553115
                    }
                ],
-    "body":  "**New**\n- **One list for everything:** every page is on the left now, one click away. No more tabs under tabs.\n- **The controller** on the Controller page is redrawn, with an Xbox and a PlayStation shape. What you press glows.\n\n**Improved**\n- **Your menu** is shorter: your account, what\u0027s new, the tour and our Discord.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New**\n- **A new opening:** the rocket races past and the name lights up behind it, then it bursts through into the app. A click skips it.\n- **Updates take off:** the rocket launches when an update starts, and climbs up to the new version number when it opens.\n\n**Improved**\n- **The menu is back on top**, with every page one click away. Settings are in the menu under your picture.\n- **For every game:** the game you played last stands in front, and Ping shows servers for all games first.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "3.10.0",
+                      "lines":  [
+                                    "One list for everything: every page is on the left now, one click away. No more tabs under tabs.",
+                                    "The controller on the Controller page is redrawn, with an Xbox and a PlayStation shape. What you press glows.",
+                                    "Your menu is shorter: your account, what\u0027s new, the tour and our Discord."
+                                ]
+                  },
                   {
                       "version":  "3.9.0",
                       "lines":  [
@@ -34,12 +42,6 @@
                       "lines":  [
                                     "What\u0027s new reads like a change list: headings, points and the name of each change in bold.",
                                     "Fuller notes: the notes inside the app are shown, with the date from GitHub."
-                                ]
-                  },
-                  {
-                      "version":  "3.7.0",
-                      "lines":  [
-                                    "Join our Discord: a button on the sign-in screen and the Account page."
                                 ]
                   }
               ]

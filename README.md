@@ -15,13 +15,13 @@ For Windows 10 and 11. Free, no ads; you sign in with Discord. It used to be cal
 - **Boost.** Your game gets the CPU first, and background apps step back. It can switch itself on when a game starts and off when it ends.
 - **Finds what makes your game stutter.** It names the program that was busy when your game stuttered, so you know what to close.
 - **Checks that it really helps.** It compares your FPS with and without Boost while you play, and switches off what does not help that game.
-- **Graphics presets.** For Fortnite, Roblox, Minecraft, Counter-Strike 2 and Rocket League. You see every change before you apply it, and can go back to your own settings.
+- **Graphics presets.** For Counter-Strike 2, Fortnite, Minecraft, Roblox and Rocket League. You see every change before you apply it, and can go back to your own settings.
 - **Looks for what holds your PC back,** such as a screen that runs slower than it could, full memory or bad Wi-Fi.
 
 ![What made a game stutter](pictures/stutters.jpg)
 *Example numbers. Yours come from your own games.*
 
-![Fortnite's settings, before and after](pictures/tune.jpg)
+![A game's settings, before and after](pictures/tune.jpg)
 
 ![What Boost changes, and which apps step back](pictures/settings.jpg)
 
