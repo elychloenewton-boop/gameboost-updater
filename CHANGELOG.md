@@ -2,6 +2,18 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 5.0.1 (2026-12-27)
+
+**Changed**
+- **You sign in with Discord to use UltraRocket.** Using it as a guest, new in 5.0.0, is gone. Were you a guest? Your settings and results are still there once you sign in.
+
+**Good to know**
+- **Put my PC back** is on the sign-in screen. It undoes what UltraRocket changed, and you do not have to sign in for it.
+- Updates still come while you are signed out.
+- Signing in saves your Discord name and ID, your plan, when you use the app, and your IP address for 90 days. [What is saved](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html)
+
+Everything that was free stays free.
+
 ## 5.0.0 (2026-12-27)
 
 **New, and free**
