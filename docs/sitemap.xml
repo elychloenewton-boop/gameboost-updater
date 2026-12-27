@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://elychloenewton-boop.github.io/gameboost-updater/</loc></url>
+  <url><loc>https://elychloenewton-boop.github.io/gameboost-updater/benchmarks.html</loc></url>
   <url><loc>https://elychloenewton-boop.github.io/gameboost-updater/changelog.html</loc></url>
   <url><loc>https://elychloenewton-boop.github.io/gameboost-updater/games.html</loc></url>
   <url><loc>https://elychloenewton-boop.github.io/gameboost-updater/getting-started.html</loc></url>
+  <url><loc>https://elychloenewton-boop.github.io/gameboost-updater/guides.html</loc></url>
+  <url><loc>https://elychloenewton-boop.github.io/gameboost-updater/press.html</loc></url>
   <url><loc>https://elychloenewton-boop.github.io/gameboost-updater/privacy.html</loc></url>
+  <url><loc>https://elychloenewton-boop.github.io/gameboost-updater/roadmap.html</loc></url>
   <url><loc>https://elychloenewton-boop.github.io/gameboost-updater/security.html</loc></url>
+  <url><loc>https://elychloenewton-boop.github.io/gameboost-updater/status.html</loc></url>
   <url><loc>https://elychloenewton-boop.github.io/gameboost-updater/support.html</loc></url>
   <url><loc>https://elychloenewton-boop.github.io/gameboost-updater/terms.html</loc></url>
 </urlset>

@@ -10,18 +10,26 @@ const pace = {
   onChange: [],
   // gone: milliseconds since the last picture. Long pauses are a hidden tab, not a slow device.
   note(gone) {
-    if (gone > 250 || this.quality < 0.5) return;
+    if (gone > 250 || this.quality < 0.5 || calmly.isLess || calmly.wish === "full") return;
     this.seen++;
     if (gone > 26) this.slow++;
     if (this.seen < 90) return;
     if (this.slow > 45) {
-      this.quality *= 0.7;
-      this.onChange.forEach((tell) => tell());
+      this.set(this.quality * 0.7);
+      if (this.quality < 0.5) calmly.tooMuch();
     }
     this.seen = this.slow = 0;
   },
+  set(quality) {
+    if (quality === this.quality) return;
+    this.quality = quality;
+    this.onChange.forEach((tell) => tell());
+  },
 };
-if ((navigator.deviceMemory ?? 8) <= 4 || (navigator.hardwareConcurrency ?? 8) <= 4) pace.quality = 0.7;
+// What somebody chose under Look comes first.
+const setPace = () => pace.set(calmly.isLess ? 0.5 : 1);
+setPace();
+calmly.addEventListener("change", setPace);
 
 const RocketShape = (() => {
   const SIDES = 48,
@@ -217,7 +225,17 @@ class Rocket {
   // spin in radians, flame from 0 (out) up.
   constructor(canvas, pose) {
     Object.assign(this, { canvas, pose, sparks: [], time: 0, last: 0, frame: 0, seen: false });
-    const gl = canvas.getContext("webgl", { antialias: true, alpha: true, powerPreference: "low-power" });
+    // Nothing is made ready before it is nearly on the screen.
+    new IntersectionObserver(([entry]) => {
+      this.seen = entry.isIntersecting;
+      if (this.seen && !this.isStarted) this.start();
+      this.wake();
+    }, { rootMargin: "200px" }).observe(canvas);
+  }
+  start() {
+    this.isStarted = true;
+    const { canvas } = this,
+      gl = canvas.getContext("webgl", { antialias: true, alpha: true, powerPreference: "low-power" });
     if (!gl) return this.giveUp();
     this.gl = gl;
     try {
@@ -234,10 +252,6 @@ class Rocket {
     canvas.addEventListener("webglcontextlost", () => this.giveUp());
     new ResizeObserver(() => this.resize()).observe(canvas);
     pace.onChange.push(() => this.gl && this.resize());
-    new IntersectionObserver(([entry]) => {
-      this.seen = entry.isIntersecting;
-      this.wake();
-    }).observe(canvas);
     calmly.addEventListener("change", () => this.wake());
     this.resize();
   }
@@ -280,6 +294,7 @@ class Rocket {
   draw(now) {
     this.frame = 0;
     if (!this.gl || !this.seen) return;
+    if (calmly.isLess && now - this.last < 30) return this.wake(); // Half as many pictures.
     const seconds = Math.max(0, Math.min(0.05, (now - this.last) / 1000 || 0));
     this.last = now;
     this.time += seconds;
@@ -510,6 +525,7 @@ class Snowfall {
     return canvas;
   }
   resize() {
+    if (!this.isOn) return;
     const { clientWidth: width, clientHeight: height } = this.canvas;
     this.ratio = Math.min(devicePixelRatio || 1, 1.5) * pace.quality;
     this.canvas.width = Math.round(width * this.ratio);
@@ -547,7 +563,11 @@ class Snowfall {
       });
     this.isOn = value;
     this.canvas.classList.toggle("away", !value);
-    this.wake();
+    if (value) return this.resize();
+    // Faded out: its picture no longer takes up memory.
+    setTimeout(() => {
+      if (!this.isOn) this.canvas.width = this.canvas.height = 0;
+    }, 700);
   }
   wake() {
     if (this.isOn && this.stamps && this.width && !this.frame) this.frame = requestAnimationFrame((now) => this.draw(now));
@@ -608,7 +628,7 @@ class Snowfall {
     this.frame = 0;
     const calm = calmly.matches,
       gone = now - this.last;
-    if (!calm && gone >= 0 && gone < 12) return this.wake(); // Fast screens do not need every frame.
+    if (!calm && gone >= 0 && gone < (calmly.isLess ? 30 : 12)) return this.wake(); // Fast screens do not need every frame.
     if (!calm) pace.note(gone);
     this.last = now;
     const seconds = calm ? 0 : Math.max(0, Math.min(0.05, gone / 1000)),
@@ -621,16 +641,21 @@ class Snowfall {
     pen.setTransform(1, 0, 0, 1, 0, 0);
     pen.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-    this.places = this.grounds.map(({ node, cold, over = 0 }) => {
-      const { top, bottom } = node.getBoundingClientRect();
-      return { top: top - over, bottom, value: cold() };
-    });
-    // Glass panels and small print, where flakes only shimmer through. Above a button they stay bright.
-    const quiet = [];
-    for (const { node, keys, light } of this.quiet) {
-      const { left, right, top, bottom } = node.getBoundingClientRect();
-      if (bottom > 0 && top < height) quiet.push({ left, right, top, bottom, light, keys: keys.map((key) => key.getBoundingClientRect()) });
+    // Where things are only changes with scrolling, or slowly.
+    if (moved || !this.calmPlaces || now - this.looked > 250) {
+      this.looked = now;
+      this.places = this.grounds.map(({ node, cold, over = 0 }) => {
+        const { top, bottom } = node.getBoundingClientRect();
+        return { top: top - over, bottom, value: cold() };
+      });
+      // Headings, glass panels and small print, where flakes only shimmer through. Above a button they stay bright.
+      this.calmPlaces = [];
+      for (const { node, keys, light } of this.quiet) {
+        const { left, right, top, bottom } = node.getBoundingClientRect();
+        if (bottom > 0 && top < height) this.calmPlaces.push({ left, right, top, bottom, light, keys: keys.map((key) => key.getBoundingClientRect()) });
+      }
     }
+    const quiet = this.calmPlaces;
     const dimAt = (x, y) => {
       for (const area of quiet)
         if (x > area.left && x < area.right && y > area.top && y < area.bottom && !area.keys.some((key) => x > key.left && x < key.right && y > key.top - 64 && y < key.bottom)) return area.light;

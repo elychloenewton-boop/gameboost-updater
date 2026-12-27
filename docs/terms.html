@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-version="5.0.0">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,6 +7,7 @@
     <meta name="description" content="The rules for using UltraRocket, in plain words." />
     <link rel="canonical" href="https://elychloenewton-boop.github.io/gameboost-updater/terms.html" />
     <meta name="theme-color" content="#0d0e11" />
+    <meta name="color-scheme" content="dark" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="UltraRocket" />
     <meta property="og:title" content="Terms of service: UltraRocket" />
@@ -16,6 +17,7 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="UltraRocket, a game booster for Windows" />
+    <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="icon-48.png" sizes="48x48" type="image/png" />
     <link rel="apple-touch-icon" href="icon-192.png" />
@@ -38,6 +40,7 @@
         <path d="M1 4l10-1.4v8.6H1zm12-1.7L23 1v10.2H13zM1 13h10v8.5L1 20zm12 0h10v10l-10-1.3z" />
       </symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12" /></symbol>
+      <symbol id="whole" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></symbol>
       <symbol id="menu-sign" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
       <symbol id="motion" viewBox="0 0 24 24">
         <path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9zM19 16v5M16.5 18.5h5" />
@@ -55,7 +58,8 @@
           <a href="./#support">Support</a>
           <a href="https://discord.gg/tJJMPaShnv">Discord</a>
           <a class="only-menu" href="./#games">Supported games</a>
-          <a class="only-menu" href="getting-started.html">Getting started</a>
+          <a class="only-menu" href="guides.html">Guides</a>
+          <a class="only-menu" href="status.html">Status</a>
         </nav>
         <button class="round look-key" popovertarget="look" aria-label="Animation and season">
           <svg><use href="#motion" /></svg>
@@ -67,8 +71,15 @@
       </div>
     </header>
     <form id="look" popover aria-label="Animation and season">
-      <label class="switch"><span>Animations</span><input type="checkbox" name="moves" checked /></label>
       <fieldset>
+        <legend>Animations</legend>
+        <label><input type="radio" name="moves" value="auto" checked /> Automatic</label>
+        <label><input type="radio" name="moves" value="full" /> Full</label>
+        <label><input type="radio" name="moves" value="reduced" /> Reduced</label>
+        <label><input type="radio" name="moves" value="off" /> Off</label>
+        <p class="asked" hidden>Windows asks for less motion, so everything stands still.</p>
+      </fieldset>
+      <fieldset class="seasons">
         <legend>Season</legend>
         <label><input type="radio" name="season" value="auto" checked /> By the calendar</label>
         <label><input type="radio" name="season" value="none" /> None</label>
@@ -82,7 +93,7 @@
 <p>You may use UltraRocket for free on your own PCs. Please don’t sell it, pass it off as yours, or share changed copies of it under its name.</p>
 
 <h2>Your account</h2>
-<p>You sign in with your own Discord account, so Discord’s rules count too. You can delete your data at any time in the app.</p>
+<p><span class="v5">You can use UltraRocket without an account. If you sign in, it is</span><span class="v4">You sign in</span> with your own Discord account, so Discord’s rules count too. You can delete your data at any time in the app.</p>
 
 <h2>What we don’t promise</h2>
 <ul>
@@ -108,7 +119,7 @@
 
 <h2>Changes and questions</h2>
 <p>If these rules change, the date below changes, and we say so in our Discord. Questions? Open a ticket in <a href="https://discord.gg/tJJMPaShnv">our Discord</a>.</p>
-<p class="date">Last changed on 26 December 2026.</p>
+<p class="date">Last changed on 27 December 2026.</p>
     </main>
     <footer>
       <div class="wrap">
@@ -119,22 +130,26 @@
         <nav aria-label="Product">
           <h2>Product</h2>
           <a href="./#features">Features</a>
-          <a href="./#benchmarks">Benchmarks</a>
+          <a href="benchmarks.html">Benchmarks</a>
           <a href="games.html">Supported games</a>
           <a href="./#plans">Plans</a>
+          <a href="roadmap.html">Roadmap</a>
           <a href="./#download">Download</a>
         </nav>
         <nav aria-label="Help">
           <h2>Help</h2>
           <a href="getting-started.html">Getting started</a>
+          <a href="guides.html">Guides</a>
           <a href="support.html">Support</a>
           <a href="support.html#troubleshooting">Troubleshooting</a>
+          <a href="status.html">Status</a>
           <a href="changelog.html">Changelog</a>
         </nav>
         <nav aria-label="Community">
           <h2>Community</h2>
           <a href="https://discord.gg/tJJMPaShnv">Discord</a>
           <a href="https://github.com/elychloenewton-boop/gameboost-updater">GitHub</a>
+          <a href="press.html">Press and creators</a>
         </nav>
         <nav aria-label="Rules">
           <h2>Trust</h2>

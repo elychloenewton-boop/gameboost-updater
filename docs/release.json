@@ -1,20 +1,32 @@
 {
-    "tag_name":  "v4.1.0",
-    "published_at":  "2026-12-27T10:29:29Z",
+    "tag_name":  "v5.0.0",
+    "published_at":  "2026-12-27T15:23:09Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66832141,
-                       "digest":  "sha256:d7727bfe17e80368b26858f42cb6e53a53d58490a6e3a32d3442cc024b85c634"
+                       "size":  66974723,
+                       "digest":  "sha256:85054d3cea2bc37534bb7a2cac4c830e731ddff349000abb148f614b7d973ee3"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  2360025,
-                       "digest":  "sha256:ee23acd0810aa460f8ee8ebc2ae3f066951db2c30e3f3612e6d447a00b3d0b1a"
+                       "size":  2795225,
+                       "digest":  "sha256:a5d1e7f01a556b7ee677249ee3488ea995dbcc7130ab208b43a7e5bf1177ea93"
                    }
                ],
-    "body":  "**Fixed**\n- **Boost stays on in your matches:** UltraRocket used to switch Boost off and on during matches to compare the two, which could cause stutters. Now it only does that if you turn it on yourself.\n\n**New, part of Pro (not for sale yet)**\n- **Auto Tune:** tries other graphics settings each time you close your game, measures them and keeps what ran best. One click puts yours back.\n- **Game setups:** a screen size and a Boost profile for each game.\n- **Weekly report:** which games ran better or worse, and what got in the way.\n- **Sync:** your Boost profiles and game setups on another PC.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New, and free**\n- **Use it without an account:** choose \"guest\" at the start. You can still sign in later.\n- **Ultra Lite:** UltraRocket does as little as it can. Always, while you play, while minimised or on battery.\n- **Game Doctor:** say what is wrong with your game. It looks for the cause and says how sure it is.\n- **Rocket Coach:** tips from your own matches. Ignore one, or let it wait a week.\n- **One match up close:** a card with your numbers, a line through the whole match, and a picture to share.\n- **Benchmark:** record before and after a change, and see if it really made a difference.\n- **Protected apps:** pick apps that Boost must leave alone, like Discord or your music.\n- **Undo changes:** everything UltraRocket changed on one page, with one button to put it back.\n- **Quick search:** press Ctrl+K to find any page or game.\n\n**Better**\n- **Fix all shows its list first.** You choose, and it says what is good, what is less good and how to undo it.\n- **A Boost profile from a friend** is shown before it is used, and you pick the switches you want.\n- **Games:** right-click menu, sort by newest, bring back a game you took off, use the Boost settings of another game.\n- **Notifications** can be quiet for an hour or until tomorrow.\n- **Updates:** choose how often it looks. Test versions and going back to the version before are now only for testers: ask with **/beta** in our Discord.\n- Pages are only made when you open them, and less memory stays behind after you close the window.\n\n**Fixed**\n- **Stretched in Fortnite:** the game kept its own resolution. UltraRocket now sets it while Fortnite is closed, and puts yours back.\n\n**Your privacy**\n- **When you use the app signed in, your IP address is now saved too,** for 90 days, and only the owner sees it. That way, people who abuse UltraRocket can be blocked from signing in. As a guest nothing is saved. [What is saved](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html)\n\nBoost, putting things back, updates and all other free tools stay free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "4.1.0",
+                      "lines":  [
+                                    "Boost stays on in your matches: UltraRocket used to switch Boost off and on during matches to compare the two, which could cause stutters. Now it only does that if you turn it on yourself.",
+                                    "New, part of Pro (not for sale yet)",
+                                    "Auto Tune: tries other graphics settings each time you close your game, measures them and keeps what ran best. One click puts yours back.",
+                                    "Game setups: a screen size and a Boost profile for each game.",
+                                    "Weekly report: which games ran better or worse, and what got in the way.",
+                                    "Sync: your Boost profiles and game setups on another PC.",
+                                    "Everything that was free stays free."
+                                ]
+                  },
                   {
                       "version":  "4.0.5",
                       "lines":  [
@@ -35,12 +47,6 @@
                                     "All tools: everything UltraRocket can do on one page, in plain words, with a search. No more digging through the menu under your picture.",
                                     "Controller in 3D: drag it to turn it around, and pick the colour of its lights.",
                                     "PC check tells you whether your NVIDIA card can use DLSS, and what to use if it cannot."
-                                ]
-                  },
-                  {
-                      "version":  "4.0.2",
-                      "lines":  [
-                                    "Stretched resolution: pick a narrower size on the Boost settings page, such as 1440 x 1080. Your screen switches to it when a game starts and goes back when the game closes. \"Try it\" shows it for 10 seconds first. Off until you choose one."
                                 ]
                   }
               ]

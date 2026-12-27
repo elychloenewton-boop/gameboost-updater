@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-version="5.0.0">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,6 +7,7 @@
     <meta name="description" content="What UltraRocket saves, where it is kept, and how to see or delete it." />
     <link rel="canonical" href="https://elychloenewton-boop.github.io/gameboost-updater/privacy.html" />
     <meta name="theme-color" content="#0d0e11" />
+    <meta name="color-scheme" content="dark" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="UltraRocket" />
     <meta property="og:title" content="Privacy policy: UltraRocket" />
@@ -16,6 +17,7 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="UltraRocket, a game booster for Windows" />
+    <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="icon-48.png" sizes="48x48" type="image/png" />
     <link rel="apple-touch-icon" href="icon-192.png" />
@@ -38,6 +40,7 @@
         <path d="M1 4l10-1.4v8.6H1zm12-1.7L23 1v10.2H13zM1 13h10v8.5L1 20zm12 0h10v10l-10-1.3z" />
       </symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12" /></symbol>
+      <symbol id="whole" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></symbol>
       <symbol id="menu-sign" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
       <symbol id="motion" viewBox="0 0 24 24">
         <path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9zM19 16v5M16.5 18.5h5" />
@@ -55,7 +58,8 @@
           <a href="./#support">Support</a>
           <a href="https://discord.gg/tJJMPaShnv">Discord</a>
           <a class="only-menu" href="./#games">Supported games</a>
-          <a class="only-menu" href="getting-started.html">Getting started</a>
+          <a class="only-menu" href="guides.html">Guides</a>
+          <a class="only-menu" href="status.html">Status</a>
         </nav>
         <button class="round look-key" popovertarget="look" aria-label="Animation and season">
           <svg><use href="#motion" /></svg>
@@ -67,8 +71,15 @@
       </div>
     </header>
     <form id="look" popover aria-label="Animation and season">
-      <label class="switch"><span>Animations</span><input type="checkbox" name="moves" checked /></label>
       <fieldset>
+        <legend>Animations</legend>
+        <label><input type="radio" name="moves" value="auto" checked /> Automatic</label>
+        <label><input type="radio" name="moves" value="full" /> Full</label>
+        <label><input type="radio" name="moves" value="reduced" /> Reduced</label>
+        <label><input type="radio" name="moves" value="off" /> Off</label>
+        <p class="asked" hidden>Windows asks for less motion, so everything stands still.</p>
+      </fieldset>
+      <fieldset class="seasons">
         <legend>Season</legend>
         <label><input type="radio" name="season" value="auto" checked /> By the calendar</label>
         <label><input type="radio" name="season" value="none" /> None</label>
@@ -77,8 +88,8 @@
     <main class="paper" id="main">
 <h1>Privacy policy</h1>
 <p>
-  In short: you sign in with Discord, and what UltraRocket measures stays
-  on your PC.
+  In short: what UltraRocket measures stays on your PC. <span class="v5">You need no
+  account, and if you sign in, it is with Discord.</span><span class="v4">You sign in with Discord.</span>
 </p>
 
 <h2>On your PC</h2>
@@ -87,18 +98,35 @@
   paste yourself, with names and addresses taken out.
 </p>
 
+<h2 class="v5">Without an account</h2>
+<p class="v5">Our list keeps nothing about you. The app still asks GitHub for updates.</p>
+
 <h2>When you sign in with Discord</h2>
-<p>The developer’s private list then keeps:</p>
+<p>The developer’s private list then keeps this, until you delete it:</p>
 <ul>
-  <li>your Discord ID, name and username</li>
-  <li>your plan, and the number and state of a PayPal subscription</li>
-  <li>when you first and last used UltraRocket</li>
+  <li>your Discord ID, name and username, to know who you are</li>
+  <li>your plan, and the number and state of a PayPal subscription, to know if you have Pro</li>
+  <li class="v5">
+    the IP addresses you use UltraRocket from while signed in, so that people who abuse it can be kept out. Only the owner
+    sees them. Each is deleted 90 days after you last used it
+  </li>
+  <li>when you first and last used UltraRocket, which you and our team can see</li>
   <li>a scrambled key for each PC, so the app can find your entry</li>
+  <li>with Pro, if you use sync: your Boost profiles and game setups (the game’s file name, a screen size and a profile name), so another PC can get them</li>
 </ul>
 <p>
   Never your password, email, messages, card or PayPal details. The list
   is stored at Supabase. In our Discord server, a channel only the owner
-  can read notes who signed in and who has which plan.
+  can read notes who signed in<span class="v5">, from which IP address</span> and who has which plan. <span class="v5">The address is taken out of the note after 90 days.</span>
+</p>
+
+<h2 class="v5">If somebody abuses UltraRocket</h2>
+<p class="v5">
+  The owner can block an account, and the IP addresses it was used from, from
+  signing in. A block on an address ends after 90 days. A block on an
+  account, with your Discord ID and the reason, stays when you delete your data, or
+  deleting would be the way around it. “Save my data” shows it. Do you
+  think it is a mistake? Ask in our Discord.
 </p>
 
 <h2>When you show your game on Discord</h2>
@@ -114,21 +142,26 @@
     Ideas, bug reports, votes, feedback and sign-ups for testing are kept with
     your Discord ID until you delete your data.
   </li>
+  <li class="v5">
+    Test results and Boost profiles you share there are shown without your name, after our team has looked at them.
+    We keep them with your Discord ID until you delete them or your data.
+  </li>
 </ul>
 
 <h2>See it or delete it</h2>
 <p>
   In the app, open your account: “Save my data” gives you a file with
   everything on the list, and “Delete my data” removes it at once, with
-  your roles in our server. A running Pro has to be cancelled at PayPal
-  first. Notes about your sign-in that are already in the owner’s Discord
+  your roles in our server<span class="v5">, except a block</span>. A running Pro has to be cancelled at PayPal
+  first. <span class="v5">Notes about you in the owner’s Discord channel are removed
+  too, but that can take a while.</span><span class="v4">Notes about your sign-in that are already in the owner’s Discord
   channel are not removed by the button. Ask in our Discord and they will
-  be.
+  be.</span>
 </p>
 
 <h2>What the app connects to</h2>
 <ul>
-  <li>GitHub, to look for updates and to download them, also test versions if you ask for those</li>
+  <li>GitHub, to look for updates and to download them, also test versions <span class="v5">if you are a tester and switch them on</span><span class="v4">if you ask for those</span></li>
   <li>Discord, when you sign in, and for your profile picture</li>
   <li>our list at Supabase, when you are signed in, for the price of Pro, and for news about faults in our services</li>
   <li>
@@ -136,21 +169,21 @@
   </li>
 </ul>
 <p>
-  Like every site you visit, these see your IP address. We do not write
-  IP addresses into our list or our Discord.
+  Like every site you visit, these see your IP address. <span class="v5">We only keep it when you are signed in, as written above.</span><span class="v4">We do not write
+  IP addresses into our list or our Discord.</span>
 </p>
 
 <h2>This website and our Discord bot</h2>
 <p>
-  The website has no ads, trackers or cookies. Your browser remembers the newest version and your choices for animations and season. It is served by GitHub, and it
-  asks GitHub for the newest version and Supabase for the price.
+  The website has no ads, trackers or cookies. Your browser remembers the newest version and your choices for animations and season. The site is served by GitHub. The main page
+  asks GitHub for the newest version, and only the <a href="status.html">status page</a> asks our service at Supabase if everything works.
 </p>
 <p>
   Questions you ask our bot can be answered by an AI service, so do not
   put personal details in them. The bot keeps no questions. It keeps who
   asked for two days, to limit how many answers one person gets.
 </p>
-<p class="date">Last changed on 26 December 2026.</p>
+<p class="date">Last changed on 27 December 2026.</p>
 <p>Questions? <a href="https://discord.gg/tJJMPaShnv">Ask in our Discord</a>.</p>
     </main>
     <footer>
@@ -162,22 +195,26 @@
         <nav aria-label="Product">
           <h2>Product</h2>
           <a href="./#features">Features</a>
-          <a href="./#benchmarks">Benchmarks</a>
+          <a href="benchmarks.html">Benchmarks</a>
           <a href="games.html">Supported games</a>
           <a href="./#plans">Plans</a>
+          <a href="roadmap.html">Roadmap</a>
           <a href="./#download">Download</a>
         </nav>
         <nav aria-label="Help">
           <h2>Help</h2>
           <a href="getting-started.html">Getting started</a>
+          <a href="guides.html">Guides</a>
           <a href="support.html">Support</a>
           <a href="support.html#troubleshooting">Troubleshooting</a>
+          <a href="status.html">Status</a>
           <a href="changelog.html">Changelog</a>
         </nav>
         <nav aria-label="Community">
           <h2>Community</h2>
           <a href="https://discord.gg/tJJMPaShnv">Discord</a>
           <a href="https://github.com/elychloenewton-boop/gameboost-updater">GitHub</a>
+          <a href="press.html">Press and creators</a>
         </nav>
         <nav aria-label="Rules">
           <h2>Trust</h2>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-version="5.0.0">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guides: UltraRocket</title>
+    <meta name="description" content="Short guides in plain words: FPS in Fortnite and Roblox, stutters, Hz, ping, Boost profiles and putting settings back." />
+    <link rel="canonical" href="https://elychloenewton-boop.github.io/gameboost-updater/guides.html" />
+    <meta name="theme-color" content="#0d0e11" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="UltraRocket" />
+    <meta property="og:title" content="Guides: UltraRocket" />
+    <meta property="og:description" content="Short guides in plain words: FPS in Fortnite and Roblox, stutters, Hz, ping, Boost profiles and putting settings back." />
+    <meta property="og:url" content="https://elychloenewton-boop.github.io/gameboost-updater/guides.html" />
+    <meta property="og:image" content="https://elychloenewton-boop.github.io/gameboost-updater/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="UltraRocket, a game booster for Windows" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg class="shapes" aria-hidden="true">
+      <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fcfdff" />
+        <stop offset=".55" stop-color="#ecf1f8" />
+        <stop offset="1" stop-color="#c9d6e6" />
+      </linearGradient>
+      <linearGradient id="snowshade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c4d2e4" stop-opacity="0" />
+        <stop offset="1" stop-color="#9fb3cb" stop-opacity=".85" />
+      </linearGradient>
+      <symbol id="win" viewBox="0 0 24 24">
+        <path d="M1 4l10-1.4v8.6H1zm12-1.7L23 1v10.2H13zM1 13h10v8.5L1 20zm12 0h10v10l-10-1.3z" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12" /></symbol>
+      <symbol id="whole" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></symbol>
+      <symbol id="menu-sign" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="motion" viewBox="0 0 24 24">
+        <path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9zM19 16v5M16.5 18.5h5" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header>
+      <div class="glass bar" data-snow="19">
+        <a class="brand" href="./"><img src="icon-48.png" alt="" width="28" height="28" />UltraRocket</a>
+        <nav id="menu" popover aria-label="Main">
+          <a href="./#tour">Overview</a>
+          <a href="./#features">Features</a>
+          <a href="./#benchmarks">Benchmarks</a>
+          <a href="./#updates">Updates</a>
+          <a href="./#support">Support</a>
+          <a href="https://discord.gg/tJJMPaShnv">Discord</a>
+          <a class="only-menu" href="./#games">Supported games</a>
+          <a class="only-menu" href="guides.html">Guides</a>
+          <a class="only-menu" href="status.html">Status</a>
+        </nav>
+        <button class="round look-key" popovertarget="look" aria-label="Animation and season">
+          <svg><use href="#motion" /></svg>
+        </button>
+        <a class="key small" href="./#download">Download</a>
+        <button class="round menu-key" popovertarget="menu" aria-label="Menu">
+          <svg><use href="#menu-sign" /></svg>
+        </button>
+      </div>
+    </header>
+    <form id="look" popover aria-label="Animation and season">
+      <fieldset>
+        <legend>Animations</legend>
+        <label><input type="radio" name="moves" value="auto" checked /> Automatic</label>
+        <label><input type="radio" name="moves" value="full" /> Full</label>
+        <label><input type="radio" name="moves" value="reduced" /> Reduced</label>
+        <label><input type="radio" name="moves" value="off" /> Off</label>
+        <p class="asked" hidden>Windows asks for less motion, so everything stands still.</p>
+      </fieldset>
+      <fieldset class="seasons">
+        <legend>Season</legend>
+        <label><input type="radio" name="season" value="auto" checked /> By the calendar</label>
+        <label><input type="radio" name="season" value="none" /> None</label>
+      </fieldset>
+    </form>
+    <main class="paper" id="main">
+<h1>Guides</h1>
+<p>Short, and in plain words. New here? Begin with <a href="getting-started.html">Getting started</a>.</p>
+<label class="ask">Search <input type="search" id="ask" autocomplete="off" placeholder="stutter, ping, Hz" /></label>
+<p id="answers" role="status"></p>
+
+<section data-topic="more fps slow low graphics card processor cpu gpu lag" id="fps">
+  <h2>What helps most when a game is slow</h2>
+  <ol>
+    <li>Close what you do not need: browsers, launchers, recorders.</li>
+    <li>Plug in the charger of a laptop.</li>
+    <li>Lower shadows first, then effects, then view distance.</li>
+    <li>If that changes nothing, your processor is the limit. Then fewer programs and fewer players on the screen help more than graphics settings.</li>
+  </ol>
+</section>
+
+<section data-topic="epic performance mode settings" id="fortnite">
+  <h2>Fortnite</h2>
+  <ol>
+    <li>In Fortnite, open the video settings and choose Performance mode.</li>
+    <li>Put view distance on Near or Medium, and the rest low or off.</li>
+    <li>Look at the FPS limit there. It should not be below the Hz of your screen.</li>
+    <li>In UltraRocket, open Tune: it can do this for you while Fortnite is closed, and shows every change first.</li>
+  </ol>
+  <p>Boost gave <a href="benchmarks.html">no extra FPS on our own PC</a>. It may on yours, if other programs are busy.</p>
+</section>
+
+<section data-topic="settings graphics quality" id="roblox">
+  <h2>Roblox</h2>
+  <ol>
+    <li>In a game, press Esc and open Settings. Set Graphics Mode to Manual and lower the quality.</li>
+    <li>Look at Maximum Frame Rate there. A low number holds your FPS down.</li>
+    <li>Try another Roblox game. Some are heavy on every PC.</li>
+    <li>In UltraRocket, Tune has a preset for Roblox and puts it back after Roblox updates itself.</li>
+  </ol>
+  <p>Roblox decides itself which settings count, and can change that any day.</p>
+</section>
+
+<section data-topic="stutter frame time ms lag spikes 1% low" id="frames">
+  <h2>Stutters, and what a frame time is</h2>
+  <figure class="draw">
+    <div class="frames" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="long"></i><i></i><i></i><i></i><i></i></div>
+    <figcaption>Each block is one picture. The long one is a stutter.</figcaption>
+  </figure>
+  <p>A game is a row of pictures. The frame time is how long one of them takes. At 60 FPS that is about 17 thousandths of a second (ms).</p>
+  <p>When one picture takes much longer, you feel a stutter, even with a high average. So look at the slowest moments too: Results shows them as “1% low”.</p>
+</section>
+
+<section data-topic="hz refresh rate monitor screen 60 144" id="hz">
+  <h2>Hz: how fast your screen is</h2>
+  <figure class="draw">
+    <div class="screens" aria-hidden="true"><p><b>60 Hz</b><span><i></i></span></p><p><b>144 Hz</b><span><i></i></span></p></div>
+    <figcaption>A drawing, slowed down: more steps look smoother.</figcaption>
+  </figure>
+  <p>A 144 Hz screen can show 144 pictures a second. Windows sometimes leaves it at 60, and then you never see more than 60.</p>
+  <p>Look in Windows Settings, System, Display, Advanced display. PC check in UltraRocket also tells you.</p>
+</section>
+
+<section data-topic="lag internet network wifi latency connection" id="ping">
+  <h2>Ping: how far away the game is</h2>
+  <figure class="draw">
+    <div class="way" aria-hidden="true"><b>You</b><span><i></i></span><b>Server</b></div>
+    <figcaption>Ping is the time there and back.</figcaption>
+  </figure>
+  <ul>
+    <li>Low and steady is good. Jumping up and down feels worse than a bit higher.</li>
+    <li>Use a cable if you can, or 5 GHz Wi-Fi close to the router.</li>
+    <li>Pause downloads and films in the house.</li>
+    <li>Choose the region with the lowest ping in the game.</li>
+  </ul>
+  <p>No program can bring a far server closer. The Ping page in the app shows where the lag starts.</p>
+</section>
+
+<section data-topic="settings silent maximum balanced profile switch" id="boost">
+  <h2>Boost profiles</h2>
+  <p>A profile is a set of switches: which things Boost may do while you play. Every game can have its own.</p>
+  <ul>
+    <li>Not sure? Leave it as it is.</li>
+    <li>Do you talk or stream while you play? Keep those programs out of what Boost slows down.</li>
+    <li>Change one thing, play, and look at Results. Then you know what it did.</li>
+  </ul>
+</section>
+
+<section class="v5" data-topic="old pc light battery animations slow" id="ultra-lite">
+  <h2>Ultra Lite Mode</h2>
+  <p>UltraRocket itself should not be in your way. Ultra Lite Mode puts everything to sleep that is only for show: animations, 3D and seasons. It also looks at your PC less often.</p>
+  <p>Finding your games, Boost and putting everything back keep working. It is free, and good for older PCs and laptops on battery.</p>
+</section>
+
+<section data-topic="undo back reset recovery crash" id="undo">
+  <h2>Putting everything back</h2>
+  <ol>
+    <li>Quit your game. Boost puts everything back by itself.</li>
+    <li>Did your PC crash? Open UltraRocket once. It finishes putting things back.</li>
+    <li>Still not right? Open Boost settings and press “Put everything back”.</li>
+    <li>For a graphics preset, open the game in UltraRocket and take your old settings back.</li>
+  </ol>
+  <p class="v5">The page Changes and recovery shows what was changed.</p>
+  <p>If you uninstall UltraRocket, it puts your settings back first.</p>
+</section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div>
+          <a class="brand" href="./"><img src="icon-48.png" alt="" width="28" height="28" />UltraRocket</a>
+          <p>A free game booster for Windows 10 and 11.</p>
+        </div>
+        <nav aria-label="Product">
+          <h2>Product</h2>
+          <a href="./#features">Features</a>
+          <a href="benchmarks.html">Benchmarks</a>
+          <a href="games.html">Supported games</a>
+          <a href="./#plans">Plans</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="./#download">Download</a>
+        </nav>
+        <nav aria-label="Help">
+          <h2>Help</h2>
+          <a href="getting-started.html">Getting started</a>
+          <a href="guides.html">Guides</a>
+          <a href="support.html">Support</a>
+          <a href="support.html#troubleshooting">Troubleshooting</a>
+          <a href="status.html">Status</a>
+          <a href="changelog.html">Changelog</a>
+        </nav>
+        <nav aria-label="Community">
+          <h2>Community</h2>
+          <a href="https://discord.gg/tJJMPaShnv">Discord</a>
+          <a href="https://github.com/elychloenewton-boop/gameboost-updater">GitHub</a>
+          <a href="press.html">Press and creators</a>
+        </nav>
+        <nav aria-label="Rules">
+          <h2>Trust</h2>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+          <a href="security.html">Security and contact</a>
+        </nav>
+        <small>© 2026 UltraRocket. Not made or supported by Epic Games, Roblox, Microsoft or any other game company. All names belong to their owners.</small>
+      </div>
+    </footer>
+    <script src="page.js" defer></script>
+  </body>
+</html>

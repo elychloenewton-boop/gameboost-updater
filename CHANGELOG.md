@@ -2,6 +2,35 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 5.0.0 (2026-12-27)
+
+**New, and free**
+- **Use it without an account:** choose "guest" at the start. You can still sign in later.
+- **Ultra Lite:** UltraRocket does as little as it can. Always, while you play, while minimised or on battery.
+- **Game Doctor:** say what is wrong with your game. It looks for the cause and says how sure it is.
+- **Rocket Coach:** tips from your own matches. Ignore one, or let it wait a week.
+- **One match up close:** a card with your numbers, a line through the whole match, and a picture to share.
+- **Benchmark:** record before and after a change, and see if it really made a difference.
+- **Protected apps:** pick apps that Boost must leave alone, like Discord or your music.
+- **Undo changes:** everything UltraRocket changed on one page, with one button to put it back.
+- **Quick search:** press Ctrl+K to find any page or game.
+
+**Better**
+- **Fix all shows its list first.** You choose, and it says what is good, what is less good and how to undo it.
+- **A Boost profile from a friend** is shown before it is used, and you pick the switches you want.
+- **Games:** right-click menu, sort by newest, bring back a game you took off, use the Boost settings of another game.
+- **Notifications** can be quiet for an hour or until tomorrow.
+- **Updates:** choose how often it looks. Test versions and going back to the version before are now only for testers: ask with **/beta** in our Discord.
+- Pages are only made when you open them, and less memory stays behind after you close the window.
+
+**Fixed**
+- **Stretched in Fortnite:** the game kept its own resolution. UltraRocket now sets it while Fortnite is closed, and puts yours back.
+
+**Your privacy**
+- **When you use the app signed in, your IP address is now saved too,** for 90 days, and only the owner sees it. That way, people who abuse UltraRocket can be blocked from signing in. As a guest nothing is saved. [What is saved](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html)
+
+Boost, putting things back, updates and all other free tools stay free.
+
 ## 4.1.0 (2026-12-27)
 
 **Fixed**

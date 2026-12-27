@@ -16,13 +16,26 @@ const remember = {
   },
 };
 
-// ---- Movement: off when Windows asks for it, or with the switch here ----
+// ---- Movement: automatic, full, reduced or off. Windows asking for less motion always counts ----
+// "calmly.matches" says that everything stands still, "calmly.isLess" that there is less of everything.
 const asked = matchMedia("(prefers-reduced-motion: reduce)"),
   calmly = new EventTarget();
-let isStill = remember.get("moves") === "off";
-Object.defineProperty(calmly, "matches", { get: () => asked.matches || isStill });
+// "on" is what older versions of this page kept.
+let moves = ["full", "reduced", "off"].find((one) => one === remember.get("moves")) ?? "auto",
+  isStruggling = (navigator.deviceMemory ?? 8) <= 4 || (navigator.hardwareConcurrency ?? 8) <= 4 || !!navigator.connection?.saveData;
+Object.defineProperties(calmly, {
+  wish: { get: () => moves },
+  matches: { get: () => asked.matches || moves === "off" },
+  isLess: { get: () => !calmly.matches && (moves === "reduced" || (moves === "auto" && isStruggling)) },
+});
+// This device cannot keep up.
+calmly.tooMuch = () => {
+  isStruggling = true;
+  showCalm();
+};
 function showCalm() {
   document.documentElement.classList.toggle("still", calmly.matches);
+  document.documentElement.classList.toggle("less", calmly.isLess);
   calmly.dispatchEvent(new Event("change"));
 }
 asked.addEventListener("change", showCalm);
@@ -56,16 +69,17 @@ for (const { id, name } of SEASONS) {
     dot = document.createElement("input");
   Object.assign(dot, { type: "radio", name: "season", value: id });
   label.append(dot, " " + name);
-  look.querySelector("fieldset").append(label);
+  look.querySelector(".seasons").append(label);
 }
-look.elements.moves.checked = !isStill;
+look.elements.moves.value = moves;
+look.querySelector(".asked").hidden = !asked.matches;
 look.elements.season.value = wish;
 if (!look.elements.season.value) look.elements.season.value = wish = "auto";
 look.addEventListener("submit", (e) => e.preventDefault());
 look.addEventListener("change", (e) => {
   if (e.target.name === "moves") {
-    isStill = !e.target.checked;
-    remember.set("moves", isStill ? "off" : "on");
+    moves = e.target.value;
+    remember.set("moves", moves);
     showCalm();
   } else {
     wish = e.target.value;
@@ -74,7 +88,7 @@ look.addEventListener("change", (e) => {
   }
 });
 // Only the main page has a season to show.
-look.querySelector("fieldset").hidden = !$(".snowfall");
+look.querySelector(".seasons").hidden = !$(".snowfall");
 showCalm();
 
 // ---- Menu: closes once you have chosen ----
@@ -113,4 +127,68 @@ if (find) {
       kinds.forEach((one) => one.setAttribute("aria-pressed", one === button));
       showGames();
     });
+}
+
+// ---- Guides and support: search ----
+const ask = $("#ask");
+if (ask) {
+  const topics = all("[data-topic]"),
+    wordsOf = (text) => text.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim(),
+    texts = topics.map((topic) => wordsOf(topic.textContent + " " + topic.dataset.topic));
+  ask.addEventListener("input", () => {
+    const words = wordsOf(ask.value).split(" ").filter(Boolean);
+    let count = 0;
+    topics.forEach((topic, i) => {
+      topic.hidden = !words.every((word) => texts[i].includes(word));
+      if (!topic.hidden) count++;
+    });
+    $("#answers").textContent = !words.length ? "" : count ? `${count} ${count === 1 ? "answer" : "answers"}` : "Nothing found. Ask us in Discord, a person answers there.";
+  });
+}
+
+// ---- Status: only what was really looked at ----
+const service = $("#service");
+if (service) {
+  const again = $("#again"),
+    row = (id) => service.querySelector(`[data-part="${id}"]`);
+  const say = (id, state, text) => {
+    row(id).dataset.state = state;
+    row(id).querySelector("b").textContent = text;
+  };
+  const words = (tag, text) => Object.assign(document.createElement(tag), { textContent: String(text ?? "").slice(0, 600) });
+  const timeOf = (text) => {
+    const at = new Date(text ?? NaN);
+    return isNaN(at) ? "" : at.toLocaleString("en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  };
+  const list = (where, items, none) => $(where).replaceChildren(...(items.length ? items.flatMap(([title, more, when]) => [words("h3", title), words("p", more), words("small", when)]) : [words("p", none)]));
+  const lookNow = async () => {
+    again.disabled = true;
+    try {
+      const answer = await fetch("https://ujwtfmkosqjxbylnjayu.supabase.co/functions/v1/status", { signal: AbortSignal.timeout(12000) });
+      if (!answer.ok) throw Error("status: " + answer.status);
+      const now = await answer.json(),
+        age = Date.now() - Date.parse(now.at);
+      // An old answer says nothing about now.
+      if (!Array.isArray(now.services) || !(age < 10 * 60 * 1000)) throw Error("status: no use");
+      for (const id of ["website", "updates", "signin"]) {
+        const found = now.services.find((one) => one?.id === id);
+        if (typeof found?.ok === "boolean") say(id, found.ok ? "good" : "bad", found.ok ? "Works" : "Does not answer");
+        else say(id, "unknown", "Unknown");
+      }
+      say("backend", "good", "Works");
+      const problems = Array.isArray(now.incidents) ? now.incidents : null,
+        planned = Array.isArray(now.maintenance) ? now.maintenance : [];
+      list("#incidents", (problems ?? []).map((one) => [one.title, one.words, one.since ? "Since " + timeOf(one.since) : ""]), problems ? "No problem is being worked on right now." : "Unknown.");
+      list("#planned", planned.map((one) => ["Maintenance", one.words, [timeOf(one.from), timeOf(one.to)].filter(Boolean).join(" to ")]), "Nothing is planned.");
+      $("#checked").textContent = "Last checked: " + timeOf(now.at) + ", your time.";
+    } catch {
+      for (const id of ["website", "updates", "signin", "backend"]) say(id, "unknown", "Unknown");
+      for (const where of ["#incidents", "#planned"]) list(where, [], "Unknown.");
+      $("#checked").textContent = "We could not check just now, so this page does not guess. It can be your connection or our service.";
+    }
+    // Our side looks once a minute at most, so asking sooner brings nothing new.
+    setTimeout(() => (again.disabled = false), 15000);
+  };
+  again.addEventListener("click", lookNow);
+  lookNow();
 }

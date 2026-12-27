@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-version="5.0.0">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,6 +7,7 @@
     <meta name="description" content="Reduce stutters, optimise your PC and find out what holds your games back. Free for Windows 10 and 11, no ads, and every change can be undone." />
     <link rel="canonical" href="https://elychloenewton-boop.github.io/gameboost-updater/" />
     <meta name="theme-color" content="#0d0e11" />
+    <meta name="color-scheme" content="dark" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="UltraRocket" />
     <meta property="og:title" content="UltraRocket: free game booster for Windows 10 and 11" />
@@ -16,6 +17,7 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="UltraRocket, a game booster for Windows" />
+    <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="icon-48.png" sizes="48x48" type="image/png" />
     <link rel="apple-touch-icon" href="icon-192.png" />
@@ -30,9 +32,9 @@
         "description": "Reduce stutters, optimise your PC and find out what holds your games back. Free for Windows 10 and 11, no ads, and every change can be undone.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Windows 10, Windows 11",
-        "softwareVersion": "4.1.0",
+        "softwareVersion": "5.0.0",
         "datePublished": "2026-12-27",
-        "fileSize": "66.8 MB",
+        "fileSize": "67.0 MB",
         "url": "https://elychloenewton-boop.github.io/gameboost-updater/",
         "image": "https://elychloenewton-boop.github.io/gameboost-updater/share.jpg",
         "downloadUrl": "https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket.exe",
@@ -56,6 +58,7 @@
         <path d="M1 4l10-1.4v8.6H1zm12-1.7L23 1v10.2H13zM1 13h10v8.5L1 20zm12 0h10v10l-10-1.3z" />
       </symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12" /></symbol>
+      <symbol id="whole" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></symbol>
       <symbol id="menu-sign" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
       <symbol id="motion" viewBox="0 0 24 24">
         <path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9zM19 16v5M16.5 18.5h5" />
@@ -74,7 +77,8 @@
           <a href="./#support">Support</a>
           <a href="https://discord.gg/tJJMPaShnv">Discord</a>
           <a class="only-menu" href="./#games">Supported games</a>
-          <a class="only-menu" href="getting-started.html">Getting started</a>
+          <a class="only-menu" href="guides.html">Guides</a>
+          <a class="only-menu" href="status.html">Status</a>
         </nav>
         <button class="round look-key" popovertarget="look" aria-label="Animation and season">
           <svg><use href="#motion" /></svg>
@@ -86,8 +90,15 @@
       </div>
     </header>
     <form id="look" popover aria-label="Animation and season">
-      <label class="switch"><span>Animations</span><input type="checkbox" name="moves" checked /></label>
       <fieldset>
+        <legend>Animations</legend>
+        <label><input type="radio" name="moves" value="auto" checked /> Automatic</label>
+        <label><input type="radio" name="moves" value="full" /> Full</label>
+        <label><input type="radio" name="moves" value="reduced" /> Reduced</label>
+        <label><input type="radio" name="moves" value="off" /> Off</label>
+        <p class="asked" hidden>Windows asks for less motion, so everything stands still.</p>
+      </fieldset>
+      <fieldset class="seasons">
         <legend>Season</legend>
         <label><input type="radio" name="season" value="auto" checked /> By the calendar</label>
         <label><input type="radio" name="season" value="none" /> None</label>
@@ -119,12 +130,12 @@
             >
             <a class="key quiet" href="#how">See how it works</a>
           </div>
-          <small>Free for Windows 10 and 11. No ads. Reversible optimisations. You sign in with Discord.</small>
+          <small>Free for Windows 10 and 11. No ads. Reversible optimisations. <span class="v4">You sign in with Discord.</span><span class="v5">No account needed.</span></small>
         </div>
         <div class="space" aria-hidden="true"></div>
         <dl class="glass facts" data-snow>
-          <div><dt>Newest version</dt><dd><a id="version" href="#updates">4.1.0</a></dd></div>
-          <div><dt>Download</dt><dd id="heroSize">66.8 MB</dd></div>
+          <div><dt>Newest version</dt><dd><a id="version" href="#updates">5.0.0</a></dd></div>
+          <div><dt>Download</dt><dd id="heroSize">67.0 MB</dd></div>
           <div><dt>Released</dt><dd><time id="heroDate" datetime="2026-12-27">27 December 2026</time></dd></div>
           <div><dt>Runs on</dt><dd>Windows 10 and 11, 64-bit</dd></div>
         </dl>
@@ -179,6 +190,48 @@
         </div>
       </section>
 
+      <!-- Shown from version 5 on, see .v5 in style.css. -->
+      <section class="news v5" id="new">
+        <div class="wrap">
+          <div class="reveal">
+            <h2>Lighter, and better at finding problems</h2>
+            <p>New in 5.0.0, and free. The little pictures are examples.</p>
+          </div>
+          <ul class="reveal">
+            <li class="glass">
+              <div class="mini rest" aria-hidden="true"><span>Animations</span><span>3D</span><span>Seasons</span><b>Boost</b><b>Put back</b></div>
+              <h3>Ultra Lite Mode</h3>
+              <p>Everything that is only for show goes to sleep. Boost and putting your settings back keep working.</p>
+            </li>
+            <li class="glass">
+              <div class="mini talk" aria-hidden="true"><span>My game keeps stuttering</span><b>Memory is nearly full</b></div>
+              <h3>Game Doctor</h3>
+              <p>Pick what is wrong. It looks at your PC, shows what it found and what you can do about it.</p>
+            </li>
+            <li class="glass">
+              <div class="mini coach" aria-hidden="true"><img src="rocket.png" alt="" loading="lazy" width="256" height="256" /><b>Lower shadows could help here</b></div>
+              <h3>Rocket Coach</h3>
+              <p>Short tips from your own games. They are worked out on your PC, without AI.</p>
+            </li>
+            <li class="glass">
+              <div class="mini race" aria-hidden="true"><span>Off</span><i></i><b>On</b><i></i></div>
+              <h3>Benchmark Mode</h3>
+              <p>Play with Boost off and on and compare. It also tells you when nothing changed. Save the result as a card to share.</p>
+            </li>
+            <li class="glass">
+              <div class="mini undo" aria-hidden="true"><p>Power plan <b>↶</b></p><p>Shadows <b>↶</b></p></div>
+              <h3>Changes and recovery</h3>
+              <p>See what UltraRocket changed, all on one page, and put it back.</p>
+            </li>
+            <li class="glass">
+              <div class="mini quick" aria-hidden="true"><kbd>Ctrl</kbd><kbd>K</kbd></div>
+              <h3>Quick actions</h3>
+              <p>Press Ctrl and K in the app, type what you want, and you are there.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <section class="boost" id="boost">
         <div class="beams" aria-hidden="true"></div>
         <div class="wrap">
@@ -209,6 +262,7 @@
               One minute of a game, with Boost off and on. This is sample data, made up to show how to read it: your PC
               can gain more, less or nothing. The Boost test in the app measures your own games in turns and tells you.
             </p>
+            <p class="real"><b>Really measured:</b> on our own PC, Boost gave no extra FPS in Fortnite. <a href="benchmarks.html">See the test and why</a></p>
           </div>
           <figure class="glass chart reveal" data-snow>
             <div class="chart-top">
@@ -368,9 +422,13 @@
             </details>
             <details>
               <summary>What data does it collect?</summary>
-              <p>Signing in saves your Discord name and ID, your plan, and when you first and last used it. Your games, results and settings stay on your PC. <a href="privacy.html">Read the privacy policy</a>.</p>
+              <p><span class="v5">Without an account, our list keeps nothing about you. </span>Signing in saves your Discord name and ID, your plan, and when you first and last used it. Your games, results and settings stay on your PC. <a href="privacy.html">Read the privacy policy</a>.</p>
             </details>
-            <details>
+            <details class="v5">
+              <summary>Can I use it without an account?</summary>
+              <p>Yes. Boost, updates and putting your settings back work without one. Signing in with Discord is your choice.</p>
+            </details>
+            <details class="v4">
               <summary>Do I need an account?</summary>
               <p>Yes, a Discord account. You sign in on Discord’s own page, so UltraRocket never sees your password.</p>
             </details>
@@ -390,14 +448,13 @@
         <div class="wrap">
           <div class="reveal">
             <h2>Newest version</h2>
-            <a id="release" class="giant" href="https://github.com/elychloenewton-boop/gameboost-updater/releases/latest" target="_blank" rel="noopener">4.1.0</a>
-            <p id="released"><time datetime="2026-12-27">27 December 2026</time> · <span id="bothSizes">66.8 MB, or 2.4 MB without the .NET runtime</span></p>
+            <a id="release" class="giant" href="https://github.com/elychloenewton-boop/gameboost-updater/releases/latest" target="_blank" rel="noopener">5.0.0</a>
+            <p id="released"><time datetime="2026-12-27">27 December 2026</time> · <span id="bothSizes">67.0 MB, or 2.8 MB without the .NET runtime</span></p>
             <p id="status" role="status"></p>
-            <p id="beta" hidden></p>
             <a class="key small" href="#download">Download options</a>
           </div>
           <div class="reveal">
-            <ul id="changes"><li>Boost stays on in your matches: UltraRocket used to switch Boost off and on during matches to compare the two, which could cause stutters. Now it only does that if you turn it on yourself.</li><li>New, part of Pro (not for sale yet)</li><li>Auto Tune: tries other graphics settings each time you close your game, measures them and keeps what ran best. One click puts yours back.</li><li>Game setups: a screen size and a Boost profile for each game.</li></ul>
+            <ul id="changes"><li>New, and free</li><li>Use it without an account: choose &quot;guest&quot; at the start. You can still sign in later.</li><li>Ultra Lite: UltraRocket does as little as it can. Always, while you play, while minimised or on battery.</li><li>Game Doctor: say what is wrong with your game. It looks for the cause and says how sure it is.</li></ul>
             <div id="older"></div>
             <a class="read" href="changelog.html">Everything that changed <svg aria-hidden="true"><use href="#arrow" /></svg></a>
           </div>
@@ -415,21 +472,23 @@
                 <li>PC check, memory and graphics presets</li>
                 <li>Ping, controller and keyboard tests</li>
                 <li>Results and the stutter finder</li>
+                <li class="v5">Ultra Lite Mode, Game Doctor and Rocket Coach</li>
                 <li>Every update</li>
               </ul>
               <a class="key small" href="#download">Download</a>
             </div>
             <div class="glass tier pro">
               <h3>Pro, coming later</h3>
-              <p class="price"><b>$2.99</b> a month<span id="local-price"></span></p>
+              <p class="price">Planned: <b>$2.99</b> a month</p>
               <ul>
                 <li>Everything in Free</li>
-                <li>Colors for the app</li>
+                <li>Auto Tune: tries graphics settings and keeps what ran best</li>
+                <li>A setup for each game, also on another PC</li>
+                <li>A weekly report and colors for the app</li>
                 <li>A Pro role in our Discord</li>
               </ul>
               <p>
-                Not for sale yet: do not pay anyone who offers to sell it. It will be charged in US dollars, so your
-                bank’s rate can differ a little.
+                Not for sale yet, and the price can still change. Do not pay anyone who offers to sell it.
               </p>
             </div>
           </div>
@@ -445,11 +504,11 @@
             <div id="live" hidden>
               <p><b id="downloads"></b> downloads, automatic updates included</p>
               <p><b id="versions"></b> versions released</p>
-              <small>Counted by GitHub. These numbers use nothing from your PC.</small>
+              <small>Counted by GitHub<span id="counted"></span>. These are downloads, not people: one person can count many times.</small>
             </div>
           </div>
           <dl class="reveal">
-            <div><dt>Something does not work</dt><dd>Try the <a href="support.html#troubleshooting">troubleshooting steps</a>, then open a ticket. Only you and our helpers can read it.</dd></div>
+            <div><dt>Something does not work</dt><dd>Try the <a href="support.html#troubleshooting">troubleshooting steps</a> and look at <a href="status.html">the status</a>, then open a ticket. Only you and our helpers can read it.</dd></div>
             <div><dt>You found a bug</dt><dd>Report it in the server. “Copy the report” on the app’s Help page collects what we need, without your name or folders.</dd></div>
             <div><dt>You have an idea</dt><dd>Post it under suggestions. Other players vote on it.</dd></div>
             <div><dt>You want the news</dt><dd>Every new version is announced there, with what changed.</dd></div>
@@ -467,7 +526,7 @@
             </details>
             <details>
               <summary>Will I get more FPS?</summary>
-              <p>It depends on your PC, and some gain nothing. Boost helps most when other programs get in your game’s way. If your graphics card is already working as hard as it can, a lower graphics preset helps more.</p>
+              <p>It depends on your PC, and some gain nothing: <a href="benchmarks.html">on our own PC, Boost did not</a>. Boost helps most when other programs get in your game’s way. If your graphics card is already working as hard as it can, a lower graphics preset helps more.</p>
             </details>
             <details>
               <summary>Does it work with my hardware?</summary>
@@ -505,16 +564,22 @@
             <a class="key full" href="https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket.exe"
               ><svg class="solid" aria-hidden="true"><use href="#win" /></svg><span>UltraRocket.exe</span></a
             >
-            <small id="fullSize">4.1.0, 66.8 MB</small>
+            <small id="fullSize">5.0.0, 67.0 MB</small>
             <p>Includes everything you need. Works right away.</p>
             <div class="other">
               <a class="compact" href="https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket-small.exe"><span>UltraRocket-small.exe</span></a>
-              <small id="smallSize">4.1.0, 2.4 MB</small>
+              <small id="smallSize">5.0.0, 2.8 MB</small>
               <p>
                 A much smaller file, if you have the
                 <a href="https://dotnet.microsoft.com/en-us/download/dotnet/8.0" target="_blank" rel="noopener">.NET 8 Desktop Runtime (x64)</a>.
               </p>
             </div>
+            <ul class="good">
+              <li>For Windows 10 and 11, 64-bit. Not for ARM.</li>
+              <li>Windows may say “unknown publisher”. <a href="security.html#publisher">Why that is</a></li>
+              <li><a href="getting-started.html">How to install it</a></li>
+              <li><a href="changelog.html">What is new</a></li>
+            </ul>
             <details class="sums" id="sums" hidden>
               <summary>Check your download</summary>
               <p>In PowerShell, <code>Get-FileHash</code> with the name of the file has to show the same SHA-256 as here.</p>
@@ -532,7 +597,7 @@
       <img alt="" width="1200" height="720" />
       <div>
         <button aria-label="Previous picture">←</button><span aria-live="polite"></span><button aria-label="Next picture">→</button
-        ><button aria-label="Close">×</button>
+        ><button aria-label="Whole screen" aria-pressed="false"><svg aria-hidden="true"><use href="#whole" /></svg></button><button aria-label="Close">×</button>
       </div>
     </dialog>
 
@@ -545,22 +610,26 @@
         <nav aria-label="Product">
           <h2>Product</h2>
           <a href="./#features">Features</a>
-          <a href="./#benchmarks">Benchmarks</a>
+          <a href="benchmarks.html">Benchmarks</a>
           <a href="games.html">Supported games</a>
           <a href="./#plans">Plans</a>
+          <a href="roadmap.html">Roadmap</a>
           <a href="./#download">Download</a>
         </nav>
         <nav aria-label="Help">
           <h2>Help</h2>
           <a href="getting-started.html">Getting started</a>
+          <a href="guides.html">Guides</a>
           <a href="support.html">Support</a>
           <a href="support.html#troubleshooting">Troubleshooting</a>
+          <a href="status.html">Status</a>
           <a href="changelog.html">Changelog</a>
         </nav>
         <nav aria-label="Community">
           <h2>Community</h2>
           <a href="https://discord.gg/tJJMPaShnv">Discord</a>
           <a href="https://github.com/elychloenewton-boop/gameboost-updater">GitHub</a>
+          <a href="press.html">Press and creators</a>
         </nav>
         <nav aria-label="Rules">
           <h2>Trust</h2>

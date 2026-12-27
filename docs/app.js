@@ -1,5 +1,5 @@
 const repo = "https://github.com/elychloenewton-boop/gameboost-updater";
-const api = "https://api.github.com/repos/elychloenewton-boop/gameboost-updater/releases?per_page=100";
+const api = "https://api.github.com/repos/elychloenewton-boop/gameboost-updater/releases?per_page=30";
 
 // ---- The newest version ----
 const isVersion = (r) => /^v\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(r?.tag_name) && !r.draft && Array.isArray(r.assets);
@@ -25,6 +25,7 @@ function display(r) {
     version = r.tag_name.slice(1),
     made = new Date(r.published_at);
   sums(r);
+  document.documentElement.dataset.version = version; // Words about a version show themselves with it, see style.css.
   $("#version").textContent = $("#release").textContent = version;
   $("#release").href = repo + "/releases/tag/" + r.tag_name;
   if (!isNaN(made)) {
@@ -69,40 +70,35 @@ function showOlder(older) {
 }
 // How often UltraRocket was downloaded. GitHub counts that itself.
 const isApp = (a) => /^(UltraRocket|GameBoost)(-small)?\.exe$/.test(a.name);
-function showCounts({ downloads, versions }) {
-  if (!downloads) return;
+function showCounts({ downloads, versions, when }) {
+  if (!(downloads > 0 && versions > 0)) return;
   $("#downloads").textContent = downloads.toLocaleString("en");
   $("#versions").textContent = versions;
+  const day = new Date(when ?? NaN);
+  $("#counted").textContent = isNaN(day) ? "" : ` on ${day.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`;
   $("#live").hidden = false;
 }
-function showAll({ stable, test, older, counts }) {
+function showAll({ stable, older, counts }) {
   display(stable);
   showOlder(older);
   showCounts(counts);
-  const beta = $("#beta");
-  beta.hidden = !test;
-  if (test) beta.replaceChildren("For testers: ", Object.assign(node("a", "test version " + test.slice(1)), { href: repo + "/releases/tag/" + test }), ". It can have faults.");
 }
 // One question to GitHub brings everything. It answers 60 an hour for one connection, so an answer counts for ten minutes,
 // also in other tabs and after a reload.
 const FRESH = 10 * 60 * 1000;
 function remembered() {
   try {
-    const kept = JSON.parse(remember.get("releases.4"));
+    const kept = JSON.parse(remember.get("releases.5"));
     return isVersion(kept.stable) && Array.isArray(kept.older) ? kept : null;
   } catch {
     return null;
   }
 }
-async function askGitHub() {
-  const releases = [];
-  for (let page = 1; page <= 10; page++) {
-    const response = await fetch(`${api}&page=${page}`, { signal: AbortSignal.timeout(9500) });
-    if (!response.ok) throw Error("GitHub: " + response.status);
-    const some = await response.json();
-    releases.push(...some);
-    if (some.length < 100) break;
-  }
+async function askGitHub(known) {
+  const response = await fetch(api, { signal: AbortSignal.timeout(9500) });
+  if (!response.ok) throw Error("GitHub: " + response.status);
+  const releases = await response.json();
+  if (!Array.isArray(releases)) throw Error("GitHub: not a list");
   const good = releases.filter(isVersion).sort(newerFirst),
     stable = good.filter((r) => !r.prerelease),
     first = stable[0];
@@ -115,40 +111,46 @@ async function askGitHub() {
       body: first.body,
       assets: first.assets.map(({ name, size, digest }) => ({ name, size, digest })),
     },
-    test: good[0].prerelease ? good[0].tag_name : null,
     older: stable.slice(1, 5).map((r) => ({ version: r.tag_name.slice(1), lines: linesOf(r) })),
-    counts: {
-      downloads: stable.reduce((sum, r) => sum + r.assets.filter(isApp).reduce((all, a) => all + (Number(a.download_count) || 0), 0), 0),
-      versions: stable.length,
-    },
+    counts: countOf(stable, releases.length === MOST ? known : null),
   };
+}
+// One answer holds the newest 30 versions. When there are more, the older ones are only in the count made with the last version:
+// then the higher of the two is shown, which is never too much.
+const MOST = 30;
+function countOf(stable, known) {
+  const downloads = stable.reduce((sum, r) => sum + r.assets.filter(isApp).reduce((all, a) => all + (Number(a.download_count) || 0), 0), 0);
+  return known?.downloads > downloads ? known : { downloads, versions: Math.max(stable.length, known?.versions ?? 0), when: Date.now() };
 }
 // release.json goes online with every version, for when GitHub does not answer.
 async function fromHere() {
   const r = await (await fetch("release.json", { cache: "no-cache" })).json();
   if (!isVersion(r)) throw Error("release.json");
-  return { stable: r, test: null, older: r.older ?? [], counts: r.counts ?? {} };
+  return { stable: r, older: r.older ?? [], counts: { ...r.counts, when: r.published_at } };
 }
-let isAsking = false;
+let isAsking = false,
+  here = null;
+// An answer from before the version in release.json came out is too old, however fresh it is.
+const isFresh = (kept) => kept && Date.now() - kept.when < FRESH && !(here && Date.parse(here.stable.published_at) > kept.when);
 async function refresh() {
-  const kept = remembered();
-  if (isAsking || document.hidden || (kept && Date.now() - kept.when < FRESH)) return;
+  if (isAsking || document.hidden || isFresh(remembered())) return;
   isAsking = true;
   try {
-    const now = await askGitHub();
-    remember.set("releases.4", JSON.stringify(now));
+    const now = await askGitHub(here?.counts);
+    remember.set("releases.5", JSON.stringify(now));
     showAll(now);
     $("#status").textContent = "";
   } catch {
-    $("#status").textContent = "GitHub did not answer just now. This is the newest version this page knows of.";
+    $("#status").textContent = navigator.onLine ? "GitHub did not answer just now. This is the newest version this page knows of." : "You are offline. GitHub did not answer, so this is the newest version this page knows of.";
   } finally {
     isAsking = false;
   }
 }
 (async () => {
   const kept = remembered();
-  const here = await fromHere().catch(() => null);
-  const best = [kept, here].filter(Boolean).sort((a, b) => newerFirst(a.stable, b.stable))[0];
+  here = await fromHere().catch(() => null);
+  // What GitHub said a moment ago counts. Otherwise the newest version anyone knows of.
+  const best = isFresh(kept) ? kept : [kept, here].filter(Boolean).sort((a, b) => newerFirst(a.stable, b.stable))[0];
   if (best) showAll(best);
   await refresh();
 })();
@@ -158,9 +160,9 @@ document.addEventListener("visibilitychange", refresh);
 // ---- Snow ----
 const snowfall = new Snowfall($(".snowfall"));
 let stageCold = 0; // How light the tour's background is right now.
-snowfall.quiet = all(".facts, .intro p, .intro small, .board, .panels, .chart, .bench h2 + p, .boost h2 + p, .hint, .download p, .download small, .caption p, .how li, .people dl, .also, .tier").map((node) => ({
+snowfall.quiet = all(".hero h1, .get, .caption h2, .boost h2, .features h2, .download h2, .news h2, .news h2 + p, .news .glass, .facts, .intro p, .intro small, .board, .panels, .chart, .bench h2 + p, .boost h2 + p, .hint, .download p, .download small, .caption p, .how li, .people dl, .also, .tier").map((node) => ({
   node,
-  keys: [...node.querySelectorAll(".key")],
+  keys: node.matches(".get") ? [] : [...node.querySelectorAll(".key")],
   light: node.matches(".glass") ? 0.16 : 0.3,
 }));
 snowfall.grounds = [
@@ -334,7 +336,29 @@ $(".shots").onclick = () => {
 };
 controls[0].onclick = () => zoom(zoomIndex - 1);
 controls[1].onclick = () => zoom(zoomIndex + 1);
-controls[2].onclick = () => viewer.close();
+// The whole screen, where the browser can do that.
+controls[2].hidden = !document.fullscreenEnabled;
+controls[2].onclick = () => (document.fullscreenElement ? document.exitFullscreen() : viewer.requestFullscreen()).catch(() => {});
+viewer.addEventListener("fullscreenchange", () => controls[2].setAttribute("aria-pressed", !!document.fullscreenElement));
+controls[3].onclick = () => viewer.close();
+viewer.onclose = () => document.fullscreenElement && document.exitFullscreen().catch(() => {});
+// Swiping with a finger.
+let touchX = null;
+viewer.addEventListener("pointerdown", (e) => (touchX = e.pointerType === "touch" ? e.clientX : null));
+viewer.addEventListener("pointerup", (e) => {
+  if (touchX === null) return;
+  const way = e.clientX - touchX;
+  touchX = null;
+  if (Math.abs(way) > 45) zoom(zoomIndex + (way < 0 ? 1 : -1));
+});
+steps.onkeydown = (e) => {
+  const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!way) return;
+  e.preventDefault();
+  const next = steps.children[([...steps.children].indexOf(document.activeElement) + way + shots.length) % shots.length];
+  next.focus({ preventScroll: true });
+  next.click();
+};
 viewer.onclick = (e) => {
   if (e.target === viewer) viewer.close();
 };
@@ -467,7 +491,7 @@ const resize = new ResizeObserver(measure);
 addEventListener("resize", measure);
 addEventListener("scroll", queue, { passive: true });
 addEventListener("pointermove", (e) => {
-  if (e.pointerType !== "mouse" || calmly.matches || scrollY > origin + span + h) return;
+  if (e.pointerType !== "mouse" || calmly.matches || calmly.isLess || scrollY > origin + span + h) return;
   mouseX = (e.clientX / innerWidth) * 2 - 1;
   mouseY = (e.clientY / innerHeight) * 2 - 1;
   queue();
@@ -709,57 +733,8 @@ all(".reveal").forEach((el) => {
 });
 const links = all('.bar nav a[href*="#"]:not(.only-menu)'),
   places = links.map((link) => $(link.hash));
-const here = new IntersectionObserver(
+const reading = new IntersectionObserver(
   (entries) => entries.forEach((e) => links[places.indexOf(e.target)].toggleAttribute("aria-current", e.isIntersecting)),
   { rootMargin: "-45% 0px -54% 0px" },
 );
-places.forEach((place) => here.observe(place));
-
-// ---- The price in the visitor's own money ----
-// The clock of the device says best where someone is: many people outside the USA have their browser in US English.
-const zones = {
-  AUD: /^Australia\//,
-  BRL: /^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Manaus|Belem|Cuiaba|Campo_Grande|Porto_Velho|Maceio|Araguaina)$/,
-  CAD: /^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Moncton|Montreal|Whitehorse|Yellowknife)$/,
-  CHF: /^Europe\/(Zurich|Vaduz)$/,
-  CNY: /^Asia\/(Shanghai|Chongqing|Urumqi)$/,
-  CZK: /^Europe\/Prague$/,
-  DKK: /^Europe\/Copenhagen$/,
-  GBP: /^Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)$/,
-  HKD: /^Asia\/Hong_Kong$/,
-  HUF: /^Europe\/Budapest$/,
-  IDR: /^Asia\/(Jakarta|Makassar|Jayapura|Pontianak)$/,
-  ILS: /^Asia\/(Jerusalem|Tel_Aviv)$/,
-  INR: /^Asia\/(Kolkata|Calcutta)$/,
-  ISK: /^Atlantic\/Reykjavik$/,
-  JPY: /^Asia\/Tokyo$/,
-  KRW: /^Asia\/Seoul$/,
-  MXN: /^America\/(Mexico_City|Monterrey|Merida|Tijuana|Cancun|Chihuahua|Hermosillo|Mazatlan)$/,
-  MYR: /^Asia\/(Kuala_Lumpur|Kuching)$/,
-  NOK: /^Europe\/Oslo$/,
-  NZD: /^Pacific\/(Auckland|Chatham)$/,
-  PHP: /^Asia\/Manila$/,
-  PLN: /^Europe\/Warsaw$/,
-  RON: /^Europe\/Bucharest$/,
-  SEK: /^Europe\/Stockholm$/,
-  SGD: /^Asia\/Singapore$/,
-  THB: /^Asia\/Bangkok$/,
-  TRY: /^(Europe|Asia)\/Istanbul$/,
-  ZAR: /^Africa\/Johannesburg$/,
-  EUR: /^Europe\/(Amsterdam|Andorra|Athens|Berlin|Bratislava|Brussels|Busingen|Dublin|Helsinki|Lisbon|Ljubljana|Luxembourg|Madrid|Malta|Mariehamn|Monaco|Paris|Podgorica|Riga|Rome|San_Marino|Sofia|Tallinn|Vatican|Vienna|Vilnius|Zagreb)$|^Asia\/(Nicosia|Famagusta)$|^Atlantic\/(Canary|Madeira|Azores)$|^Africa\/Ceuta$/,
-};
-const currencyOf = (zone) => Object.keys(zones).find((code) => zones[code].test(zone)) ?? "USD";
-async function showLocalPrice(zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "") {
-  const currency = currencyOf(zone);
-  if (currency === "USD") return;
-  try {
-    const answer = await fetch("https://ujwtfmkosqjxbylnjayu.supabase.co/functions/v1/prices");
-    const { pro, rates } = await answer.json();
-    if (!(rates[currency] > 0)) return;
-    const money = new Intl.NumberFormat(navigator.language, { style: "currency", currency, currencyDisplay: "narrowSymbol" });
-    $("#local-price").textContent = `, about ${money.format(pro.usd * rates[currency])} ${currency}`;
-  } catch {
-    // The price in dollars is already there.
-  }
-}
-showLocalPrice();
+places.forEach((place) => reading.observe(place));
