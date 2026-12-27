@@ -2,6 +2,12 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 4.0.4 (2026-12-27)
+
+**New**
+- **A better tour:** it lights up the real button or tab and points at it, in nine short steps. Watch it again any time with "Start the tour" on the Help page.
+- **Help** now answers how to play stretched and where to find things.
+
 ## 4.0.3 (2026-12-27)
 
 **New**
