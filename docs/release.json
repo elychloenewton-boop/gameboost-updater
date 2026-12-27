@@ -1,20 +1,26 @@
 {
-    "tag_name":  "v4.0.2",
-    "published_at":  "2026-12-27T09:33:24Z",
+    "tag_name":  "v4.0.3",
+    "published_at":  "2026-12-27T09:52:23Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66804009,
-                       "digest":  "sha256:0c0d61f83be862cd03a6d3937159f44ed32feacbb65d729721cfd34a8802a793"
+                       "size":  66813648,
+                       "digest":  "sha256:f53f3891833ee9e7963bbc80762876d87484a68cf00e076efc7b34e1392b34ee"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  2279129,
-                       "digest":  "sha256:d5e1f2343e251cb9f4c9befe361d6449b77476a31a0b7a8ea1a44b91713649d3"
+                       "size":  2308313,
+                       "digest":  "sha256:8edd5003f9207ce7aacf6d93b16407046557e2bb3bf9fabb77b8469fb46747a1"
                    }
                ],
-    "body":  "**New**\n- **Stretched resolution:** pick a narrower size on the Boost settings page, such as 1440 x 1080. Your screen switches to it when a game starts and goes back when the game closes. \"Try it\" shows it for 10 seconds first. Off until you choose one.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New**\n- **Screen:** stretched resolution has its own page now. You see your normal screen next to the stretched one before you pick a size.\n- **All tools:** everything UltraRocket can do on one page, in plain words, with a search. No more digging through the menu under your picture.\n- **Controller in 3D:** drag it to turn it around, and pick the colour of its lights.\n- **PC check** tells you whether your NVIDIA card can use DLSS, and what to use if it cannot.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "4.0.2",
+                      "lines":  [
+                                    "Stretched resolution: pick a narrower size on the Boost settings page, such as 1440 x 1080. Your screen switches to it when a game starts and goes back when the game closes. \"Try it\" shows it for 10 seconds first. Off until you choose one."
+                                ]
+                  },
                   {
                       "version":  "4.0.1",
                       "lines":  [
@@ -47,16 +53,6 @@
                       "lines":  [
                                     "Colors for the app: ice blue, violet, mint, gold and pink next to rocket red, under App settings. Everyone can try them. Keeping one comes with Pro.",
                                     "The price of Pro: the Account page shows it, also in your own currency with the rate of the day. Pro is not for sale yet."
-                                ]
-                  },
-                  {
-                      "version":  "3.12.0",
-                      "lines":  [
-                                    "Full controller test: see how round your sticks turn, how often and how evenly the controller reports, and whether a button presses twice by itself. Works for PlayStation controllers too.",
-                                    "Setup guide for your own controller, with the dead zones the test measured.",
-                                    "Switch apps while you play: the app you open, like Spotify, runs at full speed again until you leave it.",
-                                    "Games with an anti-cheat are never touched while they run. Windows gives them their priority when they start.",
-                                    "The controller is left alone as soon as a game or its anti-cheat starts."
                                 ]
                   }
               ]

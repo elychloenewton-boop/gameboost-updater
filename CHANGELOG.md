@@ -2,6 +2,14 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 4.0.3 (2026-12-27)
+
+**New**
+- **Screen:** stretched resolution has its own page now. You see your normal screen next to the stretched one before you pick a size.
+- **All tools:** everything UltraRocket can do on one page, in plain words, with a search. No more digging through the menu under your picture.
+- **Controller in 3D:** drag it to turn it around, and pick the colour of its lights.
+- **PC check** tells you whether your NVIDIA card can use DLSS, and what to use if it cannot.
+
 ## 4.0.2 (2026-12-27)
 
 **New**
