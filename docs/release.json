@@ -1,20 +1,27 @@
 {
-    "tag_name":  "v4.0.4",
-    "published_at":  "2026-12-27T10:00:50Z",
+    "tag_name":  "v4.0.5",
+    "published_at":  "2026-12-27T10:05:11Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66817607,
-                       "digest":  "sha256:5a840964b47a5ae59dcea6b5a7366b053eeafd9ac91e38af14d9266622b97b06"
+                       "size":  66817937,
+                       "digest":  "sha256:399cc1730d8ac1ab894ef992cf2debcfeaabe02257ca18ae6fcd6bdc2ed17e5f"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  2318553,
-                       "digest":  "sha256:6535da88466956f6cd5a1f4427a6d8027462802a19b23a94842dc1473b7f8722"
+                       "size":  2319577,
+                       "digest":  "sha256:1dce0652028970ba2df4b78d524aa6cf13c61688d52b984b55d7ef3ad89880db"
                    }
                ],
-    "body":  "**New**\n- **A better tour:** it lights up the real button or tab and points at it, in nine short steps. Watch it again any time with \"Start the tour\" on the Help page.\n- **Help** now answers how to play stretched and where to find things.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**Fixed**\n- **Updates show up by themselves:** UltraRocket now looks for a new version every 10 minutes instead of every 4 hours, and \"Update ready\" appears at the top. It still never looks while you play.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "4.0.4",
+                      "lines":  [
+                                    "A better tour: it lights up the real button or tab and points at it, in nine short steps. Watch it again any time with \"Start the tour\" on the Help page.",
+                                    "Help now answers how to play stretched and where to find things."
+                                ]
+                  },
                   {
                       "version":  "4.0.3",
                       "lines":  [
@@ -36,25 +43,6 @@
                                     "Fix all: one button on the PC check page does every safe fix on the list: Game Mode, background recording, windowed games, the fast graphics chip and your screen\u0027s full refresh rate.",
                                     "No Sticky Keys question in your game: pressing Shift five times no longer takes you out of a match. Part of Fix all and of the automatic setup, and Undo setup puts it back.",
                                     "Controller page: new pictures, one for Xbox and one for PlayStation controllers. It shows the one you plug in."
-                                ]
-                  },
-                  {
-                      "version":  "4.0.0",
-                      "lines":  [
-                                    "Boost profiles: Balanced, Competitive, Streaming, Silent, Maximum and Laptop, or your own with a name. Each game can have its own.",
-                                    "Your games: search, favorites, collections, covers, and a page for each game with your playtime and results.",
-                                    "Deeper results: what made a session stutter, how sure that is, and what you can do. Compare any two sessions.",
-                                    "Live performance: graphs of your choice while you work or play, and a small window with your numbers for a second screen.",
-                                    "Your PC and disks: your hardware at a glance, old files you can remove, and copies of your game settings.",
-                                    "Keyboard and mouse test, and a history of your ping tests with what is using your connection.",
-                                    "Light and black looks, four sizes, less motion, and a window you can resize.",
-                                    "Help and Privacy pages: answers, a report you can copy, everything that leaves your PC, and buttons to save or delete your data.",
-                                    "Tune: more presets, single settings with their own values, presets as files, and two more games: Skyrim and Fallout 4.",
-                                    "Play page: tiles you can move, add and take away.",
-                                    "Notifications: a list behind the bell, with a switch for each kind.",
-                                    "Updates: see the download, say \"Not now\", try test versions if you want, or go back to the version before.",
-                                    "Put everything back is one button now, and settings you changed yourself in the meantime stay.",
-                                    "Tune and Boost settings could say that no game was chosen when the app opened on that page."
                                 ]
                   }
               ]

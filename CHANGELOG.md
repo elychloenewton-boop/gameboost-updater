@@ -2,6 +2,11 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 4.0.5 (2026-12-27)
+
+**Fixed**
+- **Updates show up by themselves:** UltraRocket now looks for a new version every 10 minutes instead of every 4 hours, and "Update ready" appears at the top. It still never looks while you play.
+
 ## 4.0.4 (2026-12-27)
 
 **New**
