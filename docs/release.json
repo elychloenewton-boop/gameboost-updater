@@ -1,20 +1,28 @@
 {
-    "tag_name":  "v4.0.1",
-    "published_at":  "2026-12-26T22:57:51Z",
+    "tag_name":  "v4.0.2",
+    "published_at":  "2026-12-27T09:33:24Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66800452,
-                       "digest":  "sha256:ba4dfc724f82793b6ea239d6e48197ab6e7c5a6d719b3c1b58ff22ef37140d25"
+                       "size":  66804009,
+                       "digest":  "sha256:0c0d61f83be862cd03a6d3937159f44ed32feacbb65d729721cfd34a8802a793"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  2267865,
-                       "digest":  "sha256:1c558bc0fcdfb89507ce5c12dcaf313de36307b22bd79e52425bd5f08cd6a917"
+                       "size":  2279129,
+                       "digest":  "sha256:d5e1f2343e251cb9f4c9befe361d6449b77476a31a0b7a8ea1a44b91713649d3"
                    }
                ],
-    "body":  "**New**\n- **Fix all:** one button on the PC check page does every safe fix on the list: Game Mode, background recording, windowed games, the fast graphics chip and your screen\u0027s full refresh rate.\n- **No Sticky Keys question in your game:** pressing Shift five times no longer takes you out of a match. Part of Fix all and of the automatic setup, and Undo setup puts it back.\n\n**Improved**\n- **Controller page:** new pictures, one for Xbox and one for PlayStation controllers. It shows the one you plug in.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New**\n- **Stretched resolution:** pick a narrower size on the Boost settings page, such as 1440 x 1080. Your screen switches to it when a game starts and goes back when the game closes. \"Try it\" shows it for 10 seconds first. Off until you choose one.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "4.0.1",
+                      "lines":  [
+                                    "Fix all: one button on the PC check page does every safe fix on the list: Game Mode, background recording, windowed games, the fast graphics chip and your screen\u0027s full refresh rate.",
+                                    "No Sticky Keys question in your game: pressing Shift five times no longer takes you out of a match. Part of Fix all and of the automatic setup, and Undo setup puts it back.",
+                                    "Controller page: new pictures, one for Xbox and one for PlayStation controllers. It shows the one you plug in."
+                                ]
+                  },
                   {
                       "version":  "4.0.0",
                       "lines":  [
@@ -49,15 +57,6 @@
                                     "Switch apps while you play: the app you open, like Spotify, runs at full speed again until you leave it.",
                                     "Games with an anti-cheat are never touched while they run. Windows gives them their priority when they start.",
                                     "The controller is left alone as soon as a game or its anti-cheat starts."
-                                ]
-                  },
-                  {
-                      "version":  "3.11.0",
-                      "lines":  [
-                                    "A new opening: the rocket races past and the name lights up behind it, then it bursts through into the app. A click skips it.",
-                                    "Updates take off: the rocket launches when an update starts, and climbs up to the new version number when it opens.",
-                                    "The menu is back on top, with every page one click away. Settings are in the menu under your picture.",
-                                    "For every game: the game you played last stands in front, and Ping shows servers for all games first."
                                 ]
                   }
               ]

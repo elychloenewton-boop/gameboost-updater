@@ -2,6 +2,11 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 4.0.2 (2026-12-27)
+
+**New**
+- **Stretched resolution:** pick a narrower size on the Boost settings page, such as 1440 x 1080. Your screen switches to it when a game starts and goes back when the game closes. "Try it" shows it for 10 seconds first. Off until you choose one.
+
 ## 4.0.1 (2026-12-27)
 
 **New**
