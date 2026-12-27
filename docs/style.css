@@ -2895,3 +2895,33 @@ figcaption {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* News from us, in the corner until it is read. */
+#news-card {
+  position: fixed;
+  z-index: 30;
+  left: 20px;
+  bottom: 20px;
+  width: min(360px, calc(100vw - 40px));
+  padding: 18px 20px 20px;
+  background: #17191ef2;
+  animation: news-in 0.5s var(--rise);
+}
+#news-card b {
+  font: 600 1.15rem var(--display);
+}
+#news-card p {
+  margin: 6px 0 14px;
+  color: var(--soft);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+@keyframes news-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.still #news-card {
+  animation: none;
+}

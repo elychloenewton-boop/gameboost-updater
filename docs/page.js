@@ -20,13 +20,15 @@ const remember = {
 // "calmly.matches" says that everything stands still, "calmly.isLess" that there is less of everything.
 const asked = matchMedia("(prefers-reduced-motion: reduce)"),
   calmly = new EventTarget();
+// What we set for everyone ourselves. It only counts where a visitor has not chosen: see "News from us" below.
+let desk = { season: "auto", moves: "auto" };
 // "on" is what older versions of this page kept.
 let moves = ["full", "reduced", "off"].find((one) => one === remember.get("moves")) ?? "auto",
   isStruggling = (navigator.deviceMemory ?? 8) <= 4 || (navigator.hardwareConcurrency ?? 8) <= 4 || !!navigator.connection?.saveData;
 Object.defineProperties(calmly, {
   wish: { get: () => moves },
-  matches: { get: () => asked.matches || moves === "off" },
-  isLess: { get: () => !calmly.matches && (moves === "reduced" || (moves === "auto" && isStruggling)) },
+  matches: { get: () => asked.matches || moves === "off" || (moves === "auto" && desk.moves === "off") },
+  isLess: { get: () => !calmly.matches && (moves === "reduced" || (moves === "auto" && (isStruggling || desk.moves === "reduced"))) },
 });
 // This device cannot keep up.
 calmly.tooMuch = () => {
@@ -60,7 +62,7 @@ function seasonOn(date, released) {
   })?.id ?? "none";
 }
 let wish = remember.get("season") ?? (remember.get("snow") === "off" ? "none" : "auto");
-const seasonNow = () => (wish === "auto" ? seasonOn(new Date(), new Date($("#heroDate")?.dateTime ?? NaN)) : wish);
+const seasonNow = () => (wish !== "auto" ? wish : desk.season !== "auto" ? desk.season : seasonOn(new Date(), new Date($("#heroDate")?.dateTime ?? NaN)));
 
 // ---- The little window with both ----
 const look = $("#look");
@@ -90,6 +92,51 @@ look.addEventListener("change", (e) => {
 // Only the main page has a season to show.
 look.querySelector(".seasons").hidden = !$(".snowfall");
 showCalm();
+
+// ---- News from us, and the animations we set for everyone ----
+// Asked for when the page stands, at most every five minutes. Without an answer the page is as it always was.
+const SERVICE = "https://ujwtfmkosqjxbylnjayu.supabase.co/functions/v1/status";
+async function hearDesk() {
+  let said = null;
+  try {
+    said = JSON.parse(sessionStorage.getItem("ultrarocket.desk"));
+  } catch {}
+  if (!said || !(Date.now() - said.at < 300_000)) {
+    try {
+      const answer = await fetch(SERVICE, { signal: AbortSignal.timeout(12000) });
+      if (!answer.ok) return;
+      const now = await answer.json();
+      said = { at: Date.now(), look: now.look, news: now.announcements };
+      sessionStorage.setItem("ultrarocket.desk", JSON.stringify(said));
+    } catch {
+      if (!said) return;
+    }
+  }
+  const { season, moves: pace } = said.look ?? {},
+    next = { season: season === "none" || SEASONS.some((one) => one.id === season) ? season : "auto", moves: ["reduced", "off"].includes(pace) ? pace : "auto" };
+  if (next.season !== desk.season || next.moves !== desk.moves) {
+    desk = next;
+    showCalm();
+    dispatchEvent(new Event("season"));
+  }
+  showNews(Array.isArray(said.news) ? said.news : []);
+}
+function showNews(news) {
+  const seen = (remember.get("news") ?? "").split(","),
+    one = news.find((each) => typeof each?.id === "string" && !seen.includes(each.id));
+  $("#news-card")?.remove();
+  if (!one) return;
+  const card = Object.assign(document.createElement("aside"), { id: "news-card", className: "glass" }),
+    close = Object.assign(document.createElement("button"), { type: "button", className: "key small quiet", textContent: "Got it" });
+  card.setAttribute("aria-label", "News from UltraRocket");
+  card.append(Object.assign(document.createElement("b"), { textContent: one.title }), Object.assign(document.createElement("p"), { textContent: one.words }), close);
+  close.addEventListener("click", () => {
+    remember.set("news", [one.id, ...seen].slice(0, 20).join(","));
+    showNews(news);
+  });
+  document.body.append(card);
+}
+addEventListener("load", () => setTimeout(hearDesk, 1200));
 
 // ---- Menu: closes once you have chosen ----
 const menu = $("#menu");
