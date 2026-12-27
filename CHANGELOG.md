@@ -2,6 +2,19 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 4.1.0 (2026-12-27)
+
+**Fixed**
+- **Boost stays on in your matches:** UltraRocket used to switch Boost off and on during matches to compare the two, which could cause stutters. Now it only does that if you turn it on yourself.
+
+**New, part of Pro (not for sale yet)**
+- **Auto Tune:** tries other graphics settings each time you close your game, measures them and keeps what ran best. One click puts yours back.
+- **Game setups:** a screen size and a Boost profile for each game.
+- **Weekly report:** which games ran better or worse, and what got in the way.
+- **Sync:** your Boost profiles and game setups on another PC.
+
+Everything that was free stays free.
+
 ## 4.0.5 (2026-12-27)
 
 **Fixed**

@@ -1,20 +1,26 @@
 {
-    "tag_name":  "v4.0.5",
-    "published_at":  "2026-12-27T10:05:11Z",
+    "tag_name":  "v4.1.0",
+    "published_at":  "2026-12-27T10:29:29Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66817937,
-                       "digest":  "sha256:399cc1730d8ac1ab894ef992cf2debcfeaabe02257ca18ae6fcd6bdc2ed17e5f"
+                       "size":  66832141,
+                       "digest":  "sha256:d7727bfe17e80368b26858f42cb6e53a53d58490a6e3a32d3442cc024b85c634"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  2319577,
-                       "digest":  "sha256:1dce0652028970ba2df4b78d524aa6cf13c61688d52b984b55d7ef3ad89880db"
+                       "size":  2360025,
+                       "digest":  "sha256:ee23acd0810aa460f8ee8ebc2ae3f066951db2c30e3f3612e6d447a00b3d0b1a"
                    }
                ],
-    "body":  "**Fixed**\n- **Updates show up by themselves:** UltraRocket now looks for a new version every 10 minutes instead of every 4 hours, and \"Update ready\" appears at the top. It still never looks while you play.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**Fixed**\n- **Boost stays on in your matches:** UltraRocket used to switch Boost off and on during matches to compare the two, which could cause stutters. Now it only does that if you turn it on yourself.\n\n**New, part of Pro (not for sale yet)**\n- **Auto Tune:** tries other graphics settings each time you close your game, measures them and keeps what ran best. One click puts yours back.\n- **Game setups:** a screen size and a Boost profile for each game.\n- **Weekly report:** which games ran better or worse, and what got in the way.\n- **Sync:** your Boost profiles and game setups on another PC.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "4.0.5",
+                      "lines":  [
+                                    "Updates show up by themselves: UltraRocket now looks for a new version every 10 minutes instead of every 4 hours, and \"Update ready\" appears at the top. It still never looks while you play."
+                                ]
+                  },
                   {
                       "version":  "4.0.4",
                       "lines":  [
@@ -35,14 +41,6 @@
                       "version":  "4.0.2",
                       "lines":  [
                                     "Stretched resolution: pick a narrower size on the Boost settings page, such as 1440 x 1080. Your screen switches to it when a game starts and goes back when the game closes. \"Try it\" shows it for 10 seconds first. Off until you choose one."
-                                ]
-                  },
-                  {
-                      "version":  "4.0.1",
-                      "lines":  [
-                                    "Fix all: one button on the PC check page does every safe fix on the list: Game Mode, background recording, windowed games, the fast graphics chip and your screen\u0027s full refresh rate.",
-                                    "No Sticky Keys question in your game: pressing Shift five times no longer takes you out of a match. Part of Fix all and of the automatic setup, and Undo setup puts it back.",
-                                    "Controller page: new pictures, one for Xbox and one for PlayStation controllers. It shows the one you plug in."
                                 ]
                   }
               ]
