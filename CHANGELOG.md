@@ -2,6 +2,13 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 5.1.1 (2026-12-28)
+
+**Better**
+- **The sign-in screen is shorter.** Why you sign in with Discord, and what is saved, is now on the [terms](https://elychloenewton-boop.github.io/gameboost-updater/terms.html) and [privacy](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html) pages. Both are one click away on that screen. What is saved did not change.
+
+Everything that was free stays free.
+
 ## 5.1.0 (2026-12-28)
 
 **You sign in once more:** after this update everyone signs in with Discord again. Your plan, settings and results stay.
