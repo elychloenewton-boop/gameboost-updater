@@ -4,7 +4,7 @@
 
 **Gives your games more of your PC while you play, and puts everything back when you stop.**
 
-![newest version: 5.4.2](pictures/version.svg)
+![newest version: 5.5.0](pictures/version.svg)
 
 For Windows 10 and 11, 64-bit. Free, no ads; you sign in with Discord. It used to be called GameBoost.
 
@@ -40,7 +40,7 @@ It keeps itself up to date. [Getting started](https://elychloenewton-boop.github
 
 | File | For whom |
 | --- | --- |
-| [UltraRocket.exe](https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket.exe) | Everyone. Works right away. 67.1 MB |
+| [UltraRocket.exe](https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket.exe) | Everyone. Works right away. 67.2 MB |
 | [UltraRocket-small.exe](https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket-small.exe) | PCs that have the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (x64). 3.3 MB |
 
 ## Good to know before you open it
@@ -61,7 +61,7 @@ It keeps itself up to date. [Getting started](https://elychloenewton-boop.github
 
 **Will it give me more FPS?** It depends on your PC, and some gain nothing. Boost helps most when other programs get in your game's way. If your graphics card is already working as hard as it can, a lower graphics preset helps more. The app measures it and tells you either way.
 
-**Can I get banned for using it?** UltraRocket stays out of games: nothing inside them, nothing on top of them. No game maker has approved it, though, so nobody can promise it for every game.
+**Can I get banned for using it?** UltraRocket never puts anything inside a game. The one thing it can put on top of a game is the numbers window, which is off until you turn it on: an ordinary Windows window, which can cost a few FPS and may not show over every full-screen game. No game maker has approved it, so nobody can promise it for every game.
 
 **Can it hold my FPS at 30 or 60?** Boost never sets an FPS limit. If a game is being held at one, UltraRocket tells you where to look.
 

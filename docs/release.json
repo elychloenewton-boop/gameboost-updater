@@ -1,20 +1,28 @@
 {
-    "tag_name":  "v5.4.2",
-    "published_at":  "2026-12-28T12:06:29Z",
+    "tag_name":  "v5.5.0",
+    "published_at":  "2026-12-28T14:52:22Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  67145687,
-                       "digest":  "sha256:cb38553c0af317ca2ad367f9637b7bf87802a6340c84def524456d6b088ff754"
+                       "size":  67156481,
+                       "digest":  "sha256:c520e0aab5dd6f5595e86a6c18e388d12d4366423c62a655cbc68ccd0f00035b"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  3289305,
-                       "digest":  "sha256:38c1aa99659eedff87b15a13eb68baf35a78b13cb45f9fcddac01a3f836567e0"
+                       "size":  3320537,
+                       "digest":  "sha256:5f9de2223c722fa8c3e1ce9b6e8551294f45881898af25da60c68f1058b25e4a"
                    }
                ],
-    "body":  "**Fixed**\n- **Signing in with Discord.** On some PCs Windows cut the link to Discord off, and Discord answered with `Invalid \"code_challenge\"`. The whole link arrives now.\n\n**Good to know**\n- Stuck on the sign-in screen in an older version? Press **Sign in**, then **Copy the link**, and paste it into your browser.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New**\n- **UltraRocket live.** The website, the app and our Discord show how many use UltraRocket right now, total downloads, members, the newest version and whether everything is running. Only totals, never a person.\n- **Your clips, in one list** (Pro). Play, rename, mark as favourite, save a copy or delete. You also pick the folder, the keys and the most room clips may take, and recording rests in Ultra Lite.\n- **A community card for your dashboard.** The same numbers and a button to our Discord. It is not there on its own: add it where you add the other cards.\n\n**Better**\n- The download count on the website covers every version ever released.\n\n**Good to know**\n- While you are signed in and UltraRocket runs, it tells our service every 90 seconds that it is open, so it can be counted. It sends your Discord account number and sign-in key, nothing about your PC or your games. The [privacy page](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html) says what is saved.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "5.4.2",
+                      "lines":  [
+                                    "Signing in with Discord. On some PCs Windows cut the link to Discord off, and Discord answered with Invalid \"codechallenge\". The whole link arrives now.",
+                                    "Stuck on the sign-in screen in an older version? Press Sign in, then Copy the link, and paste it into your browser.",
+                                    "Everything that was free stays free."
+                                ]
+                  },
                   {
                       "version":  "5.4.1",
                       "lines":  [
@@ -42,19 +50,6 @@
                                     "Signing in adds you to our Discord server. Discord shows this before you agree. Already signed in? Nothing changes until you sign in again. You can leave the server whenever you like, but signing in again adds you again.",
                                     "My setup now says Beta in the app too. The 3D gear is new, so it can still get things wrong. Tell us on Discord if it shows the wrong one.",
                                     "We still never see your password, email, other servers or messages. The privacy page says what is saved.",
-                                    "Everything that was free stays free."
-                                ]
-                  },
-                  {
-                      "version":  "5.2.0",
-                      "lines":  [
-                                    "New, and free",
-                                    "My setup (beta): your keyboard, mouse and controller together in 3D. Drag to look around. Open it from All tools or the Controller page.",
-                                    "Keys and buttons light up when you press them, so you see right away whether each one works.",
-                                    "Your own look: pick the size of your keyboard, the shape of your mouse and the colours once. UltraRocket keeps them.",
-                                    "New controller models (beta): Xbox 360, One, Series and Elite, and PS4, PS5 and PS5 Edge. UltraRocket picks the one that fits by itself when you plug it in.",
-                                    "The 3D gear is in beta, so it can still get things wrong. We draw the models ourselves, so small details can differ from yours. Does it show the wrong one? Tell us on Discord which one you have.",
-                                    "UltraRocket only sees keys and mouse buttons you press in its own window. It reads your controller while a page that shows it is open, and stops when a game runs. Nothing you press is saved or sent.",
                                     "Everything that was free stays free."
                                 ]
                   }

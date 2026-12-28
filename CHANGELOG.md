@@ -2,6 +2,21 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 5.5.0 (2026-12-28)
+
+**New**
+- **UltraRocket live.** The website, the app and our Discord show how many use UltraRocket right now, total downloads, members, the newest version and whether everything is running. Only totals, never a person.
+- **Your clips, in one list** (Pro). Play, rename, mark as favourite, save a copy or delete. You also pick the folder, the keys and the most room clips may take, and recording rests in Ultra Lite.
+- **A community card for your dashboard.** The same numbers and a button to our Discord. It is not there on its own: add it where you add the other cards.
+
+**Better**
+- The download count on the website covers every version ever released.
+
+**Good to know**
+- While you are signed in and UltraRocket runs, it tells our service every 90 seconds that it is open, so it can be counted. It sends your Discord account number and sign-in key, nothing about your PC or your games. The [privacy page](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html) says what is saved.
+
+Everything that was free stays free.
+
 ## 5.4.2 (2026-12-28)
 
 **Fixed**

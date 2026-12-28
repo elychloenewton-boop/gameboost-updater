@@ -1587,6 +1587,65 @@ td {
   text-underline-offset: 3px;
 }
 
+/* ---- Live numbers ---- */
+.pulse {
+  padding: 30px 0 46px;
+}
+.pulse .wrap {
+  padding: 24px 30px;
+  border-radius: 24px;
+}
+.pulse h2 {
+  font: 700 17px var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--live-text);
+}
+.pulse dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 18px 24px;
+  margin: 16px 0 14px;
+}
+.pulse dt {
+  font-size: 14px;
+  color: var(--soft);
+}
+.pulse dd {
+  font: 600 clamp(22px, 2.6vw, 32px) / 1.25 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.pulse [hidden] {
+  display: none;
+}
+.pulse .dot {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.35em;
+  border-radius: 50%;
+  background: #8b8e96;
+  vertical-align: 0.1em;
+}
+.pulse [data-state="online"] .dot {
+  background: #3ddc84;
+}
+.pulse [data-state="degraded"] .dot {
+  background: #ffc23d;
+}
+.pulse [data-state="offline"] .dot {
+  background: var(--live);
+}
+.pulse p,
+.pulse small {
+  display: block;
+  font-size: 14px;
+  color: var(--soft);
+}
+.pulse p:empty {
+  display: none;
+}
+
 /* ---- Discord and help ---- */
 .people .wrap {
   display: grid;

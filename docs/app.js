@@ -1,5 +1,5 @@
 const repo = "https://github.com/elychloenewton-boop/gameboost-updater";
-const api = "https://api.github.com/repos/elychloenewton-boop/gameboost-updater/releases?per_page=30";
+const api = "https://api.github.com/repos/elychloenewton-boop/gameboost-updater/releases?per_page=100";
 
 // ---- The newest version ----
 const isVersion = (r) => /^v\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(r?.tag_name) && !r.draft && Array.isArray(r.assets);
@@ -83,6 +83,7 @@ function showAll({ stable, older, counts }) {
   display(stable);
   showOlder(older);
   showCounts(counts);
+  showPulse();
 }
 // One question to GitHub brings everything. It answers 60 an hour for one connection, so an answer counts for ten minutes,
 // also in other tabs and after a reload.
@@ -116,9 +117,9 @@ async function askGitHub(known) {
     counts: countOf(stable, releases.length === MOST ? known : null),
   };
 }
-// One answer holds the newest 30 versions. When there are more, the older ones are only in the count made with the last version:
+// One answer holds the newest 100 versions. When there are more, the older ones are only in the count made with the last version:
 // then the higher of the two is shown, which is never too much.
-const MOST = 30;
+const MOST = 100;
 function countOf(stable, known) {
   const downloads = stable.reduce((sum, r) => sum + r.assets.filter(isApp).reduce((all, a) => all + (Number(a.download_count) || 0), 0), 0);
   return known?.downloads > downloads ? known : { downloads, versions: Math.max(stable.length, known?.versions ?? 0), when: Date.now() };
@@ -147,6 +148,54 @@ async function refresh() {
     isAsking = false;
   }
 }
+// ---- Live numbers ----
+// Totals our own service counts for the website, the app and Discord alike. Asked every minute while the page is in view.
+// A number nobody knows is a dash, never a zero, and an old answer says how old it is.
+const STATS = "https://ujwtfmkosqjxbylnjayu.supabase.co/functions/v1/stats";
+const WORDS = { online: "Online", degraded: "Degraded", offline: "Offline", unknown: "Unknown" };
+let pulse = null,
+  pulseFailed = false,
+  isCounting = false;
+function showPulse() {
+  const at = Date.parse(pulse?.at),
+    age = Date.now() - at,
+    usable = age < 10 * 60 * 1000,
+    time = usable ? new Date(at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : "";
+  if (!pulse && !pulseFailed) return;
+  for (const item of all("#pulse [data-number]")) {
+    const name = item.dataset.number,
+      value = usable ? pulse.numbers?.[name] : null;
+    // Left out of the answer means switched off; null means not known just now.
+    item.hidden = usable && !(name in (pulse.numbers ?? {}));
+    item.querySelector("dd").textContent = typeof value === "number" ? value.toLocaleString("en") : value || "—";
+  }
+  const both = usable ? [pulse.website, pulse.services] : [],
+    state = both.includes("offline") ? "offline" : both.includes("degraded") ? "degraded" : both.includes("online") ? "online" : "unknown";
+  $("#health").dataset.state = state;
+  $("#health span").textContent = WORDS[state];
+  $("#pulseNote").textContent = !usable ? "The live numbers are not available right now." : pulseFailed || age > 3 * 60 * 1000 ? `These numbers are from ${time}.` : "";
+  // One download count on the whole page.
+  const downloads = usable ? pulse.numbers?.downloads : null;
+  if (downloads > 0 && !$("#live").hidden) $("#downloads").textContent = downloads.toLocaleString("en");
+}
+async function countNow() {
+  if (isCounting || document.hidden) return;
+  isCounting = true;
+  try {
+    const response = await fetch(STATS, { signal: AbortSignal.timeout(12000) });
+    if (!response.ok) throw Error("stats: " + response.status);
+    const now = await response.json();
+    if (!now?.numbers) throw Error("stats: no numbers");
+    pulse = now;
+    pulseFailed = false;
+  } catch {
+    pulseFailed = true;
+  } finally {
+    isCounting = false;
+    showPulse();
+  }
+}
+
 (async () => {
   const kept = remembered();
   here = await fromHere().catch(() => null);
@@ -155,6 +204,9 @@ async function refresh() {
   if (best) showAll(best);
   await refresh();
 })();
+countNow();
+setInterval(countNow, 60 * 1000);
+document.addEventListener("visibilitychange", countNow);
 setInterval(refresh, FRESH);
 document.addEventListener("visibilitychange", refresh);
 
