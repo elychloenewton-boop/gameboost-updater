@@ -27,6 +27,9 @@
       .faint { font-size: 0.92rem; }
       .desk-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 0; border-top: 1px solid var(--line); }
       .desk-line:first-child { border-top: 0; }
+      .desk-line .faint { white-space: pre-line; }
+      .desk-line select { width: auto; }
+      a.key { text-decoration: none; }
       .desk-line > :first-child { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
       .desk-tag { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 8px; background: #ffffff1c; font-size: 0.82rem; }
       .desk-tag.hot { background: var(--live); color: var(--dark); }
@@ -56,7 +59,18 @@
           <button class="key small quiet" id="again" type="button">Refresh</button>
           <button class="key small quiet" id="leave" type="button">Sign out</button>
         </header>
+        <section class="box glass">
+          <h2>Waiting for you</h2>
+          <p class="faint">Open tickets, bug reports and ideas. Changing a status here updates its post in Discord.</p>
+          <div id="inbox"></div>
+        </section>
+        <div class="numbers" id="use"></div>
         <div class="numbers" id="numbers"></div>
+        <section class="box glass">
+          <h2>What people think</h2>
+          <p class="faint" id="rating"></p>
+          <div id="feedback"></div>
+        </section>
         <section class="box glass">
           <h2>Announcement</h2>
           <form class="write" id="write">

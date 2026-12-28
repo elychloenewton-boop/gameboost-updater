@@ -1,20 +1,46 @@
 {
-    "tag_name":  "v5.5.0",
-    "published_at":  "2026-12-28T14:52:22Z",
+    "tag_name":  "v6.0.0",
+    "published_at":  "2026-12-28T17:56:16Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  67156481,
-                       "digest":  "sha256:c520e0aab5dd6f5595e86a6c18e388d12d4366423c62a655cbc68ccd0f00035b"
+                       "size":  76109523,
+                       "digest":  "sha256:580e7b4355bbe6ff6f74c8f5000c6ef9951e65948e21c8535ecf34c642ccff3f"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  3320537,
-                       "digest":  "sha256:5f9de2223c722fa8c3e1ce9b6e8551294f45881898af25da60c68f1058b25e4a"
+                       "size":  10389721,
+                       "digest":  "sha256:5993c4ad40847b69473e4b704da75cf665e20e5bda3a24aa1e36104e9d4b8027"
                    }
                ],
-    "body":  "**New**\n- **UltraRocket live.** The website, the app and our Discord show how many use UltraRocket right now, total downloads, members, the newest version and whether everything is running. Only totals, never a person.\n- **Your clips, in one list** (Pro). Play, rename, mark as favourite, save a copy or delete. You also pick the folder, the keys and the most room clips may take, and recording rests in Ultra Lite.\n- **A community card for your dashboard.** The same numbers and a button to our Discord. It is not there on its own: add it where you add the other cards.\n\n**Better**\n- The download count on the website covers every version ever released.\n\n**Good to know**\n- While you are signed in and UltraRocket runs, it tells our service every 90 seconds that it is open, so it can be counted. It sends your Discord account number and sign-in key, nothing about your PC or your games. The [privacy page](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html) says what is saved.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New for Pro**\r\n- **FPS boost** (Games, then FPS boost). One press sets everything UltraRocket has for frames. Undo everything puts it back.\r\n- **Potato graphics** (NVIDIA cards). Blurry, flat textures for the game you pick: Light, Potato or Ultra potato, with a preview of each.\r\n  A game maker can forbid changing textures this way, so read the warning first. What it does to your FPS depends on your PC and game.\r\n\r\n**New for everyone**\r\n- Drop a game\u0027s .exe on the window to add it.\r\n- **Real-looking gear.** New 3D models for PlayStation and Xbox Elite controllers, and one new keyboard and mouse for everyone. They still light up as you press.\r\n- F1 opens Help. Ctrl+1 to Ctrl+5 jump to the five places.\r\n- **Five places, on the left.** Home, Games, Performance, Tools and Settings. Everything that was in the app is still there.\r\n- **A back button** at the top. Alt+Left and the back button on your mouse do the same.\r\n- **Search finds settings too.** Press Ctrl+K and type \"start with Windows\", \"clips\" or \"lag\". UltraRocket opens the page and lights the setting up.\r\n- **Tools you used lately** are listed first under Tools.\r\n- **Home tells you where you stand:** whether Boost is ready, and which profile is used.\r\n\r\n**Better**\r\n- Simpler words for page names, in the app, on the website and in the help.\r\n- New players start with the simple view. If you already use UltraRocket, your view stays as it is.\r\n- The website says \"Incomplete information\" when it does not know how a part is doing, and shows when its numbers were last updated.\r\n- Fixed: opening and closing the window used a little more memory each time.\r\n\r\nEverything that was free stays free.\r\n\r\n**3D models** (CC BY 4.0, changed to fit): [keyboard and mouse](https://vinish.dev/free-3d-models/keyboards-and-mice) by vinish.dev, [PS5 Controller](https://sketchfab.com/3d-models/ps5-controller-b7bb9c5102a04cb0b1966c6d02bad7d6) by Taohid Animation, [DualShock 4](https://sketchfab.com/3d-models/dualshock-4-playstation-controller-e3c2f0dc16524fc19cdde45bad1de1a9) by shaielwolf, [Xbox Elite Controller](https://sketchfab.com/3d-models/xbox-elite-controller-32aad0ff25f7446b8afe649ea3cc9e43) by Rusfort.\r\n\r\n**Which file?**\r\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\r\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\r\n",
     "older":  [
+                  {
+                      "version":  "5.6.0",
+                      "lines":  [
+                                    "Five places, on the left. Home, Games, Performance, Tools and Settings. Everything that was in the app is still there.",
+                                    "A back button at the top. Alt+Left and the back button on your mouse do the same.",
+                                    "Search finds settings too. Press Ctrl+K and type \"start with Windows\", \"clips\" or \"lag\". UltraRocket opens the page and lights the setting up.",
+                                    "Tools you used lately are listed first under Tools.",
+                                    "Home tells you where you stand: whether Boost is ready, and which profile is used.",
+                                    "Simpler words for page names, in the app, on the website and in the help.",
+                                    "New players start with the simple view. If you already use UltraRocket, your view stays as it is.",
+                                    "The website says \"Incomplete information\" when it does not know how a part is doing, and shows when its numbers were last updated.",
+                                    "Fixed: opening and closing the window used a little more memory each time.",
+                                    "Everything that was free stays free."
+                                ]
+                  },
+                  {
+                      "version":  "5.5.0",
+                      "lines":  [
+                                    "UltraRocket live. The website, the app and our Discord show how many use UltraRocket right now, total downloads, members, the newest version and whether everything is running. Only totals, never a person.",
+                                    "Your clips, in one list (Pro). Play, rename, mark as favourite, save a copy or delete. You also pick the folder, the keys and the most room clips may take, and recording rests in Ultra Lite.",
+                                    "A community card for your dashboard. The same numbers and a button to our Discord. It is not there on its own: add it where you add the other cards.",
+                                    "The download count on the website covers every version ever released.",
+                                    "While you are signed in and UltraRocket runs, it tells our service every 90 seconds that it is open, so it can be counted. It sends your Discord account number and sign-in key, nothing about your PC or your games. The privacy page says what is saved.",
+                                    "Everything that was free stays free."
+                                ]
+                  },
                   {
                       "version":  "5.4.2",
                       "lines":  [
@@ -31,25 +57,6 @@
                                     "The best Boost profile for a game is no longer picked from one odd session.",
                                     "Boost stops sharing Windows updates. Windows can send updates it downloaded on to other PCs. Not while Boost is on. Your own updates still arrive, and your setting comes back when Boost stops. It has a switch in Boost settings.",
                                     "Many PCs have update sharing off already. Boost then changes nothing. It saves upload, not FPS.",
-                                    "Everything that was free stays free."
-                                ]
-                  },
-                  {
-                      "version":  "5.4.0",
-                      "lines":  [
-                                    "Your numbers can lie on top of your game. Open All tools, then \"Numbers on your screen\", and turn on \"Keep it on top of my game\". Drag it where you like. It is an ordinary window of ours: nothing goes into the game.",
-                                    "A sign-in now lasts 3 days. After that you sign in with Discord again. Your settings, games and results stay.",
-                                    "The numbers cannot show over some games in full screen. Set the game to windowed fullscreen (borderless) then. It can cost a few FPS, and no game maker has approved it, so it is off until you turn it on.",
-                                    "The owner now gets a private note each time you sign in, with your IP address. The address goes after 90 days. The privacy page says what is saved.",
-                                    "Everything that was free stays free."
-                                ]
-                  },
-                  {
-                      "version":  "5.3.0",
-                      "lines":  [
-                                    "Signing in adds you to our Discord server. Discord shows this before you agree. Already signed in? Nothing changes until you sign in again. You can leave the server whenever you like, but signing in again adds you again.",
-                                    "My setup now says Beta in the app too. The 3D gear is new, so it can still get things wrong. Tell us on Discord if it shows the wrong one.",
-                                    "We still never see your password, email, other servers or messages. The privacy page says what is saved.",
                                     "Everything that was free stays free."
                                 ]
                   }

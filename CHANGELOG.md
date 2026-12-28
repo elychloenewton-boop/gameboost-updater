@@ -2,6 +2,50 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 6.0.0 (2026-12-28)
+
+**New for Pro**
+- **FPS boost** (Games, then FPS boost). One press sets everything UltraRocket has for frames. Undo everything puts it back.
+- **Potato graphics** (NVIDIA cards). Blurry, flat textures for the game you pick: Light, Potato or Ultra potato, with a preview of each.
+  A game maker can forbid changing textures this way, so read the warning first. What it does to your FPS depends on your PC and game.
+
+**New for everyone**
+- Drop a game's .exe on the window to add it.
+- **Real-looking gear.** New 3D models for PlayStation and Xbox Elite controllers, and one new keyboard and mouse for everyone. They still light up as you press.
+- F1 opens Help. Ctrl+1 to Ctrl+5 jump to the five places.
+- **Five places, on the left.** Home, Games, Performance, Tools and Settings. Everything that was in the app is still there.
+- **A back button** at the top. Alt+Left and the back button on your mouse do the same.
+- **Search finds settings too.** Press Ctrl+K and type "start with Windows", "clips" or "lag". UltraRocket opens the page and lights the setting up.
+- **Tools you used lately** are listed first under Tools.
+- **Home tells you where you stand:** whether Boost is ready, and which profile is used.
+
+**Better**
+- Simpler words for page names, in the app, on the website and in the help.
+- New players start with the simple view. If you already use UltraRocket, your view stays as it is.
+- The website says "Incomplete information" when it does not know how a part is doing, and shows when its numbers were last updated.
+- Fixed: opening and closing the window used a little more memory each time.
+
+Everything that was free stays free.
+
+**3D models** (CC BY 4.0, changed to fit): [keyboard and mouse](https://vinish.dev/free-3d-models/keyboards-and-mice) by vinish.dev, [PS5 Controller](https://sketchfab.com/3d-models/ps5-controller-b7bb9c5102a04cb0b1966c6d02bad7d6) by Taohid Animation, [DualShock 4](https://sketchfab.com/3d-models/dualshock-4-playstation-controller-e3c2f0dc16524fc19cdde45bad1de1a9) by shaielwolf, [Xbox Elite Controller](https://sketchfab.com/3d-models/xbox-elite-controller-32aad0ff25f7446b8afe649ea3cc9e43) by Rusfort.
+
+## 5.6.0 (2026-12-28)
+
+**New**
+- **Five places, on the left.** Home, Games, Performance, Tools and Settings. Everything that was in the app is still there.
+- **A back button** at the top. Alt+Left and the back button on your mouse do the same.
+- **Search finds settings too.** Press Ctrl+K and type "start with Windows", "clips" or "lag". UltraRocket opens the page and lights the setting up.
+- **Tools you used lately** are listed first under Tools.
+- **Home tells you where you stand:** whether Boost is ready, and which profile is used.
+
+**Better**
+- Simpler words for page names, in the app, on the website and in the help.
+- New players start with the simple view. If you already use UltraRocket, your view stays as it is.
+- The website says "Incomplete information" when it does not know how a part is doing, and shows when its numbers were last updated.
+- Fixed: opening and closing the window used a little more memory each time.
+
+Everything that was free stays free.
+
 ## 5.5.0 (2026-12-28)
 
 **New**

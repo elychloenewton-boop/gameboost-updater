@@ -92,12 +92,52 @@ async function showPeople() {
   if (!found.people.length) $("people").append(line("Nobody with that name.", ""));
 }
 
+/** A way into Discord. Only ever to Discord itself. */
+const open = (link) => {
+  const out = make("a", "Open in Discord", "key small quiet");
+  Object.assign(out, { href: String(link).startsWith("https://discord.com/channels/") ? link : "#", target: "_blank", rel: "noopener noreferrer" });
+  return out;
+};
+
+function showInbox(inbox) {
+  const rows = inbox.reports.map((one) => {
+    const row = line(`${one.sort === "bug" ? "Bug" : "Idea"} #${one.id}: ${one.title}`, `${one.words}\n${when(one.at)}`), pick = make("select");
+    pick.setAttribute("aria-label", `Status of ${one.sort} ${one.id}`);
+    pick.append(...Object.entries(inbox.states[one.sort]).filter(([state]) => state !== "duplicate").map(([state, words]) => new Option(words, state, false, state === one.state)));
+    pick.addEventListener("change", () => {
+      const answer = prompt(`Set ${one.sort} #${one.id} to "${pick.selectedOptions[0].text}". Everyone in Discord sees it. A few words with it? (may stay empty)`);
+      if (answer === null) pick.value = one.state;
+      else act(pick, "report", { sort: one.sort, id: one.id, state: pick.value, answer }).then((done) => done || (pick.value = one.state));
+    });
+    row.append(pick, open(one.link));
+    return row;
+  });
+  const tickets = inbox.tickets.map((one) => {
+    const row = line(`Ticket #${one.id}: ${one.kind}`, `${one.priority === "normal" ? "" : one.priority + " priority · "}${one.state === "asked" ? "asked to close · " : ""}${when(one.at)}`);
+    if (one.link) row.append(open(one.link));
+    return row;
+  });
+  $("inbox").replaceChildren(...tickets, ...rows);
+  if (!tickets.length && !rows.length) $("inbox").append(line("Nothing is waiting for you.", ""));
+  $("rating").textContent = inbox.rating ? `${inbox.rating.mean.toFixed(1)} of 5 from ${inbox.rating.count} ${inbox.rating.count === 1 ? "answer" : "answers"}` : "Nobody has rated it yet.";
+  $("feedback").replaceChildren(...inbox.feedback.map((one) =>
+    line(`${one.rating} of 5`, [one.good && "Good: " + one.good, one.better && "Better: " + one.better, when(one.at)].filter(Boolean).join("\n"))));
+}
+
 async function refresh() {
   const now = await ask("overview");
   if (!now) return;
   $("door").hidden = true;
   $("desk").hidden = false;
   const { people, pro, paid, testers, bans } = now.numbers;
+  // A service that is older than this page sends neither.
+  if (now.inbox) showInbox(now.inbox);
+  $("use").replaceChildren(...[["active", "using it now"], ["dau", "today"], ["wau", "this week"], ["mau", "this month"], ["downloads", "downloads"]].filter(() => now.use).map(([name, words]) => {
+    const card = make("div", "", "glass");
+    // A dash where nothing has been counted, never a made-up nought.
+    card.append(make("b", now.use[name] == null ? "–" : Number(now.use[name]).toLocaleString()), make("span", words));
+    return card;
+  }));
   $("numbers").replaceChildren(...[[people, "people"], [pro, "have Pro"], [paid, "pay for it"], [testers, "testers"], [bans, "banned"]].map(([count, words]) => {
     const card = make("div", "", "glass");
     card.append(make("b", String(count)), make("span", words));

@@ -152,14 +152,18 @@ async function refresh() {
 // Totals our own service counts for the website, the app and Discord alike. Asked every minute while the page is in view.
 // A number nobody knows is a dash, never a zero, and an old answer says how old it is.
 const STATS = "https://ujwtfmkosqjxbylnjayu.supabase.co/functions/v1/stats";
-const WORDS = { online: "Online", degraded: "Degraded", offline: "Offline", unknown: "Unknown" };
+const WORDS = { online: "Online", degraded: "Degraded", offline: "Offline", unknown: "Incomplete information" };
+// All of it has to be known to be online before we say so. One part that is down or slow is said at once.
+const healthOf = (parts) =>
+  parts.includes("offline") ? "offline" : parts.includes("degraded") ? "degraded" : parts.every((part) => part === "online") ? "online" : "unknown";
 let pulse = null,
   pulseFailed = false,
   isCounting = false;
 function showPulse() {
   const at = Date.parse(pulse?.at),
     age = Date.now() - at,
-    usable = age < 10 * 60 * 1000,
+    // Not older than ten minutes, and not from the future by more than a clock is usually wrong.
+    usable = age < 10 * 60 * 1000 && age > -5 * 60 * 1000,
     time = usable ? new Date(at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : "";
   if (!pulse && !pulseFailed) return;
   for (const item of all("#pulse [data-number]")) {
@@ -169,11 +173,10 @@ function showPulse() {
     item.hidden = usable && !(name in (pulse.numbers ?? {}));
     item.querySelector("dd").textContent = typeof value === "number" ? value.toLocaleString("en") : value || "—";
   }
-  const both = usable ? [pulse.website, pulse.services] : [],
-    state = both.includes("offline") ? "offline" : both.includes("degraded") ? "degraded" : both.includes("online") ? "online" : "unknown";
+  const state = healthOf(usable ? [pulse.website, pulse.services] : [undefined]);
   $("#health").dataset.state = state;
   $("#health span").textContent = WORDS[state];
-  $("#pulseNote").textContent = !usable ? "The live numbers are not available right now." : pulseFailed || age > 3 * 60 * 1000 ? `These numbers are from ${time}.` : "";
+  $("#pulseNote").textContent = !usable ? "The live numbers are not available right now." : pulseFailed || age > 3 * 60 * 1000 ? `These numbers are from ${time}.` : `Last updated ${time}.`;
   // One download count on the whole page.
   const downloads = usable ? pulse.numbers?.downloads : null;
   if (downloads > 0 && !$("#live").hidden) $("#downloads").textContent = downloads.toLocaleString("en");
@@ -340,7 +343,7 @@ all(".download .full, .download .compact").forEach((link) => {
 // ---- Laptop ----
 // Real pictures of the app with example games and numbers in it. "until" is how far along the tour each one stays.
 const screens = [
-  { name: "Dashboard", file: "play", until: 0.18, head: "Just launch your game.", text: "Pick a game here, or let UltraRocket switch on by itself when one starts.", alt: "The Play page with the games side by side and one Boost button" },
+  { name: "Dashboard", file: "play", until: 0.18, head: "Just launch your game.", text: "Pick a game here, or let UltraRocket switch on by itself when one starts.", alt: "The Home page with the games side by side and one Boost button" },
   { name: "Games", file: "games", until: 0.39, head: "All your games in one place.", text: "From every store, each with its own settings. The games here are examples.", alt: "The page of a game with its Boost and graphics settings" },
   { name: "Boost", file: "boost", until: 0.52, head: "You decide what steps back.", text: "Apps keep running, just slower. Nothing is frozen unless you ask for it.", alt: "Boost settings with a switch for each change" },
   { name: "Performance", file: "live", until: 0.68, head: "See how hard your PC works.", text: "Live, on its own page or a second screen. These numbers are examples.", alt: "Live graphs of processor, memory, graphics card and network" },
