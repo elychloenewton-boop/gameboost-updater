@@ -2,6 +2,19 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 5.3.0 (2026-12-28)
+
+**New**
+- **Signing in adds you to our Discord server.** Discord shows this before you agree. Already signed in? Nothing changes until you sign in again. You can leave the server whenever you like, but signing in again adds you again.
+
+**Better**
+- **My setup now says Beta** in the app too. The 3D gear is new, so it can still get things wrong. Tell us on Discord if it shows the wrong one.
+
+**Good to know**
+- We still never see your password, email, other servers or messages. The [privacy page](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html) says what is saved.
+
+Everything that was free stays free.
+
 ## 5.2.0 (2026-12-28)
 
 **New, and free**

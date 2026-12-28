@@ -1,20 +1,33 @@
 {
-    "tag_name":  "v5.2.0",
-    "published_at":  "2026-12-28T10:02:20Z",
+    "tag_name":  "v5.3.0",
+    "published_at":  "2026-12-28T10:25:11Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  67141320,
-                       "digest":  "sha256:c2e0a9dd3b424d18a118126a8cd1f87b6250e0f76623691d2a7aa34642330d72"
+                       "size":  67141742,
+                       "digest":  "sha256:dd604b206e3a9297f829ff9e869be2d7539601bf2d37385786747cedc843d4e0"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  3277017,
-                       "digest":  "sha256:f28e893066ad7e68959db53aa6010818b48df2aa360b2a739f235fb1c04b4e52"
+                       "size":  3278041,
+                       "digest":  "sha256:64554cc9bacdc4fdff36a22ef01521a36a9f6083e9587e4f52a5a995651430bc"
                    }
                ],
-    "body":  "**New, and free**\n- **My setup (beta):** your keyboard, mouse and controller together in 3D. Drag to look around. Open it from All tools or the Controller page.\n- **Keys and buttons light up** when you press them, so you see right away whether each one works.\n- **Your own look:** pick the size of your keyboard, the shape of your mouse and the colours once. UltraRocket keeps them.\n\n**Better**\n- **New controller models (beta):** Xbox 360, One, Series and Elite, and PS4, PS5 and PS5 Edge. UltraRocket picks the one that fits by itself when you plug it in.\n\n**Good to know**\n- **The 3D gear is in beta**, so it can still get things wrong. We draw the models ourselves, so small details can differ from yours. Does it show the wrong one? Tell us on Discord which one you have.\n- UltraRocket only sees keys and mouse buttons you press in its own window. It reads your controller while a page that shows it is open, and stops when a game runs. Nothing you press is saved or sent.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New**\n- **Signing in adds you to our Discord server.** Discord shows this before you agree. Already signed in? Nothing changes until you sign in again. You can leave the server whenever you like, but signing in again adds you again.\n\n**Better**\n- **My setup now says Beta** in the app too. The 3D gear is new, so it can still get things wrong. Tell us on Discord if it shows the wrong one.\n\n**Good to know**\n- We still never see your password, email, other servers or messages. The [privacy page](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html) says what is saved.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "5.2.0",
+                      "lines":  [
+                                    "New, and free",
+                                    "My setup (beta): your keyboard, mouse and controller together in 3D. Drag to look around. Open it from All tools or the Controller page.",
+                                    "Keys and buttons light up when you press them, so you see right away whether each one works.",
+                                    "Your own look: pick the size of your keyboard, the shape of your mouse and the colours once. UltraRocket keeps them.",
+                                    "New controller models (beta): Xbox 360, One, Series and Elite, and PS4, PS5 and PS5 Edge. UltraRocket picks the one that fits by itself when you plug it in.",
+                                    "The 3D gear is in beta, so it can still get things wrong. We draw the models ourselves, so small details can differ from yours. Does it show the wrong one? Tell us on Discord which one you have.",
+                                    "UltraRocket only sees keys and mouse buttons you press in its own window. It reads your controller while a page that shows it is open, and stops when a game runs. Nothing you press is saved or sent.",
+                                    "Everything that was free stays free."
+                                ]
+                  },
                   {
                       "version":  "5.1.1",
                       "lines":  [
@@ -61,30 +74,6 @@
                                     "Updates still come while you are signed out.",
                                     "Signing in saves your Discord name and ID, your plan, when you use the app, and your IP address for 90 days. What is saved",
                                     "Everything that was free stays free."
-                                ]
-                  },
-                  {
-                      "version":  "5.0.0",
-                      "lines":  [
-                                    "New, and free",
-                                    "Use it without an account: choose \"guest\" at the start. You can still sign in later.",
-                                    "Ultra Lite: UltraRocket does as little as it can. Always, while you play, while minimised or on battery.",
-                                    "Game Doctor: say what is wrong with your game. It looks for the cause and says how sure it is.",
-                                    "Rocket Coach: tips from your own matches. Ignore one, or let it wait a week.",
-                                    "One match up close: a card with your numbers, a line through the whole match, and a picture to share.",
-                                    "Benchmark: record before and after a change, and see if it really made a difference.",
-                                    "Protected apps: pick apps that Boost must leave alone, like Discord or your music.",
-                                    "Undo changes: everything UltraRocket changed on one page, with one button to put it back.",
-                                    "Quick search: press Ctrl+K to find any page or game.",
-                                    "Fix all shows its list first. You choose, and it says what is good, what is less good and how to undo it.",
-                                    "A Boost profile from a friend is shown before it is used, and you pick the switches you want.",
-                                    "Games: right-click menu, sort by newest, bring back a game you took off, use the Boost settings of another game.",
-                                    "Notifications can be quiet for an hour or until tomorrow.",
-                                    "Updates: choose how often it looks. Test versions and going back to the version before are now only for testers: ask with /beta in our Discord.",
-                                    "Pages are only made when you open them, and less memory stays behind after you close the window.",
-                                    "Stretched in Fortnite: the game kept its own resolution. UltraRocket now sets it while Fortnite is closed, and puts yours back.",
-                                    "When you use the app signed in, your IP address is now saved too, for 90 days, and only the owner sees it. That way, people who abuse UltraRocket can be blocked from signing in. As a guest nothing is saved. What is saved",
-                                    "Boost, putting things back, updates and all other free tools stay free."
                                 ]
                   }
               ]
