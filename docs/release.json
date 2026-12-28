@@ -1,20 +1,30 @@
 {
-    "tag_name":  "v5.4.0",
-    "published_at":  "2026-12-28T10:55:14Z",
+    "tag_name":  "v5.4.1",
+    "published_at":  "2026-12-28T11:23:11Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  67143018,
-                       "digest":  "sha256:12967cbfc309ea7f9abb1e6a810d81ed4b2ad93b6c91dd6256d5cb054d5c9fd0"
+                       "size":  67145294,
+                       "digest":  "sha256:a377a50fc4628b511cfb7745858da2789e230a22e371ffe4dbe198cf1d68d582"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  3281625,
-                       "digest":  "sha256:a8b5c684ff57151185efd450cb6d8adf921d5ef08ccbec9023bcfb03f8f13979"
+                       "size":  3288281,
+                       "digest":  "sha256:574a515308ec1ff9af0b0a5d41e3188d9c1ae8245b384d492b0d879cc6053649"
                    }
                ],
-    "body":  "**New**\n- **Your numbers can lie on top of your game.** Open All tools, then \"Numbers on your screen\", and turn on \"Keep it on top of my game\". Drag it where you like. It is an ordinary window of ours: nothing goes into the game.\n\n**Better**\n- **A sign-in now lasts 3 days.** After that you sign in with Discord again. Your settings, games and results stay.\n\n**Good to know**\n- The numbers cannot show over some games in full screen. Set the game to windowed fullscreen (borderless) then. It can cost a few FPS, and no game maker has approved it, so it is off until you turn it on.\n- The owner now gets a private note each time you sign in, with your IP address. The address goes after 90 days. The [privacy page](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html) says what is saved.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**Fixed**\n- **\"Fewer FPS\" that was not true.** The page \"How your games ran\" could say a game got slower only because one long session was a heavier one. It now gives a verdict only when the difference is bigger than how much your matches differ anyway. A real loss is still shown.\n- **Roblox gets no before and after any more.** It is many different games, and each runs at its own speed.\n- The best Boost profile for a game is no longer picked from one odd session.\n\n**New**\n- **Boost stops sharing Windows updates.** Windows can send updates it downloaded on to other PCs. Not while Boost is on. Your own updates still arrive, and your setting comes back when Boost stops. It has a switch in Boost settings.\n\n**Good to know**\n- Many PCs have update sharing off already. Boost then changes nothing. It saves upload, not FPS.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "5.4.0",
+                      "lines":  [
+                                    "Your numbers can lie on top of your game. Open All tools, then \"Numbers on your screen\", and turn on \"Keep it on top of my game\". Drag it where you like. It is an ordinary window of ours: nothing goes into the game.",
+                                    "A sign-in now lasts 3 days. After that you sign in with Discord again. Your settings, games and results stay.",
+                                    "The numbers cannot show over some games in full screen. Set the game to windowed fullscreen (borderless) then. It can cost a few FPS, and no game maker has approved it, so it is off until you turn it on.",
+                                    "The owner now gets a private note each time you sign in, with your IP address. The address goes after 90 days. The privacy page says what is saved.",
+                                    "Everything that was free stays free."
+                                ]
+                  },
                   {
                       "version":  "5.3.0",
                       "lines":  [
@@ -42,37 +52,6 @@
                       "lines":  [
                                     "The sign-in screen is shorter. Why you sign in with Discord, and what is saved, is now on the terms and privacy pages. Both are one click away on that screen. What is saved did not change.",
                                     "Everything that was free stays free."
-                                ]
-                  },
-                  {
-                      "version":  "5.1.0",
-                      "lines":  [
-                                    "You sign in once more: after this update everyone signs in with Discord again. Your plan, settings and results stay.",
-                                    "New, and free",
-                                    "Boost learns from your matches: it compares the Boost profiles you played with and shows which one ran best in each game. It only says so after enough matches. Turn it on to let Boost use that one.",
-                                    "What holds your game back: the graphics card, the processor, memory or a limit of FPS. It says how sure it is.",
-                                    "How even your game feels: not only FPS, also how evenly the pictures come. Zoom in on the line of a match and see what was busy when it stuttered.",
-                                    "Is it getting worse? UltraRocket tells you when a game runs clearly worse than it used to.",
-                                    "Ready to play? A quick look before you start: battery, memory, storage, downloads and busy apps. Off until you turn it on.",
-                                    "Go back in time: keep a copy of your settings and put it back later.",
-                                    "Simple, Advanced or Ultra Lite: choose how much you see.",
-                                    "Your Play page: drag the tiles into your own order and keep up to six layouts.",
-                                    "Stars put your favourite tools on top, and you can delete your match history.",
-                                    "New, with Pro",
-                                    "Clips: something great happened? Press Ctrl + Alt + C and the last 15, 30 or 60 seconds are saved as a video in your Videos folder. It is off until you turn it on, on the Pro page.",
-                                    "All tools is sorted by what you want to do, with plain words and a picture for each tool.",
-                                    "Ultra Lite does even less, and UltraRocket reads nothing for its window while that is minimised.",
-                                    "Updates go on where a broken download stopped, and the version you had before is kept.",
-                                    "Game Doctor and Rocket Coach use what was really measured in your matches.",
-                                    "A Boost profile from a friend says which game it is for and who made it.",
-                                    "Closing the window can end UltraRocket, if you want that.",
-                                    "Good to know about clips",
-                                    "It only records while your game is in front, and stops a moment after you switch away. Nothing is kept until you press the keys, and nothing is sent anywhere.",
-                                    "Anything that shows on that screen is in the video. The sound is all your PC plays, also friends in Discord. Never your microphone.",
-                                    "It does not go into the game: Windows hands over the picture of your screen.",
-                                    "Recording always takes a little of your PC. Turn it off if you miss the FPS.",
-                                    "It needs a graphics card that can pack video by itself.",
-                                    "Pro is not for sale yet. Everything that was free stays free."
                                 ]
                   }
               ]

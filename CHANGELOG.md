@@ -2,6 +2,21 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 5.4.1 (2026-12-28)
+
+**Fixed**
+- **"Fewer FPS" that was not true.** The page "How your games ran" could say a game got slower only because one long session was a heavier one. It now gives a verdict only when the difference is bigger than how much your matches differ anyway. A real loss is still shown.
+- **Roblox gets no before and after any more.** It is many different games, and each runs at its own speed.
+- The best Boost profile for a game is no longer picked from one odd session.
+
+**New**
+- **Boost stops sharing Windows updates.** Windows can send updates it downloaded on to other PCs. Not while Boost is on. Your own updates still arrive, and your setting comes back when Boost stops. It has a switch in Boost settings.
+
+**Good to know**
+- Many PCs have update sharing off already. Boost then changes nothing. It saves upload, not FPS.
+
+Everything that was free stays free.
+
 ## 5.4.0 (2026-12-28)
 
 **New**
