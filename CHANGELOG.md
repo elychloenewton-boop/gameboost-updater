@@ -2,6 +2,20 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 5.4.0 (2026-12-28)
+
+**New**
+- **Your numbers can lie on top of your game.** Open All tools, then "Numbers on your screen", and turn on "Keep it on top of my game". Drag it where you like. It is an ordinary window of ours: nothing goes into the game.
+
+**Better**
+- **A sign-in now lasts 3 days.** After that you sign in with Discord again. Your settings, games and results stay.
+
+**Good to know**
+- The numbers cannot show over some games in full screen. Set the game to windowed fullscreen (borderless) then. It can cost a few FPS, and no game maker has approved it, so it is off until you turn it on.
+- The owner now gets a private note each time you sign in, with your IP address. The address goes after 90 days. The [privacy page](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html) says what is saved.
+
+Everything that was free stays free.
+
 ## 5.3.0 (2026-12-28)
 
 **New**

@@ -16,7 +16,7 @@ Plans can change, and nothing here has a date. What is finished is in the [chang
 **Never**
 
 - Macros, or anything that plays for you
-- Anything inside a game, or drawn over it
+- Anything inside a game
 - Switching off security
 
 Your idea is not here? Post it under suggestions in our [Discord](https://discord.gg/tJJMPaShnv).

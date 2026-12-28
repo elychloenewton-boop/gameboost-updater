@@ -4,7 +4,7 @@
 
 **Gives your games more of your PC while you play, and puts everything back when you stop.**
 
-![newest version: 5.3.0](pictures/version.svg)
+![newest version: 5.4.0](pictures/version.svg)
 
 For Windows 10 and 11, 64-bit. Free, no ads; you sign in with Discord. It used to be called GameBoost.
 

@@ -1,20 +1,29 @@
 {
-    "tag_name":  "v5.3.0",
-    "published_at":  "2026-12-28T10:25:11Z",
+    "tag_name":  "v5.4.0",
+    "published_at":  "2026-12-28T10:55:59Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  67141742,
-                       "digest":  "sha256:dd604b206e3a9297f829ff9e869be2d7539601bf2d37385786747cedc843d4e0"
+                       "size":  67143018,
+                       "digest":  "sha256:12967cbfc309ea7f9abb1e6a810d81ed4b2ad93b6c91dd6256d5cb054d5c9fd0"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  3278041,
-                       "digest":  "sha256:64554cc9bacdc4fdff36a22ef01521a36a9f6083e9587e4f52a5a995651430bc"
+                       "size":  3281625,
+                       "digest":  "sha256:a8b5c684ff57151185efd450cb6d8adf921d5ef08ccbec9023bcfb03f8f13979"
                    }
                ],
-    "body":  "**New**\n- **Signing in adds you to our Discord server.** Discord shows this before you agree. Already signed in? Nothing changes until you sign in again. You can leave the server whenever you like, but signing in again adds you again.\n\n**Better**\n- **My setup now says Beta** in the app too. The 3D gear is new, so it can still get things wrong. Tell us on Discord if it shows the wrong one.\n\n**Good to know**\n- We still never see your password, email, other servers or messages. The [privacy page](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html) says what is saved.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New**\n- **Your numbers can lie on top of your game.** Open All tools, then \"Numbers on your screen\", and turn on \"Keep it on top of my game\". Drag it where you like. It is an ordinary window of ours: nothing goes into the game.\n\n**Better**\n- **A sign-in now lasts 3 days.** After that you sign in with Discord again. Your settings, games and results stay.\n\n**Good to know**\n- The numbers cannot show over some games in full screen. Set the game to windowed fullscreen (borderless) then. It can cost a few FPS, and no game maker has approved it, so it is off until you turn it on.\n- The owner now gets a private note each time you sign in, with your IP address. The address goes after 90 days. The [privacy page](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html) says what is saved.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "5.3.0",
+                      "lines":  [
+                                    "Signing in adds you to our Discord server. Discord shows this before you agree. Already signed in? Nothing changes until you sign in again. You can leave the server whenever you like, but signing in again adds you again.",
+                                    "My setup now says Beta in the app too. The 3D gear is new, so it can still get things wrong. Tell us on Discord if it shows the wrong one.",
+                                    "We still never see your password, email, other servers or messages. The privacy page says what is saved.",
+                                    "Everything that was free stays free."
+                                ]
+                  },
                   {
                       "version":  "5.2.0",
                       "lines":  [
@@ -64,16 +73,6 @@
                                     "Recording always takes a little of your PC. Turn it off if you miss the FPS.",
                                     "It needs a graphics card that can pack video by itself.",
                                     "Pro is not for sale yet. Everything that was free stays free."
-                                ]
-                  },
-                  {
-                      "version":  "5.0.1",
-                      "lines":  [
-                                    "You sign in with Discord to use UltraRocket. Using it as a guest, new in 5.0.0, is gone. Were you a guest? Your settings and results are still there once you sign in.",
-                                    "Put my PC back is on the sign-in screen. It undoes what UltraRocket changed, and you do not have to sign in for it.",
-                                    "Updates still come while you are signed out.",
-                                    "Signing in saves your Discord name and ID, your plan, when you use the app, and your IP address for 90 days. What is saved",
-                                    "Everything that was free stays free."
                                 ]
                   }
               ]
