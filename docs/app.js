@@ -37,6 +37,7 @@ function display(r) {
   }
   $("#changes").replaceChildren(...linesOf(r).map((text) => node("li", text)));
   if (full) $("#heroSize").textContent = megabytes(full);
+  $("#heroFull").textContent = full ? `${version}, ${megabytes(full)}.` : "";
   $("#bothSizes").textContent = full && small ? `${megabytes(full)}, or ${megabytes(small)} without the .NET runtime` : full ? megabytes(full) : "";
   for (const [bytes, file, links, note] of [
     [full, "UltraRocket.exe", ".full", "#fullSize"],
@@ -317,7 +318,7 @@ screens.forEach(({ name }, i) => {
 });
 function show(i) {
   shots.forEach((img, k) => img.classList.toggle("current", k === i));
-  [...steps.children].forEach((button, k) => button.toggleAttribute("aria-current", k === i));
+  [...steps.children].forEach((button, k) => markNow(button, k === i, "step"));
   $(".shots").setAttribute("aria-label", "Enlarge the picture of " + screens[i].name);
   $(".caption h2").textContent = screens[i].head;
   $(".caption p").textContent = screens[i].text;
@@ -734,7 +735,7 @@ all(".reveal").forEach((el) => {
 const links = all('.bar nav a[href*="#"]:not(.only-menu)'),
   places = links.map((link) => $(link.hash));
 const reading = new IntersectionObserver(
-  (entries) => entries.forEach((e) => links[places.indexOf(e.target)].toggleAttribute("aria-current", e.isIntersecting)),
+  (entries) => entries.forEach((e) => markNow(links[places.indexOf(e.target)], e.isIntersecting)),
   { rootMargin: "-45% 0px -54% 0px" },
 );
 places.forEach((place) => reading.observe(place));

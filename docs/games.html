@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-version="5.0.1">
+<html lang="en" data-version="5.1.0">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -87,40 +87,43 @@
     </form>
     <main class="paper" id="main">
 <h1>Supported games</h1>
-<p>Boost and FPS measuring work with every PC game. For some games there is more, such as a graphics preset or a ping test of their own.</p>
+<p>Boost works with every PC game, FPS measuring with most of them. For some games there is more, such as a graphics preset or a ping test of their own.</p>
         <div class="finder" role="search">
           <label>Search a game <input type="search" id="find" autocomplete="off" placeholder="Rocket League" /></label>
           <div class="chips" role="group" aria-label="Show">
             <button type="button" aria-pressed="true" data-kind="">All</button>
-            <button type="button" aria-pressed="false" data-kind="boost">Boost</button>
-            <button type="button" aria-pressed="false" data-kind="measure">FPS measuring</button>
             <button type="button" aria-pressed="false" data-kind="preset">Graphics preset</button>
-            <button type="button" aria-pressed="false" data-kind="own">Made for that game</button>
+            <button type="button" aria-pressed="false" data-kind="measure">FPS measuring</button>
+            <button type="button" aria-pressed="false" data-kind="general">General Boost only</button>
           </div>
         </div>
         <p id="found" role="status"></p>
         <ul class="games">
-          <li data-kinds="boost measure preset own" data-words="epic battle royale"><h3>Fortnite</h3><p>Graphics preset, ping to every Fortnite region, and a warning when its FPS limit is below your screen’s speed.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li><li>Its own ping test</li></ul></li>
-          <li data-kinds="boost measure preset own" data-words="bloxstrap fishstrap"><h3>Roblox</h3><p>Graphics preset, put back after Roblox updates itself, and a warning when its FPS limit is low.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
-          <li data-kinds="boost measure preset" data-words=""><h3>Minecraft: Java Edition</h3><p>Graphics preset with render and simulation distance, clouds and particles.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
-          <li data-kinds="boost measure preset" data-words="cs2 csgo valve"><h3>Counter-Strike 2</h3><p>Graphics preset with shadows, textures and effects, and launch options through Steam.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
-          <li data-kinds="boost measure preset" data-words="epic psyonix"><h3>Rocket League</h3><p>Graphics preset with shadows, soft light and detail.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
-          <li data-kinds="boost measure preset" data-words="elder scrolls bethesda"><h3>Skyrim Special Edition</h3><p>Graphics preset with shadows and view distance, and launch options through Steam.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
-          <li data-kinds="boost measure preset" data-words="bethesda"><h3>Fallout 4</h3><p>Graphics preset with shadows and view distance, and launch options through Steam.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
-          <li data-kinds="boost measure" data-words="riot"><h3>Valorant</h3><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
-          <li data-kinds="boost measure" data-words="lol riot"><h3>League of Legends</h3><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
-          <li data-kinds="boost measure" data-words="ea respawn"><h3>Apex Legends</h3><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
-          <li data-kinds="boost measure" data-words="blizzard"><h3>Overwatch 2</h3><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
-          <li data-kinds="boost measure" data-words="netease"><h3>Marvel Rivals</h3><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
-          <li data-kinds="boost measure" data-words="gta 5 rockstar"><h3>Grand Theft Auto V</h3><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
-          <li data-kinds="boost measure" data-words="bedrock"><h3>Minecraft for Windows</h3><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
-          <li data-kinds="boost own" data-words="uefn creator"><h3>Roblox Studio and Fortnite Editor</h3><p>Boost while you build. No FPS results, because they are not games.</p><ul class="tags"><li>Boost</li><li>Creator tool</li></ul></li>
-          <li class="any" data-kinds="boost measure" data-any><h3>Any other game</h3><p>UltraRocket finds games from Steam, Epic, Riot, Xbox and more, and you can add any .exe yourself. Boost and FPS measuring work with all of them.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="preset measure" data-words="epic battle royale"><h3>Fortnite</h3><p>Graphics preset: the game’s own graphics settings.</p><p>Ping to every Fortnite region, and a warning when its FPS limit is below your screen’s speed.</p><p>Found by itself when it is installed through Epic Games.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
+          <li data-kinds="preset measure" data-words="bloxstrap fishstrap"><h3>Roblox</h3><p>Graphics preset: grass, textures, sky, detail.</p><p>The preset is put back after Roblox updates itself, and you get a warning when its FPS limit is low.</p><p>Found by itself when it is installed through Roblox.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
+          <li data-kinds="preset" data-words=""><h3>Minecraft: Java Edition</h3><p>Graphics preset: distances, clouds, particles.</p><p>Found by itself when it is installed through Minecraft Launcher.</p><p>It draws without DirectX, so its FPS may not be counted.</p><ul class="tags"><li>Boost</li><li>Graphics preset</li></ul></li>
+          <li data-kinds="preset measure" data-words="cs2 csgo valve"><h3>Counter-Strike 2</h3><p>Graphics preset: shadows, textures, effects.</p><p>Found by itself when it is installed through Steam. Launch options work with Steam.</p><p>With Vulkan switched on in the game, its FPS may not be counted.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
+          <li data-kinds="preset measure" data-words="psyonix"><h3>Rocket League</h3><p>Graphics preset: shadows, effects, detail.</p><p>Found by itself when it is installed through Epic Games or Steam. Launch options work with Steam.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
+          <li data-kinds="preset measure" data-words="elder scrolls bethesda"><h3>Skyrim Special Edition</h3><p>Graphics preset: shadows and view distance. Not tried in the real game yet.</p><p>Found by itself when it is installed through Steam or GOG. From GOG, UltraRocket starts the game’s own file. Launch options work with Steam.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
+          <li data-kinds="preset measure" data-words="bethesda"><h3>Fallout 4</h3><p>Graphics preset: shadows and view distance. Not tried in the real game yet.</p><p>Found by itself when it is installed through Steam or GOG. From GOG, UltraRocket starts the game’s own file. Launch options work with Steam.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
+          <li data-kinds="general measure" data-words="riot"><h3>Valorant</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Riot Games.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="lol riot"><h3>League of Legends</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Riot Games.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="ea respawn"><h3>Apex Legends</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Steam or EA app. From EA app, UltraRocket starts the game’s own file. Launch options work with Steam.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="blizzard"><h3>Overwatch 2</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Battle.net or Steam. From Battle.net, UltraRocket starts the game’s own file. Launch options work with Steam.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="netease"><h3>Marvel Rivals</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Steam or Epic Games. Launch options work with Steam.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="gta 5 rockstar"><h3>Grand Theft Auto V</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Steam or Epic Games. Launch options work with Steam.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="bedrock"><h3>Minecraft for Windows</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Xbox.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="r6 ubisoft"><h3>Rainbow Six Siege</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Steam or Ubisoft Connect. From Ubisoft Connect, UltraRocket starts the game’s own file. Launch options work with Steam.</p><p>With Vulkan switched on in the game, its FPS may not be counted.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="facepunch"><h3>Rust</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Steam. Launch options work with Steam.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="krafton"><h3>PUBG: Battlegrounds</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Steam or Epic Games. Launch options work with Steam.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="tool" data-words="uefn creator"><h3>Roblox Studio and Fortnite Editor</h3><p>Boost while you build. No FPS results, because they are not games.</p><ul class="tags"><li>Boost</li><li>Creator tool</li></ul></li>
+          <li class="any" data-any data-kinds="general measure" data-words=""><h3>Any other game</h3><p>General Boost only. UltraRocket finds games from Steam, Epic, Riot, Xbox, GOG, Ubisoft, EA and Battle.net, and you can add any .exe yourself.</p><p>Counting FPS works with games that use DirectX 10 or newer, which most do. Very old games, and games that use OpenGL or Vulkan, may show no FPS.</p><ul class="tags"><li>General Boost</li><li>FPS measuring in most</li></ul></li>
         </ul>
 <h2>What the words mean</h2>
 <ul>
   <li><b>Boost</b> gives your game room and puts everything back when you quit.</li>
-  <li><b>FPS measuring</b> shows your FPS and stutters after a match.</li>
+  <li><b>General Boost only</b> means that nothing is made for that game itself. It gets the same Boost as every game.</li>
+  <li><b>FPS measuring</b> shows your FPS and stutters after a match. It works with games that use DirectX 10 or newer, which most do. Very old games, and games that use OpenGL or Vulkan, may show no FPS.</li>
   <li><b>Graphics preset</b> changes the game’s own settings file. You see every change first, and the old file is kept.</li>
 </ul>
 <h2>What it cannot do</h2>
@@ -128,6 +131,7 @@
   <li>Promise more FPS. <a href="benchmarks.html">In our own Fortnite test, Boost added none.</a></li>
   <li>Keep Roblox settings for good: Roblox decides which ones count, and can change that any day.</li>
   <li>Set launch options outside Steam. Other stores have no official way.</li>
+  <li>Start games from GOG, Ubisoft, EA and Battle.net through their store. It starts the game’s own file, and a few games want their store open first.</li>
   <li>The presets for Skyrim and Fallout 4 were not tried in the real games yet. Settings the file does not have are never added.</li>
 </ul>
 <h2>Help for one game</h2>
@@ -147,6 +151,7 @@
           <h2>Product</h2>
           <a href="./#features">Features</a>
           <a href="benchmarks.html">Benchmarks</a>
+          <a href="method.html">How we measure</a>
           <a href="games.html">Supported games</a>
           <a href="./#plans">Plans</a>
           <a href="roadmap.html">Roadmap</a>

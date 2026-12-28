@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-version="5.1.0">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How we measure: UltraRocket</title>
+    <meta name="description" content="How UltraRocket counts FPS, compares Boost off and on, and when it says that nothing changed." />
+    <link rel="canonical" href="https://elychloenewton-boop.github.io/gameboost-updater/method.html" />
+    <meta name="theme-color" content="#0d0e11" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="UltraRocket" />
+    <meta property="og:title" content="How we measure: UltraRocket" />
+    <meta property="og:description" content="How UltraRocket counts FPS, compares Boost off and on, and when it says that nothing changed." />
+    <meta property="og:url" content="https://elychloenewton-boop.github.io/gameboost-updater/method.html" />
+    <meta property="og:image" content="https://elychloenewton-boop.github.io/gameboost-updater/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="UltraRocket, a game booster for Windows" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg class="shapes" aria-hidden="true">
+      <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fcfdff" />
+        <stop offset=".55" stop-color="#ecf1f8" />
+        <stop offset="1" stop-color="#c9d6e6" />
+      </linearGradient>
+      <linearGradient id="snowshade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c4d2e4" stop-opacity="0" />
+        <stop offset="1" stop-color="#9fb3cb" stop-opacity=".85" />
+      </linearGradient>
+      <symbol id="win" viewBox="0 0 24 24">
+        <path d="M1 4l10-1.4v8.6H1zm12-1.7L23 1v10.2H13zM1 13h10v8.5L1 20zm12 0h10v10l-10-1.3z" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12" /></symbol>
+      <symbol id="whole" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></symbol>
+      <symbol id="menu-sign" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="motion" viewBox="0 0 24 24">
+        <path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9zM19 16v5M16.5 18.5h5" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header>
+      <div class="glass bar" data-snow="19">
+        <a class="brand" href="./"><img src="icon-48.png" alt="" width="28" height="28" />UltraRocket</a>
+        <nav id="menu" popover aria-label="Main">
+          <a href="./#tour">Overview</a>
+          <a href="./#features">Features</a>
+          <a href="./#benchmarks">Benchmarks</a>
+          <a href="./#updates">Updates</a>
+          <a href="./#support">Support</a>
+          <a href="https://discord.gg/tJJMPaShnv">Discord</a>
+          <a class="only-menu" href="./#games">Supported games</a>
+          <a class="only-menu" href="guides.html">Guides</a>
+          <a class="only-menu" href="status.html">Status</a>
+        </nav>
+        <button class="round look-key" popovertarget="look" aria-label="Animation and season">
+          <svg><use href="#motion" /></svg>
+        </button>
+        <a class="key small" href="./#download">Download</a>
+        <button class="round menu-key" popovertarget="menu" aria-label="Menu">
+          <svg><use href="#menu-sign" /></svg>
+        </button>
+      </div>
+    </header>
+    <form id="look" popover aria-label="Animation and season">
+      <fieldset>
+        <legend>Animations</legend>
+        <label><input type="radio" name="moves" value="auto" checked /> Automatic</label>
+        <label><input type="radio" name="moves" value="full" /> Full</label>
+        <label><input type="radio" name="moves" value="reduced" /> Reduced</label>
+        <label><input type="radio" name="moves" value="off" /> Off</label>
+        <p class="asked" hidden>Windows asks for less motion, so everything stands still.</p>
+      </fieldset>
+      <fieldset class="seasons">
+        <legend>Season</legend>
+        <label><input type="radio" name="season" value="auto" checked /> By the calendar</label>
+        <label><input type="radio" name="season" value="none" /> None</label>
+      </fieldset>
+    </form>
+    <main class="paper" id="main">
+<h1>How we measure</h1>
+<p>A number is only worth something when you know where it comes from. This page is about every number we show, here and in the app.</p>
+
+<h2>Three kinds of numbers</h2>
+<ul>
+  <li><b>Measured by us</b> comes from a real game on our own PC. The <a href="benchmarks.html">benchmarks page</a> has only these.</li>
+  <li><b>From players</b> is what people share in our Discord with <code>/benchmark</code>. Our team looks at each one before it shows, but we were not there when it was measured.</li>
+  <li><b>Illustration</b> is made up to show how to read something, such as the graph on the main page. It says so and proves nothing.</li>
+</ul>
+
+<h2>Counting FPS</h2>
+<p>Windows tells UltraRocket when a game shows a new picture. The app counts these and the time between them. It does not look into the game and changes nothing in it.</p>
+<ul>
+  <li><b>Average FPS</b> is all pictures, divided by the seconds.</li>
+  <li><b>Slowest moments (1% low)</b> is the average of the slowest one in a hundred pictures. This is what you feel as a stutter.</li>
+  <li><b>A stutter</b> is a picture that took at least 40 thousandths of a second and 2.5 times as long as usual.</li>
+  <li>Games that do not use DirectX 10 or newer may show no FPS.</li>
+</ul>
+
+<h2>The Boost test: off and on in turns</h2>
+<p>No two matches are the same. So the test switches Boost off and on while you play, about 22 seconds each, and compares moments that lie next to each other.</p>
+<ul>
+  <li>It needs at least 6 pairs before it says anything, and stops after 14.</li>
+  <li>The order changes, so a match that slowly gets heavier does not help one side.</li>
+  <li>A difference below 2% counts as none. Nobody can feel it.</li>
+  <li>If an FPS limit holds the game, it says that nothing can show.</li>
+  <li>If the numbers jump around too much, it says that it cannot tell. It never picks a winner just to have one.</li>
+</ul>
+
+<h2>Comparing before and after by hand</h2>
+<p>Benchmark Mode compares two things you try yourself, for example an old and a new driver. Record each side at least twice. The app looks at how much your runs differ anyway, and only calls out what is bigger than that.</p>
+
+<h2>What we write down with a result</h2>
+<p>The PC, the game and its settings, the day and the version of UltraRocket. When something is missing, we say so and do not guess.</p>
+
+<h2>Try it yourself</h2>
+<ol>
+  <li>Restart the PC and open only the game.</li>
+  <li>Leave the settings alone until you are done.</li>
+  <li>Start the Boost test in the app, and play as always.</li>
+  <li>Read the answer. “No difference” is an answer too.</li>
+</ol>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div>
+          <a class="brand" href="./"><img src="icon-48.png" alt="" width="28" height="28" />UltraRocket</a>
+          <p>A free game booster for Windows 10 and 11.</p>
+        </div>
+        <nav aria-label="Product">
+          <h2>Product</h2>
+          <a href="./#features">Features</a>
+          <a href="benchmarks.html">Benchmarks</a>
+          <a href="method.html">How we measure</a>
+          <a href="games.html">Supported games</a>
+          <a href="./#plans">Plans</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="./#download">Download</a>
+        </nav>
+        <nav aria-label="Help">
+          <h2>Help</h2>
+          <a href="getting-started.html">Getting started</a>
+          <a href="guides.html">Guides</a>
+          <a href="support.html">Support</a>
+          <a href="support.html#troubleshooting">Troubleshooting</a>
+          <a href="status.html">Status</a>
+          <a href="changelog.html">Changelog</a>
+        </nav>
+        <nav aria-label="Community">
+          <h2>Community</h2>
+          <a href="https://discord.gg/tJJMPaShnv">Discord</a>
+          <a href="https://github.com/elychloenewton-boop/gameboost-updater">GitHub</a>
+          <a href="press.html">Press and creators</a>
+        </nav>
+        <nav aria-label="Rules">
+          <h2>Trust</h2>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+          <a href="security.html">Security and contact</a>
+        </nav>
+        <small>© 2026 UltraRocket. Not made or supported by Epic Games, Roblox, Microsoft or any other game company. All names belong to their owners.</small>
+      </div>
+    </footer>
+    <script src="page.js" defer></script>
+  </body>
+</html>

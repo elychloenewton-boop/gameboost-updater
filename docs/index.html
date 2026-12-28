@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-version="5.0.1">
+<html lang="en" data-version="5.1.0">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,9 +32,9 @@
         "description": "Reduce stutters, optimise your PC and find out what holds your games back. Free for Windows 10 and 11, no ads, and every change can be undone.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Windows 10, Windows 11",
-        "softwareVersion": "5.0.1",
-        "datePublished": "2026-12-27",
-        "fileSize": "67.0 MB",
+        "softwareVersion": "5.1.0",
+        "datePublished": "2026-12-28",
+        "fileSize": "67.1 MB",
         "url": "https://elychloenewton-boop.github.io/gameboost-updater/",
         "image": "https://elychloenewton-boop.github.io/gameboost-updater/share.jpg",
         "downloadUrl": "https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket.exe",
@@ -130,13 +130,13 @@
             >
             <a class="key quiet" href="#how">See how it works</a>
           </div>
-          <small>Free for Windows 10 and 11. No ads. Reversible optimisations. You sign in with Discord.</small>
+          <small><span id="heroFull">5.1.0, 67.1 MB.</span> Free for Windows 10 and 11. No ads. Reversible optimisations. You sign in with Discord.</small>
         </div>
         <div class="space" aria-hidden="true"></div>
         <dl class="glass facts" data-snow>
-          <div><dt>Newest version</dt><dd><a id="version" href="#updates">5.0.1</a></dd></div>
-          <div><dt>Download</dt><dd id="heroSize">67.0 MB</dd></div>
-          <div><dt>Released</dt><dd><time id="heroDate" datetime="2026-12-27">27 December 2026</time></dd></div>
+          <div><dt>Newest version</dt><dd><a id="version" href="#updates">5.1.0</a></dd></div>
+          <div><dt>Download</dt><dd id="heroSize">67.1 MB</dd></div>
+          <div><dt>Released</dt><dd><time id="heroDate" datetime="2026-12-28">28 December 2026</time></dd></div>
           <div><dt>Runs on</dt><dd>Windows 10 and 11, 64-bit</dd></div>
         </dl>
       </section>
@@ -262,12 +262,12 @@
               One minute of a game, with Boost off and on. This is sample data, made up to show how to read it: your PC
               can gain more, less or nothing. The Boost test in the app measures your own games in turns and tells you.
             </p>
-            <p class="real"><b>Really measured:</b> on our own PC, Boost gave no extra FPS in Fortnite. <a href="benchmarks.html">See the test and why</a></p>
+            <p class="real"><b>Really measured:</b> on our own PC, Boost gave no extra FPS in Fortnite. <a href="benchmarks.html">See the test and why</a>, and <a href="method.html">how we measure</a></p>
           </div>
           <figure class="glass chart reveal" data-snow>
             <div class="chart-top">
               <div class="chips" role="group" aria-label="What to show"></div>
-              <em>Sample data</em>
+              <em>Illustration, sample data</em>
             </div>
             <p class="sum" role="status"></p>
             <div class="plot"></div>
@@ -353,37 +353,39 @@
         <div class="wrap">
           <div class="reveal">
             <h2>Made for the games you play</h2>
-            <p>Boost and FPS measuring work with every game. Some games get more.</p>
+            <p>Boost works with every game, FPS measuring with most. Some games get more.</p>
           </div>
           <div class="reveal">
         <div class="finder" role="search">
           <label>Search a game <input type="search" id="find" autocomplete="off" placeholder="Rocket League" /></label>
           <div class="chips" role="group" aria-label="Show">
             <button type="button" aria-pressed="true" data-kind="">All</button>
-            <button type="button" aria-pressed="false" data-kind="boost">Boost</button>
-            <button type="button" aria-pressed="false" data-kind="measure">FPS measuring</button>
             <button type="button" aria-pressed="false" data-kind="preset">Graphics preset</button>
-            <button type="button" aria-pressed="false" data-kind="own">Made for that game</button>
+            <button type="button" aria-pressed="false" data-kind="measure">FPS measuring</button>
+            <button type="button" aria-pressed="false" data-kind="general">General Boost only</button>
           </div>
         </div>
         <p id="found" role="status"></p>
         <ul class="games">
-          <li data-kinds="boost measure preset own" data-words="epic battle royale"><h3>Fortnite</h3><p>Graphics preset, ping to every Fortnite region, and a warning when its FPS limit is below your screen’s speed.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li><li>Its own ping test</li></ul></li>
-          <li data-kinds="boost measure preset own" data-words="bloxstrap fishstrap"><h3>Roblox</h3><p>Graphics preset, put back after Roblox updates itself, and a warning when its FPS limit is low.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
-          <li data-kinds="boost measure preset" data-words=""><h3>Minecraft: Java Edition</h3><p>Graphics preset with render and simulation distance, clouds and particles.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
-          <li data-kinds="boost measure preset" data-words="cs2 csgo valve"><h3>Counter-Strike 2</h3><p>Graphics preset with shadows, textures and effects, and launch options through Steam.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
-          <li data-kinds="boost measure preset" data-words="epic psyonix"><h3>Rocket League</h3><p>Graphics preset with shadows, soft light and detail.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
-          <li data-kinds="boost measure preset" data-words="elder scrolls bethesda"><h3>Skyrim Special Edition</h3><p>Graphics preset with shadows and view distance, and launch options through Steam.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
-          <li data-kinds="boost measure preset" data-words="bethesda"><h3>Fallout 4</h3><p>Graphics preset with shadows and view distance, and launch options through Steam.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
-          <li data-kinds="boost measure" data-words="riot"><h3>Valorant</h3><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
-          <li data-kinds="boost measure" data-words="lol riot"><h3>League of Legends</h3><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
-          <li data-kinds="boost measure" data-words="ea respawn"><h3>Apex Legends</h3><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
-          <li data-kinds="boost measure" data-words="blizzard"><h3>Overwatch 2</h3><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
-          <li data-kinds="boost measure" data-words="netease"><h3>Marvel Rivals</h3><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
-          <li data-kinds="boost measure" data-words="gta 5 rockstar"><h3>Grand Theft Auto V</h3><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
-          <li data-kinds="boost measure" data-words="bedrock"><h3>Minecraft for Windows</h3><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
-          <li data-kinds="boost own" data-words="uefn creator"><h3>Roblox Studio and Fortnite Editor</h3><p>Boost while you build. No FPS results, because they are not games.</p><ul class="tags"><li>Boost</li><li>Creator tool</li></ul></li>
-          <li class="any" data-kinds="boost measure" data-any><h3>Any other game</h3><p>UltraRocket finds games from Steam, Epic, Riot, Xbox and more, and you can add any .exe yourself. Boost and FPS measuring work with all of them.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="preset measure" data-words="epic battle royale"><h3>Fortnite</h3><p>Graphics preset: the game’s own graphics settings.</p><p>Ping to every Fortnite region, and a warning when its FPS limit is below your screen’s speed.</p><p>Found by itself when it is installed through Epic Games.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
+          <li data-kinds="preset measure" data-words="bloxstrap fishstrap"><h3>Roblox</h3><p>Graphics preset: grass, textures, sky, detail.</p><p>The preset is put back after Roblox updates itself, and you get a warning when its FPS limit is low.</p><p>Found by itself when it is installed through Roblox.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
+          <li data-kinds="preset" data-words=""><h3>Minecraft: Java Edition</h3><p>Graphics preset: distances, clouds, particles.</p><p>Found by itself when it is installed through Minecraft Launcher.</p><p>It draws without DirectX, so its FPS may not be counted.</p><ul class="tags"><li>Boost</li><li>Graphics preset</li></ul></li>
+          <li data-kinds="preset measure" data-words="cs2 csgo valve"><h3>Counter-Strike 2</h3><p>Graphics preset: shadows, textures, effects.</p><p>Found by itself when it is installed through Steam. Launch options work with Steam.</p><p>With Vulkan switched on in the game, its FPS may not be counted.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
+          <li data-kinds="preset measure" data-words="psyonix"><h3>Rocket League</h3><p>Graphics preset: shadows, effects, detail.</p><p>Found by itself when it is installed through Epic Games or Steam. Launch options work with Steam.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
+          <li data-kinds="preset measure" data-words="elder scrolls bethesda"><h3>Skyrim Special Edition</h3><p>Graphics preset: shadows and view distance. Not tried in the real game yet.</p><p>Found by itself when it is installed through Steam or GOG. From GOG, UltraRocket starts the game’s own file. Launch options work with Steam.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
+          <li data-kinds="preset measure" data-words="bethesda"><h3>Fallout 4</h3><p>Graphics preset: shadows and view distance. Not tried in the real game yet.</p><p>Found by itself when it is installed through Steam or GOG. From GOG, UltraRocket starts the game’s own file. Launch options work with Steam.</p><ul class="tags"><li>Boost</li><li>FPS measuring</li><li>Graphics preset</li></ul></li>
+          <li data-kinds="general measure" data-words="riot"><h3>Valorant</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Riot Games.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="lol riot"><h3>League of Legends</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Riot Games.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="ea respawn"><h3>Apex Legends</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Steam or EA app. From EA app, UltraRocket starts the game’s own file. Launch options work with Steam.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="blizzard"><h3>Overwatch 2</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Battle.net or Steam. From Battle.net, UltraRocket starts the game’s own file. Launch options work with Steam.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="netease"><h3>Marvel Rivals</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Steam or Epic Games. Launch options work with Steam.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="gta 5 rockstar"><h3>Grand Theft Auto V</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Steam or Epic Games. Launch options work with Steam.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="bedrock"><h3>Minecraft for Windows</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Xbox.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="r6 ubisoft"><h3>Rainbow Six Siege</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Steam or Ubisoft Connect. From Ubisoft Connect, UltraRocket starts the game’s own file. Launch options work with Steam.</p><p>With Vulkan switched on in the game, its FPS may not be counted.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="facepunch"><h3>Rust</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Steam. Launch options work with Steam.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="general measure" data-words="krafton"><h3>PUBG: Battlegrounds</h3><p>General Boost only. Nothing is made for this game itself.</p><p>Found by itself when it is installed through Steam or Epic Games. Launch options work with Steam.</p><ul class="tags"><li>General Boost</li><li>FPS measuring</li></ul></li>
+          <li data-kinds="tool" data-words="uefn creator"><h3>Roblox Studio and Fortnite Editor</h3><p>Boost while you build. No FPS results, because they are not games.</p><ul class="tags"><li>Boost</li><li>Creator tool</li></ul></li>
+          <li class="any" data-any data-kinds="general measure" data-words=""><h3>Any other game</h3><p>General Boost only. UltraRocket finds games from Steam, Epic, Riot, Xbox, GOG, Ubisoft, EA and Battle.net, and you can add any .exe yourself.</p><p>Counting FPS works with games that use DirectX 10 or newer, which most do. Very old games, and games that use OpenGL or Vulkan, may show no FPS.</p><ul class="tags"><li>General Boost</li><li>FPS measuring in most</li></ul></li>
         </ul>
           </div>
         </div>
@@ -422,7 +424,7 @@
             </details>
             <details>
               <summary>What data does it collect?</summary>
-              <p>Signing in saves your Discord name and ID, your plan, and when you first and last used it. Your games, results and settings stay on your PC. <a href="privacy.html">Read the privacy policy</a>.</p>
+              <p>Signing in saves your Discord name and ID, your plan, when you first and last used it, and the IP addresses you used it from, for 90 days. Your games, results and settings stay on your PC. <a href="privacy.html">Read the privacy policy</a>.</p>
             </details>
             <details>
               <summary>Do I need an account?</summary>
@@ -444,13 +446,13 @@
         <div class="wrap">
           <div class="reveal">
             <h2>Newest version</h2>
-            <a id="release" class="giant" href="https://github.com/elychloenewton-boop/gameboost-updater/releases/latest" target="_blank" rel="noopener">5.0.1</a>
-            <p id="released"><time datetime="2026-12-27">27 December 2026</time> · <span id="bothSizes">67.0 MB, or 2.8 MB without the .NET runtime</span></p>
+            <a id="release" class="giant" href="https://github.com/elychloenewton-boop/gameboost-updater/releases/latest" target="_blank" rel="noopener">5.1.0</a>
+            <p id="released"><time datetime="2026-12-28">28 December 2026</time> · <span id="bothSizes">67.1 MB, or 3.2 MB without the .NET runtime</span></p>
             <p id="status" role="status"></p>
             <a class="key small" href="#download">Download options</a>
           </div>
           <div class="reveal">
-            <ul id="changes"><li>You sign in with Discord to use UltraRocket. Using it as a guest, new in 5.0.0, is gone. Were you a guest? Your settings and results are still there once you sign in.</li><li>Put my PC back is on the sign-in screen. It undoes what UltraRocket changed, and you do not have to sign in for it.</li><li>Updates still come while you are signed out.</li><li>Signing in saves your Discord name and ID, your plan, when you use the app, and your IP address for 90 days. What is saved</li></ul>
+            <ul id="changes"><li>You sign in once more: after this update everyone signs in with Discord again. Your plan, settings and results stay.</li><li>New, and free</li><li>Boost learns from your matches: it compares the Boost profiles you played with and shows which one ran best in each game. It only says so after enough matches. Turn it on to let Boost use that one.</li><li>What holds your game back: the graphics card, the processor, memory or a limit of FPS. It says how sure it is.</li></ul>
             <div id="older"></div>
             <a class="read" href="changelog.html">Everything that changed <svg aria-hidden="true"><use href="#arrow" /></svg></a>
           </div>
@@ -468,7 +470,7 @@
                 <li>PC check, memory and graphics presets</li>
                 <li>Ping, controller and keyboard tests</li>
                 <li>Results and the stutter finder</li>
-                <li class="v5">Ultra Lite Mode, Game Doctor and Rocket Coach</li>
+                <li>Ultra Lite Mode, Game Doctor and Rocket Coach</li>
                 <li>Every update</li>
               </ul>
               <a class="key small" href="#download">Download</a>
@@ -561,11 +563,11 @@
             <a class="key full" href="https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket.exe"
               ><svg class="solid" aria-hidden="true"><use href="#win" /></svg><span>UltraRocket.exe</span></a
             >
-            <small id="fullSize">5.0.1, 67.0 MB</small>
+            <small id="fullSize">5.1.0, 67.1 MB</small>
             <p>Includes everything you need. Works right away.</p>
             <div class="other">
               <a class="compact" href="https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket-small.exe"><span>UltraRocket-small.exe</span></a>
-              <small id="smallSize">5.0.1, 2.8 MB</small>
+              <small id="smallSize">5.1.0, 3.2 MB</small>
               <p>
                 A much smaller file, if you have the
                 <a href="https://dotnet.microsoft.com/en-us/download/dotnet/8.0" target="_blank" rel="noopener">.NET 8 Desktop Runtime (x64)</a>.
@@ -608,6 +610,7 @@
           <h2>Product</h2>
           <a href="./#features">Features</a>
           <a href="benchmarks.html">Benchmarks</a>
+          <a href="method.html">How we measure</a>
           <a href="games.html">Supported games</a>
           <a href="./#plans">Plans</a>
           <a href="roadmap.html">Roadmap</a>

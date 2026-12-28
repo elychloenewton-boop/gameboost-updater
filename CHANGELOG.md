@@ -2,6 +2,41 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 5.1.0 (2026-12-28)
+
+**You sign in once more:** after this update everyone signs in with Discord again. Your plan, settings and results stay.
+
+**New, and free**
+- **Boost learns from your matches:** it compares the Boost profiles you played with and shows which one ran best in each game. It only says so after enough matches. Turn it on to let Boost use that one.
+- **What holds your game back:** the graphics card, the processor, memory or a limit of FPS. It says how sure it is.
+- **How even your game feels:** not only FPS, also how evenly the pictures come. Zoom in on the line of a match and see what was busy when it stuttered.
+- **Is it getting worse?** UltraRocket tells you when a game runs clearly worse than it used to.
+- **Ready to play?** A quick look before you start: battery, memory, storage, downloads and busy apps. Off until you turn it on.
+- **Go back in time:** keep a copy of your settings and put it back later.
+- **Simple, Advanced or Ultra Lite:** choose how much you see.
+- **Your Play page:** drag the tiles into your own order and keep up to six layouts.
+- **Stars** put your favourite tools on top, and you can delete your match history.
+
+**New, with Pro**
+- **Clips:** something great happened? Press Ctrl + Alt + C and the last 15, 30 or 60 seconds are saved as a video in your Videos folder. It is off until you turn it on, on the Pro page.
+
+**Better**
+- **All tools** is sorted by what you want to do, with plain words and a picture for each tool.
+- **Ultra Lite** does even less, and UltraRocket reads nothing for its window while that is minimised.
+- **Updates** go on where a broken download stopped, and the version you had before is kept.
+- **Game Doctor and Rocket Coach** use what was really measured in your matches.
+- **A Boost profile from a friend** says which game it is for and who made it.
+- **Closing the window** can end UltraRocket, if you want that.
+
+**Good to know about clips**
+- It only records while your game is in front, and stops a moment after you switch away. Nothing is kept until you press the keys, and nothing is sent anywhere.
+- Anything that shows on that screen is in the video. The sound is all your PC plays, also friends in Discord. Never your microphone.
+- It does not go into the game: Windows hands over the picture of your screen.
+- Recording always takes a little of your PC. Turn it off if you miss the FPS.
+- It needs a graphics card that can pack video by itself.
+
+Pro is not for sale yet. Everything that was free stays free.
+
 ## 5.0.1 (2026-12-27)
 
 **Changed**

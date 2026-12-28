@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-version="5.0.1">
+<html lang="en" data-version="5.1.0">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -105,22 +105,22 @@
 <ul>
   <li>your Discord ID, name and username, to know who you are</li>
   <li>your plan, and the number and state of a PayPal subscription, to know if you have Pro</li>
-  <li class="v5">
-    the IP addresses you use UltraRocket from while signed in, so that people who abuse it can be kept out. Only the owner
-    sees them. Each is deleted 90 days after you last used it
+  <li>
+    the IP addresses you use UltraRocket from while signed in, so that people who abuse it can be kept out. Of the newer, longer
+    kind (IPv6) only the first half. Only the owner sees them. Each is deleted 90 days after you last used it
   </li>
   <li>when you first and last used UltraRocket, which you and our team can see</li>
-  <li>a scrambled key for each PC, so the app can find your entry</li>
+  <li>a scrambled key for each PC you are signed in on, five at most, so the app can find your entry</li>
   <li>with Pro, if you use sync: your Boost profiles and game setups (the game’s file name, a screen size and a profile name), so another PC can get them</li>
 </ul>
 <p>
   Never your password, email, messages, card or PayPal details. The list
   is stored at Supabase. In our Discord server, a channel only the owner
-  can read notes who signed in<span class="v5">, from which IP address</span> and who has which plan. <span class="v5">The address is taken out of the note after 90 days.</span>
+  can read notes who signed in for the first time, from which IP address, and who has which plan. The address is taken out of the note after 90 days.
 </p>
 
-<h2 class="v5">If somebody abuses UltraRocket</h2>
-<p class="v5">
+<h2>If somebody abuses UltraRocket</h2>
+<p>
   The owner can block an account, and the IP addresses it was used from, from
   signing in. A block on an address ends after 90 days. A block on an
   account, with your Discord ID and the reason, stays when you delete your data, or
@@ -136,31 +136,37 @@
 
 <h2>When you use our Discord server</h2>
 <ul>
-  <li>Tickets are deleted 90 days after they are closed.</li>
+  <li>Tickets, with what our team did in them, are deleted 90 days after they are closed.</li>
   <li>
     Ideas, bug reports, votes, feedback and sign-ups for testing are kept with
     your Discord ID until you delete your data.
   </li>
-  <li class="v5">
+  <li>
     Test results and Boost profiles you share there are shown without your name, after our team has looked at them.
     We keep them with your Discord ID until you delete them or your data.
   </li>
+  <li>Our team’s bot notes what the team did, for example that somebody was warned. Those notes are deleted after 180 days.</li>
 </ul>
+
+<h2>Clips</h2>
+<p>
+  Clips come with Pro and are off until you switch them on. A clip is a video of the screen your game is on. With sound on, all your PC plays is in it, also friends in
+  Discord, but never your microphone. It is saved in your Videos folder when you press the keys, and stays there until you delete it. Clips are never uploaded.
+</p>
 
 <h2>See it or delete it</h2>
 <p>
   In the app, open your account: “Save my data” gives you a file with
   everything on the list, and “Delete my data” removes it at once, with
-  your roles in our server<span class="v5">, except a block</span>. A running Pro has to be cancelled at PayPal
-  first. <span class="v5">Notes about you in the owner’s Discord channel are removed
-  too, but that can take a while.</span><span class="v4">Notes about your sign-in that are already in the owner’s Discord
-  channel are not removed by the button. Ask in our Discord and they will
-  be.</span>
+  your roles in our server, except a block. A running Pro has to be cancelled at PayPal
+  first. Notes about you in the owner’s Discord channel are removed
+  too, but that can take a while. Ideas and bug reports you posted stay in our server, without your name on our list.
+  <b>/my-data</b> and <b>/unlink</b> in our Discord do the same.
 </p>
 
 <h2>What the app connects to</h2>
 <ul>
-  <li>GitHub, to look for updates and to download them, also test versions <span class="v5">if you are a tester and switch them on</span><span class="v4">if you ask for those</span></li>
+  <li>GitHub, to look for updates and to download them, also test versions if you are a tester and switch them on</li>
   <li>Discord, when you sign in, and for your profile picture</li>
   <li>our list at Supabase, when you are signed in, for the price of Pro, and for news about faults in our services</li>
   <li>
@@ -168,8 +174,7 @@
   </li>
 </ul>
 <p>
-  Like every site you visit, these see your IP address. <span class="v5">We only keep it when you are signed in, as written above.</span><span class="v4">We do not write
-  IP addresses into our list or our Discord.</span>
+  Like every site you visit, these see your IP address. We only keep it when you are signed in, as written above.
 </p>
 
 <h2>This website and our Discord bot</h2>
@@ -182,7 +187,7 @@
   put personal details in them. The bot keeps no questions. It keeps who
   asked for two days, to limit how many answers one person gets.
 </p>
-<p class="date">Last changed on 27 December 2026.</p>
+<p class="date">Last changed on 28 December 2026.</p>
 <p>Questions? <a href="https://discord.gg/tJJMPaShnv">Ask in our Discord</a>.</p>
     </main>
     <footer>
@@ -195,6 +200,7 @@
           <h2>Product</h2>
           <a href="./#features">Features</a>
           <a href="benchmarks.html">Benchmarks</a>
+          <a href="method.html">How we measure</a>
           <a href="games.html">Supported games</a>
           <a href="./#plans">Plans</a>
           <a href="roadmap.html">Roadmap</a>

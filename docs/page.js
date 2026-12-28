@@ -144,6 +144,22 @@ menu.addEventListener("click", (e) => {
   if (e.target.closest("a") && menu.matches(":popover-open")) menu.hidePopover();
 });
 
+// ---- Where you are, in the menu. The main page marks its parts itself, in app.js ----
+const markNow = (link, isHere, how = "true") => (isHere ? link.setAttribute("aria-current", how) : link.removeAttribute("aria-current"));
+if (!$("#tour")) {
+  const here = location.pathname.split("/").pop().replace(/\.html$/, ""),
+    part = { benchmarks: "benchmarks", method: "benchmarks", changelog: "updates", roadmap: "updates", support: "support", "getting-started": "support" }[here];
+  for (const link of all(".bar nav a")) {
+    const to = link.getAttribute("href");
+    if (to === here + ".html") markNow(link, true, "page");
+    else if ((part && to === "./#" + part) || (here === "games" && to === "./#games")) markNow(link, true);
+  }
+}
+
+// The small moving pictures rest while nobody can see them.
+const unseen = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("resting", !e.isIntersecting)));
+all(".mini, .draw").forEach((one) => unseen.observe(one));
+
 // ---- Games: search and kinds ----
 const find = $("#find");
 if (find) {

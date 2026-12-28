@@ -1,20 +1,30 @@
 {
-    "tag_name":  "v5.0.1",
-    "published_at":  "2026-12-27T15:33:53Z",
+    "tag_name":  "v5.1.0",
+    "published_at":  "2026-12-28T08:12:28Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  66974850,
-                       "digest":  "sha256:243fc807e4f80f85e40bdcc0fe680c5afb149f68412ab88ddc9d07baff114861"
+                       "size":  67108418,
+                       "digest":  "sha256:6795811af52ea4083df3049181ee2f788a81c27490ee72e036bdb710dc1bd2f4"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  2795737,
-                       "digest":  "sha256:7ca1b030e02dbfc837e0b526e24a6d3b83a4835d0a28af8262562fd555d198da"
+                       "size":  3188953,
+                       "digest":  "sha256:72ae57041f0be30c95db2b6be199885684f9e196a1bce58cde7996fcaded5679"
                    }
                ],
-    "body":  "**Changed**\n- **You sign in with Discord to use UltraRocket.** Using it as a guest, new in 5.0.0, is gone. Were you a guest? Your settings and results are still there once you sign in.\n\n**Good to know**\n- **Put my PC back** is on the sign-in screen. It undoes what UltraRocket changed, and you do not have to sign in for it.\n- Updates still come while you are signed out.\n- Signing in saves your Discord name and ID, your plan, when you use the app, and your IP address for 90 days. [What is saved](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html)\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**You sign in once more:** after this update everyone signs in with Discord again. Your plan, settings and results stay.\n\n**New, and free**\n- **Boost learns from your matches:** it compares the Boost profiles you played with and shows which one ran best in each game. It only says so after enough matches. Turn it on to let Boost use that one.\n- **What holds your game back:** the graphics card, the processor, memory or a limit of FPS. It says how sure it is.\n- **How even your game feels:** not only FPS, also how evenly the pictures come. Zoom in on the line of a match and see what was busy when it stuttered.\n- **Is it getting worse?** UltraRocket tells you when a game runs clearly worse than it used to.\n- **Ready to play?** A quick look before you start: battery, memory, storage, downloads and busy apps. Off until you turn it on.\n- **Go back in time:** keep a copy of your settings and put it back later.\n- **Simple, Advanced or Ultra Lite:** choose how much you see.\n- **Your Play page:** drag the tiles into your own order and keep up to six layouts.\n- **Stars** put your favourite tools on top, and you can delete your match history.\n\n**New, with Pro**\n- **Clips:** something great happened? Press Ctrl + Alt + C and the last 15, 30 or 60 seconds are saved as a video in your Videos folder. It is off until you turn it on, on the Pro page.\n\n**Better**\n- **All tools** is sorted by what you want to do, with plain words and a picture for each tool.\n- **Ultra Lite** does even less, and UltraRocket reads nothing for its window while that is minimised.\n- **Updates** go on where a broken download stopped, and the version you had before is kept.\n- **Game Doctor and Rocket Coach** use what was really measured in your matches.\n- **A Boost profile from a friend** says which game it is for and who made it.\n- **Closing the window** can end UltraRocket, if you want that.\n\n**Good to know about clips**\n- It only records while your game is in front, and stops a moment after you switch away. Nothing is kept until you press the keys, and nothing is sent anywhere.\n- Anything that shows on that screen is in the video. The sound is all your PC plays, also friends in Discord. Never your microphone.\n- It does not go into the game: Windows hands over the picture of your screen.\n- Recording always takes a little of your PC. Turn it off if you miss the FPS.\n- It needs a graphics card that can pack video by itself.\n\nPro is not for sale yet. Everything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "5.0.1",
+                      "lines":  [
+                                    "You sign in with Discord to use UltraRocket. Using it as a guest, new in 5.0.0, is gone. Were you a guest? Your settings and results are still there once you sign in.",
+                                    "Put my PC back is on the sign-in screen. It undoes what UltraRocket changed, and you do not have to sign in for it.",
+                                    "Updates still come while you are signed out.",
+                                    "Signing in saves your Discord name and ID, your plan, when you use the app, and your IP address for 90 days. What is saved",
+                                    "Everything that was free stays free."
+                                ]
+                  },
                   {
                       "version":  "5.0.0",
                       "lines":  [
@@ -55,13 +65,6 @@
                       "version":  "4.0.5",
                       "lines":  [
                                     "Updates show up by themselves: UltraRocket now looks for a new version every 10 minutes instead of every 4 hours, and \"Update ready\" appears at the top. It still never looks while you play."
-                                ]
-                  },
-                  {
-                      "version":  "4.0.4",
-                      "lines":  [
-                                    "A better tour: it lights up the real button or tab and points at it, in nine short steps. Watch it again any time with \"Start the tour\" on the Help page.",
-                                    "Help now answers how to play stretched and where to find things."
                                 ]
                   }
               ]

@@ -4,7 +4,7 @@
 
 **Gives your games more of your PC while you play, and puts everything back when you stop.**
 
-![newest version: 5.0.1](pictures/version.svg)
+![newest version: 5.1.0](pictures/version.svg)
 
 For Windows 10 and 11, 64-bit. Free, no ads; you sign in with Discord. It used to be called GameBoost.
 
@@ -40,8 +40,8 @@ It keeps itself up to date. [Getting started](https://elychloenewton-boop.github
 
 | File | For whom |
 | --- | --- |
-| [UltraRocket.exe](https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket.exe) | Everyone. Works right away. 67.0 MB |
-| [UltraRocket-small.exe](https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket-small.exe) | PCs that have the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (x64). 2.8 MB |
+| [UltraRocket.exe](https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket.exe) | Everyone. Works right away. 67.1 MB |
+| [UltraRocket-small.exe](https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket-small.exe) | PCs that have the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (x64). 3.2 MB |
 
 ## Good to know before you open it
 
@@ -54,7 +54,7 @@ It keeps itself up to date. [Getting started](https://elychloenewton-boop.github
 ## Security and privacy
 
 - Updates are signed, and the app refuses any that are not. [How that works, and how to report a problem](SECURITY.md)
-- Signing in saves your Discord name and ID, your plan, and when you used UltraRocket. Never your password, email or messages. Your games, FPS results and settings stay on your PC, unless you choose to share them. [Everything about your data](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html)
+- Signing in saves your Discord name and ID, your plan, when you used UltraRocket, and the IP addresses you used it from, for 90 days. Never your password, email or messages. Your games, FPS results and settings stay on your PC, unless you choose to share them. [Everything about your data](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html)
 - The source code is not public.
 
 ## Questions
