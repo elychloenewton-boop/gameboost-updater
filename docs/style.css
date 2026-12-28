@@ -1053,25 +1053,6 @@ footer {
   max-width: 44em;
   color: var(--soft);
 }
-.chart {
-  margin: 40px 0 0;
-  padding: 24px 28px 8px;
-  border-radius: 26px;
-  background: #131418;
-}
-.chart-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
-}
-.chart-top em {
-  font: 600 15px var(--display);
-  padding: 4px 12px;
-  border: 1px solid #ffffff52;
-  border-radius: 9px;
-}
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -1094,106 +1075,6 @@ footer {
 .chips [aria-pressed="true"] {
   background: #f1f1ef;
   color: var(--dark);
-}
-.sum {
-  margin: 22px 0 12px;
-  min-height: 1.6em;
-  font: 600 clamp(18px, 1.7vw, 23px)/1.35 var(--display);
-}
-.plot {
-  position: relative;
-  height: clamp(230px, 27vw, 330px);
-  border-radius: 8px;
-}
-.plot svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  stroke: none;
-  touch-action: pan-y;
-}
-.plot text {
-  fill: #a9acb5;
-  font: 13px Inter;
-  font-variant-numeric: tabular-nums;
-}
-.plot .rule {
-  stroke: #ffffff17;
-}
-.plot .pointer {
-  stroke: #ffffff66;
-}
-.line-off,
-.line-on {
-  fill: none;
-  stroke-width: 2;
-  stroke: #8e9095;
-}
-.line-on {
-  stroke: var(--live);
-}
-.bar-off,
-.dot-off {
-  fill: #8e9095;
-}
-.bar-on,
-.dot-on {
-  fill: var(--live);
-}
-.dot-off,
-.dot-on {
-  stroke: #131418;
-  stroke-width: 2;
-}
-.tip {
-  position: absolute;
-  top: 6px;
-  display: grid;
-  gap: 3px;
-  padding: 9px 14px 11px;
-  border: 1px solid #ffffff2b;
-  border-radius: 12px;
-  background: #1d1e23f2;
-  font-size: 15px;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.tip[hidden] {
-  display: none;
-}
-.tip b {
-  font-size: 13px;
-  color: var(--soft);
-}
-.tip small {
-  color: var(--soft);
-}
-.chart figcaption {
-  display: flex;
-  gap: 22px;
-  margin: 14px 0 18px;
-  font-size: 15px;
-}
-.chart .off:before,
-.chart .on:before {
-  content: "";
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  margin-right: 8px;
-  border-radius: 4px;
-  background: #8e9095;
-}
-.chart .on:before {
-  background: var(--live);
-}
-.chart details {
-  border-color: var(--line);
-  border-bottom: 0;
-}
-.chart summary {
-  padding: 14px 0;
-  font-size: 16px;
 }
 .table {
   max-height: 300px;
@@ -2228,9 +2109,6 @@ html:has(#viewer[open]) {
   }
   .facts dd {
     font-size: 17px;
-  }
-  .chart {
-    padding: 18px 16px 4px;
   }
   .also {
     grid-template-columns: 1fr;

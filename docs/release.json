@@ -1,20 +1,30 @@
 {
-    "tag_name":  "v6.1.0",
-    "published_at":  "2026-12-28T18:38:08Z",
+    "tag_name":  "v6.2.0",
+    "published_at":  "2026-12-28T20:20:56Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  76133075,
-                       "digest":  "sha256:53259fee01b3dc2b36486879133dcf365730221c62595ac551e6e59b323c7e4b"
+                       "size":  76135635,
+                       "digest":  "sha256:35b0869ce5ac13cd08356f209e4caef38dcb83ac037ea00adafae9aea81010ba"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  10413273,
-                       "digest":  "sha256:60403d8d358bd72238aeafa24161933eb898438056abd8f1c11de970107d4237"
+                       "size":  10415833,
+                       "digest":  "sha256:db45ac1ab9f0eee9c9fd22f1d6f64d6ebd70a944699f96c9ac60d5475e6cdfea"
                    }
                ],
-    "body":  "**New**\n- **Your biggest problems are on Home.** Up to three things you really notice while playing, such as slow memory, 2.4 GHz Wi-Fi or a screen running below its speed. Each has a fix, or the steps to do it yourself.\n- **Did it help?** When a problem is gone, UltraRocket compares your matches from before and after. It only says it helped when the difference is clear.\n\n**Fixed**\n- **Slow memory was missed.** Windows often reports the basic speed as the rated one, so a fast kit running slowly looked fine. UltraRocket now reads the speed from the kit\u0027s part number too.\n\n**Simpler**\n- Under **Tools**, the things that do not change how a game runs are folded away under **More**. Nothing was removed, and search still finds them.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**Simpler**\n- **Optimise** replaces Tools and sits right under Home. Its page has three clear groups: fix and speed up, clean up and undo, and network, screen and devices.\n- **Home gives one answer first:** ready to play, scanning, how many improvements there are, or that Boost is active.\n- Home shows your last game, memory, graphics card and storage to start with, and has fewer links. Your own tile layout stays as it was.\n- The search (Ctrl+K) and Optimise find more everyday words, such as lag, stuttering, startup and background apps.\n\nEverything that was free stays free, and nothing was removed.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "6.1.0",
+                      "lines":  [
+                                    "Your biggest problems are on Home. Up to three things you really notice while playing, such as slow memory, 2.4 GHz Wi-Fi or a screen running below its speed. Each has a fix, or the steps to do it yourself.",
+                                    "Did it help? When a problem is gone, UltraRocket compares your matches from before and after. It only says it helped when the difference is clear.",
+                                    "Slow memory was missed. Windows often reports the basic speed as the rated one, so a fast kit running slowly looked fine. UltraRocket now reads the speed from the kit\u0027s part number too.",
+                                    "Under Tools, the things that do not change how a game runs are folded away under More. Nothing was removed, and search still finds them.",
+                                    "Everything that was free stays free."
+                                ]
+                  },
                   {
                       "version":  "6.0.0",
                       "lines":  [
@@ -61,14 +71,6 @@
                                     "A community card for your dashboard. The same numbers and a button to our Discord. It is not there on its own: add it where you add the other cards.",
                                     "The download count on the website covers every version ever released.",
                                     "While you are signed in and UltraRocket runs, it tells our service every 90 seconds that it is open, so it can be counted. It sends your Discord account number and sign-in key, nothing about your PC or your games. The privacy page says what is saved.",
-                                    "Everything that was free stays free."
-                                ]
-                  },
-                  {
-                      "version":  "5.4.2",
-                      "lines":  [
-                                    "Signing in with Discord. On some PCs Windows cut the link to Discord off, and Discord answered with Invalid \"codechallenge\". The whole link arrives now.",
-                                    "Stuck on the sign-in screen in an older version? Press Sign in, then Copy the link, and paste it into your browser.",
                                     "Everything that was free stays free."
                                 ]
                   }

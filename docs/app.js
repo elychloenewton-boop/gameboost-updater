@@ -36,7 +36,6 @@ function display(r) {
     }
   }
   $("#changes").replaceChildren(...linesOf(r).map((text) => node("li", text)));
-  if (full) $("#heroSize").textContent = megabytes(full);
   $("#heroFull").textContent = full ? `${version}, ${megabytes(full)}.` : "";
   $("#bothSizes").textContent = full && small ? `${megabytes(full)}, or ${megabytes(small)} without the .NET runtime` : full ? megabytes(full) : "";
   for (const [bytes, file, links, note] of [
@@ -216,7 +215,7 @@ document.addEventListener("visibilitychange", refresh);
 // ---- Snow ----
 const snowfall = new Snowfall($(".snowfall"));
 let stageCold = 0; // How light the tour's background is right now.
-snowfall.quiet = all(".hero h1, .get, .caption h2, .boost h2, .features h2, .download h2, .news h2, .news h2 + p, .news .glass, .facts, .intro p, .intro small, .board, .panels, .chart, .bench h2 + p, .boost h2 + p, .hint, .download p, .download small, .caption p, .how li, .people dl, .also, .tier").map((node) => ({
+snowfall.quiet = all(".hero h1, .get, .caption h2, .boost h2, .features h2, .download h2, .facts, .intro p, .intro small, .board, .panels, .bars, .bench h2 + p, .boost h2 + p, .hint, .download p, .download small, .caption p, .how li, .people dl, .also, .tier").map((node) => ({
   node,
   keys: node.matches(".get") ? [] : [...node.querySelectorAll(".key")],
   light: node.matches(".glass") ? 0.16 : 0.3,
@@ -625,149 +624,6 @@ all(".apps button").forEach((button) => {
   };
 });
 showFree();
-// ---- The sample minute ----
-// Made up, and the page says so. The same every time, so the text beside it always fits.
-const chance = (seed) => {
-  const v = Math.sin(seed * 127.1) * 43758.5453;
-  return v - Math.floor(v);
-};
-const seconds = [...Array(61).keys()];
-const hiccups = { off: { 7: 34, 8: 58, 15: 41, 23: 30, 24: 52, 33: 44, 41: 28, 42: 55, 50: 39, 56: 47 }, on: { 24: 71, 42: 66, 51: 74 } };
-const fps = {
-  off: seconds.map((t) => hiccups.off[t] ?? Math.round(84 + 5 * Math.sin(t / 6) + 9 * (chance(t + 1) - 0.5))),
-  on: seconds.map((t) => hiccups.on[t] ?? Math.round(91 + 4 * Math.sin(t / 6) + 5 * (chance(t + 90) - 0.5))),
-};
-const steady = (list) => list.map((v) => Math.round(10000 / v) / 10);
-const measures = [
-  { name: "FPS", unit: "FPS", ...fps, say: (off, on) => `On average ${off} FPS, then ${on} with Boost.` },
-  { name: "Frame times", unit: "ms", off: steady(fps.off), on: steady(fps.on), say: () => "Every peak is a frame that took long: you feel it as a stutter. Lower is better." },
-  {
-    name: "Stutters", unit: "stutters", bars: true, off: [2, 1, 2, 1, 2, 2], on: [0, 0, 1, 0, 1, 1],
-    say: (_, __, off, on) => `${off} stutters in this minute, then ${on} with Boost.`,
-  },
-  {
-    name: "Background use", unit: "% CPU", say: (off, on) => `Other programs took ${off}% of the processor, then ${on}%.`,
-    off: seconds.map((t) => Math.round(17 + 6 * Math.sin(t / 4) + 7 * chance(t + 200) + (hiccups.off[t] ? 12 : 0))),
-    on: seconds.map((t) => Math.round(5 + 2 * Math.sin(t / 5) + 3 * chance(t + 300) + (hiccups.on[t] ? 6 : 0))),
-  },
-];
-const plot = $(".plot"),
-  chips = $(".chart .chips");
-let measureNow = 0;
-const sum = (list) => list.reduce((a, b) => a + b, 0),
-  mean = (list) => Math.round(sum(list) / list.length);
-const drawn = (tag, attributes, text) => {
-  const part = document.createElementNS("http://www.w3.org/2000/svg", tag);
-  for (const [name, value] of Object.entries(attributes)) part.setAttribute(name, value);
-  if (text !== undefined) part.textContent = text;
-  return part;
-};
-function drawChart() {
-  const { name, unit, off, on, bars, say } = measures[measureNow],
-    w = plot.clientWidth,
-    h = plot.clientHeight,
-    [left, right, top, bottom] = [38, 8, 14, 28];
-  if (!w) return;
-  $(".sum").textContent = say(mean(off), mean(on), sum(off), sum(on));
-  const high = Math.max(...off, ...on),
-    step = [1, 5, 10, 20, 25, 50].find((s) => high / s <= 5),
-    most = Math.ceil((high * 1.02) / step) * step,
-    atY = (v) => top + (h - top - bottom) * (1 - v / most),
-    wide = w - left - right,
-    atX = (i) => left + (bars ? (wide / off.length) * (i + 0.5) : (wide * i) / (off.length - 1));
-  const svg = drawn("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h, role: "img", "aria-label": `${name}, sample data. ${$(".sum").textContent}` });
-  for (let v = 0; v <= most; v += step) {
-    svg.append(drawn("line", { x1: left, x2: w - right, y1: atY(v), y2: atY(v), class: "rule" }));
-    svg.append(drawn("text", { x: left - 8, y: atY(v) + 4, "text-anchor": "end" }, v));
-  }
-  const spans = bars ? off.map((_, i) => [atX(i), `${i * 10}–${i * 10 + 10}`]) : [0, 15, 30, 45, 60].map((t) => [atX(t), t ? t + " s" : "0"]);
-  spans.forEach(([x, text], i) => svg.append(drawn("text", { x, y: h - 6, "text-anchor": bars || (i && i < spans.length - 1) ? "middle" : i ? "end" : "start" }, text)));
-  const pointer = drawn("line", { y1: top, y2: h - bottom, class: "pointer", visibility: "hidden" });
-  svg.append(pointer);
-  const dots = [];
-  for (const [kind, values] of [["off", off], ["on", on]]) {
-    if (bars) {
-      const thick = Math.min(24, wide / off.length / 3);
-      values.forEach((v, i) => {
-        if (!v) return;
-        const x = atX(i) + (kind === "off" ? -thick - 1 : 1),
-          [y, floor] = [atY(v), atY(0)];
-        svg.append(drawn("path", { class: "bar-" + kind, d: `M${x} ${floor}V${y + 4}q0-4 4-4h${thick - 8}q4 0 4 4V${floor}z` }));
-      });
-    } else {
-      svg.append(drawn("path", { class: "line-" + kind, d: "M" + values.map((v, i) => `${atX(i).toFixed(1)} ${atY(v).toFixed(1)}`).join("L") }));
-      dots.push([values, svg.appendChild(drawn("circle", { r: 4.5, class: "dot-" + kind, visibility: "hidden" }))]);
-    }
-  }
-  const tip = node("div", "");
-  tip.className = "tip";
-  tip.hidden = true;
-  const point = (i) => {
-    const x = atX(i);
-    pointer.setAttribute("visibility", bars ? "hidden" : "visible");
-    pointer.setAttribute("x1", x);
-    pointer.setAttribute("x2", x);
-    dots.forEach(([values, dot]) => {
-      dot.setAttribute("cx", x);
-      dot.setAttribute("cy", atY(values[i]));
-      dot.setAttribute("visibility", "visible");
-    });
-    const lines = [["off", "Boost off", off[i]], ["on", "Boost on", on[i]]].map(([kind, label, v]) => {
-      const line = node("span", `${v} ${unit} `);
-      line.className = kind;
-      line.append(node("small", label));
-      return line;
-    });
-    tip.replaceChildren(node("b", bars ? `Second ${i * 10} to ${i * 10 + 10}` : `Second ${i}`), ...lines);
-    tip.hidden = false;
-    tip.style.left = Math.max(0, Math.min(w - tip.offsetWidth, x > w / 2 ? x - tip.offsetWidth - 12 : x + 12)) + "px";
-  };
-  const leave = () => {
-    tip.hidden = true;
-    [pointer, ...dots.map(([, dot]) => dot)].forEach((part) => part.setAttribute("visibility", "hidden"));
-  };
-  let spot = 0;
-  const last = off.length - 1;
-  svg.addEventListener("pointermove", (e) => {
-    const along = (e.clientX - svg.getBoundingClientRect().left - left) / wide;
-    point((spot = Math.max(0, Math.min(last, bars ? Math.floor(along * off.length) : Math.round(along * last)))));
-  });
-  svg.addEventListener("pointerleave", leave);
-  plot.onkeydown = (e) => {
-    const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (!way) return;
-    e.preventDefault();
-    point((spot = Math.max(0, Math.min(last, spot + way))));
-  };
-  plot.onfocus = () => plot.matches(":focus-visible") && point(spot);
-  plot.onblur = leave;
-  plot.replaceChildren(svg, tip);
-
-  const table = document.createElement("table"),
-    row = (cells, tag) => {
-      const line = document.createElement("tr");
-      line.append(...cells.map((text) => node(tag, text)));
-      return line;
-    };
-  const every = bars ? 1 : 5;
-  table.append(row(["Second", "Boost off", "Boost on"], "th"), ...off.flatMap((v, i) => (i % every ? [] : [row([bars ? `${i * 10} to ${i * 10 + 10}` : i, `${v} ${unit}`, `${on[i]} ${unit}`], "td")])));
-  $(".table").replaceChildren(table);
-}
-plot.tabIndex = 0;
-plot.setAttribute("aria-label", "Graph. Left and right arrow keys read it second by second.");
-plot.setAttribute("role", "group");
-measures.forEach(({ name }, i) => {
-  const chip = node("button", name);
-  chip.setAttribute("aria-pressed", i === 0);
-  chip.onclick = () => {
-    measureNow = i;
-    [...chips.children].forEach((one, k) => one.setAttribute("aria-pressed", k === i));
-    drawChart();
-  };
-  chips.append(chip);
-});
-new ResizeObserver(drawChart).observe(plot);
-
 // ---- Coming into view ----
 const reveal = new IntersectionObserver(
   (entries) =>

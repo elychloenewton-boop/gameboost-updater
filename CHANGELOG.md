@@ -2,6 +2,16 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 6.2.0 (2026-12-28)
+
+**Simpler**
+- **Optimise** replaces Tools and sits right under Home. Its page has three clear groups: fix and speed up, clean up and undo, and network, screen and devices.
+- **Home gives one answer first:** ready to play, scanning, how many improvements there are, or that Boost is active.
+- Home shows your last game, memory, graphics card and storage to start with, and has fewer links. Your own tile layout stays as it was.
+- The search (Ctrl+K) and Optimise find more everyday words, such as lag, stuttering, startup and background apps.
+
+Everything that was free stays free, and nothing was removed.
+
 ## 6.1.0 (2026-12-28)
 
 **New**
