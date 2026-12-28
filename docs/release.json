@@ -1,20 +1,31 @@
 {
-    "tag_name":  "v5.4.1",
-    "published_at":  "2026-12-28T11:23:11Z",
+    "tag_name":  "v5.4.2",
+    "published_at":  "2026-12-28T12:06:29Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  67145294,
-                       "digest":  "sha256:a377a50fc4628b511cfb7745858da2789e230a22e371ffe4dbe198cf1d68d582"
+                       "size":  67145687,
+                       "digest":  "sha256:cb38553c0af317ca2ad367f9637b7bf87802a6340c84def524456d6b088ff754"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  3288281,
-                       "digest":  "sha256:574a515308ec1ff9af0b0a5d41e3188d9c1ae8245b384d492b0d879cc6053649"
+                       "size":  3289305,
+                       "digest":  "sha256:38c1aa99659eedff87b15a13eb68baf35a78b13cb45f9fcddac01a3f836567e0"
                    }
                ],
-    "body":  "**Fixed**\n- **\"Fewer FPS\" that was not true.** The page \"How your games ran\" could say a game got slower only because one long session was a heavier one. It now gives a verdict only when the difference is bigger than how much your matches differ anyway. A real loss is still shown.\n- **Roblox gets no before and after any more.** It is many different games, and each runs at its own speed.\n- The best Boost profile for a game is no longer picked from one odd session.\n\n**New**\n- **Boost stops sharing Windows updates.** Windows can send updates it downloaded on to other PCs. Not while Boost is on. Your own updates still arrive, and your setting comes back when Boost stops. It has a switch in Boost settings.\n\n**Good to know**\n- Many PCs have update sharing off already. Boost then changes nothing. It saves upload, not FPS.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**Fixed**\n- **Signing in with Discord.** On some PCs Windows cut the link to Discord off, and Discord answered with `Invalid \"code_challenge\"`. The whole link arrives now.\n\n**Good to know**\n- Stuck on the sign-in screen in an older version? Press **Sign in**, then **Copy the link**, and paste it into your browser.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "5.4.1",
+                      "lines":  [
+                                    "\"Fewer FPS\" that was not true. The page \"How your games ran\" could say a game got slower only because one long session was a heavier one. It now gives a verdict only when the difference is bigger than how much your matches differ anyway. A real loss is still shown.",
+                                    "Roblox gets no before and after any more. It is many different games, and each runs at its own speed.",
+                                    "The best Boost profile for a game is no longer picked from one odd session.",
+                                    "Boost stops sharing Windows updates. Windows can send updates it downloaded on to other PCs. Not while Boost is on. Your own updates still arrive, and your setting comes back when Boost stops. It has a switch in Boost settings.",
+                                    "Many PCs have update sharing off already. Boost then changes nothing. It saves upload, not FPS.",
+                                    "Everything that was free stays free."
+                                ]
+                  },
                   {
                       "version":  "5.4.0",
                       "lines":  [
@@ -44,13 +55,6 @@
                                     "New controller models (beta): Xbox 360, One, Series and Elite, and PS4, PS5 and PS5 Edge. UltraRocket picks the one that fits by itself when you plug it in.",
                                     "The 3D gear is in beta, so it can still get things wrong. We draw the models ourselves, so small details can differ from yours. Does it show the wrong one? Tell us on Discord which one you have.",
                                     "UltraRocket only sees keys and mouse buttons you press in its own window. It reads your controller while a page that shows it is open, and stops when a game runs. Nothing you press is saved or sent.",
-                                    "Everything that was free stays free."
-                                ]
-                  },
-                  {
-                      "version":  "5.1.1",
-                      "lines":  [
-                                    "The sign-in screen is shorter. Why you sign in with Discord, and what is saved, is now on the terms and privacy pages. Both are one click away on that screen. What is saved did not change.",
                                     "Everything that was free stays free."
                                 ]
                   }

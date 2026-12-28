@@ -2,6 +2,16 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 5.4.2 (2026-12-28)
+
+**Fixed**
+- **Signing in with Discord.** On some PCs Windows cut the link to Discord off, and Discord answered with `Invalid "code_challenge"`. The whole link arrives now.
+
+**Good to know**
+- Stuck on the sign-in screen in an older version? Press **Sign in**, then **Copy the link**, and paste it into your browser.
+
+Everything that was free stays free.
+
 ## 5.4.1 (2026-12-28)
 
 **Fixed**
