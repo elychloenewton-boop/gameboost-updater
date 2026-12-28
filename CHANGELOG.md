@@ -2,6 +2,20 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 6.1.0 (2026-12-28)
+
+**New**
+- **Your biggest problems are on Home.** Up to three things you really notice while playing, such as slow memory, 2.4 GHz Wi-Fi or a screen running below its speed. Each has a fix, or the steps to do it yourself.
+- **Did it help?** When a problem is gone, UltraRocket compares your matches from before and after. It only says it helped when the difference is clear.
+
+**Fixed**
+- **Slow memory was missed.** Windows often reports the basic speed as the rated one, so a fast kit running slowly looked fine. UltraRocket now reads the speed from the kit's part number too.
+
+**Simpler**
+- Under **Tools**, the things that do not change how a game runs are folded away under **More**. Nothing was removed, and search still finds them.
+
+Everything that was free stays free.
+
 ## 6.0.0 (2026-12-28)
 
 **New for Pro**

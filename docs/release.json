@@ -1,20 +1,43 @@
 {
-    "tag_name":  "v6.0.0",
-    "published_at":  "2026-12-28T17:56:16Z",
+    "tag_name":  "v6.1.0",
+    "published_at":  "2026-12-28T18:38:08Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  76109523,
-                       "digest":  "sha256:580e7b4355bbe6ff6f74c8f5000c6ef9951e65948e21c8535ecf34c642ccff3f"
+                       "size":  76133075,
+                       "digest":  "sha256:53259fee01b3dc2b36486879133dcf365730221c62595ac551e6e59b323c7e4b"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  10389721,
-                       "digest":  "sha256:5993c4ad40847b69473e4b704da75cf665e20e5bda3a24aa1e36104e9d4b8027"
+                       "size":  10413273,
+                       "digest":  "sha256:60403d8d358bd72238aeafa24161933eb898438056abd8f1c11de970107d4237"
                    }
                ],
-    "body":  "**New for Pro**\r\n- **FPS boost** (Games, then FPS boost). One press sets everything UltraRocket has for frames. Undo everything puts it back.\r\n- **Potato graphics** (NVIDIA cards). Blurry, flat textures for the game you pick: Light, Potato or Ultra potato, with a preview of each.\r\n  A game maker can forbid changing textures this way, so read the warning first. What it does to your FPS depends on your PC and game.\r\n\r\n**New for everyone**\r\n- Drop a game\u0027s .exe on the window to add it.\r\n- **Real-looking gear.** New 3D models for PlayStation and Xbox Elite controllers, and one new keyboard and mouse for everyone. They still light up as you press.\r\n- F1 opens Help. Ctrl+1 to Ctrl+5 jump to the five places.\r\n- **Five places, on the left.** Home, Games, Performance, Tools and Settings. Everything that was in the app is still there.\r\n- **A back button** at the top. Alt+Left and the back button on your mouse do the same.\r\n- **Search finds settings too.** Press Ctrl+K and type \"start with Windows\", \"clips\" or \"lag\". UltraRocket opens the page and lights the setting up.\r\n- **Tools you used lately** are listed first under Tools.\r\n- **Home tells you where you stand:** whether Boost is ready, and which profile is used.\r\n\r\n**Better**\r\n- Simpler words for page names, in the app, on the website and in the help.\r\n- New players start with the simple view. If you already use UltraRocket, your view stays as it is.\r\n- The website says \"Incomplete information\" when it does not know how a part is doing, and shows when its numbers were last updated.\r\n- Fixed: opening and closing the window used a little more memory each time.\r\n\r\nEverything that was free stays free.\r\n\r\n**3D models** (CC BY 4.0, changed to fit): [keyboard and mouse](https://vinish.dev/free-3d-models/keyboards-and-mice) by vinish.dev, [PS5 Controller](https://sketchfab.com/3d-models/ps5-controller-b7bb9c5102a04cb0b1966c6d02bad7d6) by Taohid Animation, [DualShock 4](https://sketchfab.com/3d-models/dualshock-4-playstation-controller-e3c2f0dc16524fc19cdde45bad1de1a9) by shaielwolf, [Xbox Elite Controller](https://sketchfab.com/3d-models/xbox-elite-controller-32aad0ff25f7446b8afe649ea3cc9e43) by Rusfort.\r\n\r\n**Which file?**\r\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\r\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\r\n",
+    "body":  "**New**\n- **Your biggest problems are on Home.** Up to three things you really notice while playing, such as slow memory, 2.4 GHz Wi-Fi or a screen running below its speed. Each has a fix, or the steps to do it yourself.\n- **Did it help?** When a problem is gone, UltraRocket compares your matches from before and after. It only says it helped when the difference is clear.\n\n**Fixed**\n- **Slow memory was missed.** Windows often reports the basic speed as the rated one, so a fast kit running slowly looked fine. UltraRocket now reads the speed from the kit\u0027s part number too.\n\n**Simpler**\n- Under **Tools**, the things that do not change how a game runs are folded away under **More**. Nothing was removed, and search still finds them.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "6.0.0",
+                      "lines":  [
+                                    "FPS boost (Games, then FPS boost). One press sets everything UltraRocket has for frames. Undo everything puts it back.",
+                                    "Potato graphics (NVIDIA cards). Blurry, flat textures for the game you pick: Light, Potato or Ultra potato, with a preview of each.",
+                                    "A game maker can forbid changing textures this way, so read the warning first. What it does to your FPS depends on your PC and game.",
+                                    "New for everyone",
+                                    "Drop a game\u0027s .exe on the window to add it.",
+                                    "Real-looking gear. New 3D models for PlayStation and Xbox Elite controllers, and one new keyboard and mouse for everyone. They still light up as you press.",
+                                    "F1 opens Help. Ctrl+1 to Ctrl+5 jump to the five places.",
+                                    "Five places, on the left. Home, Games, Performance, Tools and Settings. Everything that was in the app is still there.",
+                                    "A back button at the top. Alt+Left and the back button on your mouse do the same.",
+                                    "Search finds settings too. Press Ctrl+K and type \"start with Windows\", \"clips\" or \"lag\". UltraRocket opens the page and lights the setting up.",
+                                    "Tools you used lately are listed first under Tools.",
+                                    "Home tells you where you stand: whether Boost is ready, and which profile is used.",
+                                    "Simpler words for page names, in the app, on the website and in the help.",
+                                    "New players start with the simple view. If you already use UltraRocket, your view stays as it is.",
+                                    "The website says \"Incomplete information\" when it does not know how a part is doing, and shows when its numbers were last updated.",
+                                    "Fixed: opening and closing the window used a little more memory each time.",
+                                    "Everything that was free stays free.",
+                                    "3D models (CC BY 4.0, changed to fit): keyboard and mouse by vinish.dev, PS5 Controller by Taohid Animation, DualShock 4 by shaielwolf, Xbox Elite Controller by Rusfort."
+                                ]
+                  },
                   {
                       "version":  "5.6.0",
                       "lines":  [
@@ -46,17 +69,6 @@
                       "lines":  [
                                     "Signing in with Discord. On some PCs Windows cut the link to Discord off, and Discord answered with Invalid \"codechallenge\". The whole link arrives now.",
                                     "Stuck on the sign-in screen in an older version? Press Sign in, then Copy the link, and paste it into your browser.",
-                                    "Everything that was free stays free."
-                                ]
-                  },
-                  {
-                      "version":  "5.4.1",
-                      "lines":  [
-                                    "\"Fewer FPS\" that was not true. The page \"How your games ran\" could say a game got slower only because one long session was a heavier one. It now gives a verdict only when the difference is bigger than how much your matches differ anyway. A real loss is still shown.",
-                                    "Roblox gets no before and after any more. It is many different games, and each runs at its own speed.",
-                                    "The best Boost profile for a game is no longer picked from one odd session.",
-                                    "Boost stops sharing Windows updates. Windows can send updates it downloaded on to other PCs. Not while Boost is on. Your own updates still arrive, and your setting comes back when Boost stops. It has a switch in Boost settings.",
-                                    "Many PCs have update sharing off already. Boost then changes nothing. It saves upload, not FPS.",
                                     "Everything that was free stays free."
                                 ]
                   }
