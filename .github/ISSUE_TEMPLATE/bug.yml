@@ -10,7 +10,7 @@ body:
     attributes:
       label: Version of UltraRocket
       description: It is under App settings.
-      placeholder: "5.1.1"
+      placeholder: "5.2.0"
     validations:
       required: true
   - type: dropdown

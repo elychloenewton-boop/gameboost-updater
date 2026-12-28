@@ -4,7 +4,7 @@
 
 **Gives your games more of your PC while you play, and puts everything back when you stop.**
 
-![newest version: 5.1.1](pictures/version.svg)
+![newest version: 5.2.0](pictures/version.svg)
 
 For Windows 10 and 11, 64-bit. Free, no ads; you sign in with Discord. It used to be called GameBoost.
 
@@ -41,7 +41,7 @@ It keeps itself up to date. [Getting started](https://elychloenewton-boop.github
 | File | For whom |
 | --- | --- |
 | [UltraRocket.exe](https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket.exe) | Everyone. Works right away. 67.1 MB |
-| [UltraRocket-small.exe](https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket-small.exe) | PCs that have the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (x64). 3.2 MB |
+| [UltraRocket-small.exe](https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket-small.exe) | PCs that have the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (x64). 3.3 MB |
 
 ## Good to know before you open it
 

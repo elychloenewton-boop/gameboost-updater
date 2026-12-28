@@ -2,6 +2,22 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 5.2.0 (2026-12-28)
+
+**New, and free**
+- **My setup:** your keyboard, mouse and controller together in 3D. Drag to look around. Open it from All tools or the Controller page.
+- **Keys and buttons light up** when you press them, so you see right away whether each one works.
+- **Your own look:** pick the size of your keyboard, the shape of your mouse and the colours once. UltraRocket keeps them.
+
+**Better**
+- **New controller models:** Xbox 360, One, Series and Elite, and PS4, PS5 and PS5 Edge. UltraRocket picks the one that fits by itself when you plug it in.
+
+**Good to know**
+- We draw the models ourselves, so small details can differ from yours. Is it the wrong model? Tell us on Discord which one you have.
+- UltraRocket only sees keys and mouse buttons you press in its own window. It reads your controller while a page that shows it is open, and stops when a game runs. Nothing you press is saved or sent.
+
+Everything that was free stays free.
+
 ## 5.1.1 (2026-12-28)
 
 **Better**

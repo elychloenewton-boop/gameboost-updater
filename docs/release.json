@@ -1,20 +1,27 @@
 {
-    "tag_name":  "v5.1.1",
-    "published_at":  "2026-12-28T09:02:30Z",
+    "tag_name":  "v5.2.0",
+    "published_at":  "2026-12-28T10:02:20Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  67108376,
-                       "digest":  "sha256:e3090569ad69a331d7ecd7638ff6a81046702e89a1ccc0973c075da18debd14b"
+                       "size":  67141320,
+                       "digest":  "sha256:c2e0a9dd3b424d18a118126a8cd1f87b6250e0f76623691d2a7aa34642330d72"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  3189465,
-                       "digest":  "sha256:8b4f0abcffc7a11448ecce38a76bd920f7d8cc9e57b771452a7eb9b7decc55d1"
+                       "size":  3277017,
+                       "digest":  "sha256:f28e893066ad7e68959db53aa6010818b48df2aa360b2a739f235fb1c04b4e52"
                    }
                ],
-    "body":  "**Better**\n- **The sign-in screen is shorter.** Why you sign in with Discord, and what is saved, is now on the [terms](https://elychloenewton-boop.github.io/gameboost-updater/terms.html) and [privacy](https://elychloenewton-boop.github.io/gameboost-updater/privacy.html) pages. Both are one click away on that screen. What is saved did not change.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "**New, and free**\n- **My setup:** your keyboard, mouse and controller together in 3D. Drag to look around. Open it from All tools or the Controller page.\n- **Keys and buttons light up** when you press them, so you see right away whether each one works.\n- **Your own look:** pick the size of your keyboard, the shape of your mouse and the colours once. UltraRocket keeps them.\n\n**Better**\n- **New controller models:** Xbox 360, One, Series and Elite, and PS4, PS5 and PS5 Edge. UltraRocket picks the one that fits by itself when you plug it in.\n\n**Good to know**\n- We draw the models ourselves, so small details can differ from yours. Is it the wrong model? Tell us on Discord which one you have.\n- UltraRocket only sees keys and mouse buttons you press in its own window. It reads your controller while a page that shows it is open, and stops when a game runs. Nothing you press is saved or sent.\n\nEverything that was free stays free.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "5.1.1",
+                      "lines":  [
+                                    "The sign-in screen is shorter. Why you sign in with Discord, and what is saved, is now on the terms and privacy pages. Both are one click away on that screen. What is saved did not change.",
+                                    "Everything that was free stays free."
+                                ]
+                  },
                   {
                       "version":  "5.1.0",
                       "lines":  [
@@ -78,18 +85,6 @@
                                     "Stretched in Fortnite: the game kept its own resolution. UltraRocket now sets it while Fortnite is closed, and puts yours back.",
                                     "When you use the app signed in, your IP address is now saved too, for 90 days, and only the owner sees it. That way, people who abuse UltraRocket can be blocked from signing in. As a guest nothing is saved. What is saved",
                                     "Boost, putting things back, updates and all other free tools stay free."
-                                ]
-                  },
-                  {
-                      "version":  "4.1.0",
-                      "lines":  [
-                                    "Boost stays on in your matches: UltraRocket used to switch Boost off and on during matches to compare the two, which could cause stutters. Now it only does that if you turn it on yourself.",
-                                    "New, part of Pro (not for sale yet)",
-                                    "Auto Tune: tries other graphics settings each time you close your game, measures them and keeps what ran best. One click puts yours back.",
-                                    "Game setups: a screen size and a Boost profile for each game.",
-                                    "Weekly report: which games ran better or worse, and what got in the way.",
-                                    "Sync: your Boost profiles and game setups on another PC.",
-                                    "Everything that was free stays free."
                                 ]
                   }
               ]
