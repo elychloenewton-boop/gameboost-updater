@@ -2,6 +2,16 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 8.2.1 (2026-12-29)
+
+# 8.2.1
+
+**Fixes**
+- A damaged or hand-edited settings file with empty entries no longer reaches the app. The usual value is used instead.
+- The undo file is read the same way, so an empty entry cannot stop a restore halfway.
+- The lowest 1% and 0.1% FPS are worked out more exactly.
+- A benchmark where the average got better and the slowest moments got worse, or the other way round, now says “Mixed results”.
+
 ## 8.2.0 (2026-12-29)
 
 # 8.2.0

@@ -1,20 +1,29 @@
 {
-    "tag_name":  "v8.2.0",
-    "published_at":  "2026-12-29T13:57:35Z",
+    "tag_name":  "v8.2.1",
+    "published_at":  "2026-12-29T18:10:51Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  76220115,
-                       "digest":  "sha256:81af1d3a0207d87c9bc728e67094b44e90fdc5bdc80a22fe06d93ab072916b98"
+                       "size":  76203372,
+                       "digest":  "sha256:5574a4c25a70bea7bff0dbf8947e67111dd9aec7c4cfbc4f4d8ab900471de938"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  10500313,
-                       "digest":  "sha256:d63f111911e6e5872e273d242b9d8160d5a0ea6730279d427aefefa112b8d71e"
+                       "size":  10501321,
+                       "digest":  "sha256:37bef5179bbda6088d211aa0755b754984361ea5b7d40804f803adb12b14ba3a"
                    }
                ],
-    "body":  "# 8.2.0\n\n**Safer**\n- The window now runs without administrator rights. A small helper makes the changes that need them.\n- Installed as an app, it opens without a Windows prompt.\n\n**Good to know**\n- Programs that run as administrator themselves are no longer slowed down by Boost.\n- If you go back to 8.1.0, switch “Start with Windows” off and on again, or Windows asks each time you sign in.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "# 8.2.1\n\n**Fixes**\n- A damaged or hand-edited settings file with empty entries no longer reaches the app. The usual value is used instead.\n- The undo file is read the same way, so an empty entry cannot stop a restore halfway.\n- The lowest 1% and 0.1% FPS are worked out more exactly.\n- A benchmark where the average got better and the slowest moments got worse, or the other way round, now says “Mixed results”.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "8.2.0",
+                      "lines":  [
+                                    "The window now runs without administrator rights. A small helper makes the changes that need them.",
+                                    "Installed as an app, it opens without a Windows prompt.",
+                                    "Programs that run as administrator themselves are no longer slowed down by Boost.",
+                                    "If you go back to 8.1.0, switch “Start with Windows” off and on again, or Windows asks each time you sign in."
+                                ]
+                  },
                   {
                       "version":  "8.1.0",
                       "lines":  [
@@ -69,16 +78,6 @@
                                     "Home shows your last game, memory, graphics card and storage to start with, and has fewer links. Your own tile layout stays as it was.",
                                     "The search (Ctrl+K) and Optimise find more everyday words, such as lag, stuttering, startup and background apps.",
                                     "Everything that was free stays free, and nothing was removed."
-                                ]
-                  },
-                  {
-                      "version":  "6.1.0",
-                      "lines":  [
-                                    "Your biggest problems are on Home. Up to three things you really notice while playing, such as slow memory, 2.4 GHz Wi-Fi or a screen running below its speed. Each has a fix, or the steps to do it yourself.",
-                                    "Did it help? When a problem is gone, UltraRocket compares your matches from before and after. It only says it helped when the difference is clear.",
-                                    "Slow memory was missed. Windows often reports the basic speed as the rated one, so a fast kit running slowly looked fine. UltraRocket now reads the speed from the kit\u0027s part number too.",
-                                    "Under Tools, the things that do not change how a game runs are folded away under More. Nothing was removed, and search still finds them.",
-                                    "Everything that was free stays free."
                                 ]
                   }
               ]
