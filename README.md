@@ -4,7 +4,7 @@
 
 **Gives your games more of your PC while you play, and puts everything back when you stop.**
 
-![newest version: 8.1.0](pictures/version.svg)
+![newest version: 8.2.0](pictures/version.svg)
 
 For Windows 10 and 11, 64-bit. Free, no ads; you sign in with Discord. It used to be called GameBoost.
 
@@ -45,7 +45,7 @@ It keeps itself up to date. [Getting started](https://elychloenewton-boop.github
 
 ## Good to know before you open it
 
-- **Windows asks for administrator rights.** Changing the priority of other programs and the power plan is not possible without them.
+- **Windows asks for administrator rights.** Changing the priority of other programs and the power plan is not possible without them. Installed as an app, only a small helper has them.
 - **Windows may say "unknown publisher".** The app has no paid signing certificate. Only open it if you got it from this page or from our website.
 - **Every version is scanned with Microsoft Defender** before it goes online. If your antivirus still blocks it, leave it blocked and tell us.
 - **It leaves games alone.** It never reads or changes a game's memory, puts nothing into it, and never touches anti-cheat programs. Presets only change settings files, and only when you say so.

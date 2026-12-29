@@ -1,20 +1,29 @@
 {
-    "tag_name":  "v8.1.0",
-    "published_at":  "2026-12-29T11:28:56Z",
+    "tag_name":  "v8.2.0",
+    "published_at":  "2026-12-29T13:57:35Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  76179155,
-                       "digest":  "sha256:29492d9a6d3c4b0ed0c048073ce73051f841a8ef7a7a454ddfcaba5e61ffb8f5"
+                       "size":  76220115,
+                       "digest":  "sha256:81af1d3a0207d87c9bc728e67094b44e90fdc5bdc80a22fe06d93ab072916b98"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  10459353,
-                       "digest":  "sha256:61c41a2df2fa8f7cf20fba7c0df74cadf84cdc4072a16318a38673485f5fe307"
+                       "size":  10500313,
+                       "digest":  "sha256:d63f111911e6e5872e273d242b9d8160d5a0ea6730279d427aefefa112b8d71e"
                    }
                ],
-    "body":  "# 8.1.0\n\n**Safer**\n- Frozen apps run again by themselves if UltraRocket is force-closed or stops responding.\n- A new version now waits in a protected folder before it starts.\n- The files that remember your settings can do less harm if something else edits them.\n\n**Fixed**\n- Opening a newer download now installs it, even when UltraRocket is closed.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "# 8.2.0\n\n**Safer**\n- The window now runs without administrator rights. A small helper makes the changes that need them.\n- Installed as an app, it opens without a Windows prompt.\n\n**Good to know**\n- Programs that run as administrator themselves are no longer slowed down by Boost.\n- If you go back to 8.1.0, switch “Start with Windows” off and on again, or Windows asks each time you sign in.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "8.1.0",
+                      "lines":  [
+                                    "Frozen apps run again by themselves if UltraRocket is force-closed or stops responding.",
+                                    "A new version now waits in a protected folder before it starts.",
+                                    "The files that remember your settings can do less harm if something else edits them.",
+                                    "Opening a newer download now installs it, even when UltraRocket is closed."
+                                ]
+                  },
                   {
                       "version":  "8.0.0",
                       "lines":  [
@@ -70,29 +79,6 @@
                                     "Slow memory was missed. Windows often reports the basic speed as the rated one, so a fast kit running slowly looked fine. UltraRocket now reads the speed from the kit\u0027s part number too.",
                                     "Under Tools, the things that do not change how a game runs are folded away under More. Nothing was removed, and search still finds them.",
                                     "Everything that was free stays free."
-                                ]
-                  },
-                  {
-                      "version":  "6.0.0",
-                      "lines":  [
-                                    "FPS boost (Games, then FPS boost). One press sets everything UltraRocket has for frames. Undo everything puts it back.",
-                                    "Potato graphics (NVIDIA cards). Blurry, flat textures for the game you pick: Light, Potato or Ultra potato, with a preview of each.",
-                                    "A game maker can forbid changing textures this way, so read the warning first. What it does to your FPS depends on your PC and game.",
-                                    "New for everyone",
-                                    "Drop a game\u0027s .exe on the window to add it.",
-                                    "Real-looking gear. New 3D models for PlayStation and Xbox Elite controllers, and one new keyboard and mouse for everyone. They still light up as you press.",
-                                    "F1 opens Help. Ctrl+1 to Ctrl+5 jump to the five places.",
-                                    "Five places, on the left. Home, Games, Performance, Tools and Settings. Everything that was in the app is still there.",
-                                    "A back button at the top. Alt+Left and the back button on your mouse do the same.",
-                                    "Search finds settings too. Press Ctrl+K and type \"start with Windows\", \"clips\" or \"lag\". UltraRocket opens the page and lights the setting up.",
-                                    "Tools you used lately are listed first under Tools.",
-                                    "Home tells you where you stand: whether Boost is ready, and which profile is used.",
-                                    "Simpler words for page names, in the app, on the website and in the help.",
-                                    "New players start with the simple view. If you already use UltraRocket, your view stays as it is.",
-                                    "The website says \"Incomplete information\" when it does not know how a part is doing, and shows when its numbers were last updated.",
-                                    "Fixed: opening and closing the window used a little more memory each time.",
-                                    "Everything that was free stays free.",
-                                    "3D models (CC BY 4.0, changed to fit): keyboard and mouse by vinish.dev, PS5 Controller by Taohid Animation, DualShock 4 by shaielwolf, Xbox Elite Controller by Rusfort."
                                 ]
                   }
               ]

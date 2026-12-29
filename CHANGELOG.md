@@ -2,6 +2,18 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 8.2.0 (2026-12-29)
+
+# 8.2.0
+
+**Safer**
+- The window now runs without administrator rights. A small helper makes the changes that need them.
+- Installed as an app, it opens without a Windows prompt.
+
+**Good to know**
+- Programs that run as administrator themselves are no longer slowed down by Boost.
+- If you go back to 8.1.0, switch “Start with Windows” off and on again, or Windows asks each time you sign in.
+
 ## 8.1.0 (2026-12-29)
 
 # 8.1.0
