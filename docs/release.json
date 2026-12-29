@@ -1,20 +1,57 @@
 {
-    "tag_name":  "v8.0.0",
-    "published_at":  "2026-12-29T09:34:51Z",
+    "tag_name":  "v8.1.0",
+    "published_at":  "2026-12-29T11:28:56Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  76173011,
-                       "digest":  "sha256:f1f71142de22514eca9b9c44fc00178d409c2e4d53cc6d54d6cbf68341f2d477"
+                       "size":  76179155,
+                       "digest":  "sha256:29492d9a6d3c4b0ed0c048073ce73051f841a8ef7a7a454ddfcaba5e61ffb8f5"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  10453209,
-                       "digest":  "sha256:3dea7932970d18ed1f985e98aea544ff349e48560b81bbf0016ba11f331c5401"
+                       "size":  10459353,
+                       "digest":  "sha256:61c41a2df2fa8f7cf20fba7c0df74cadf84cdc4072a16318a38673485f5fe307"
                    }
                ],
-    "body":  "**More of your games get FPS numbers**\n- Direct3D 9 games, and games that use Vulkan or OpenGL, can now be counted through Windows\u0027 own graphics events. Nothing is put into the game.\n\n**Heat on more graphics cards**\n- AMD and Intel cards show their temperature where their driver tells Windows. UltraRocket does not claim whether they slowed down because of it.\n\n**Your history, your choice**\n- Delete one single match.\n- Keep all matches, or only the last year, 90 days or 30 days. It asks before anything is deleted.\n- Show only the days you choose.\n\n**Boost, game by game**\n- Each game has its own \"Boost by itself\" switch. Until you change it, it follows the switch for all games.\n- After the PC wakes from sleep, the first seconds of a match are left out of the FPS numbers.\n\n**Potato graphics**\n- It can no longer be turned on for Fortnite, where it did nothing. If it is on, you can still take it off.\n\n**Safer undo**\n- Turning Boost off only puts back a priority or CPU cores that UltraRocket changed itself. What you changed by hand in the meantime stays.\n- A network adapter that was taken out, or a power plan copy that could not be deleted, no longer gets Boost stuck.\n- If a part of Boost fails, or something could not be put back, the app now says so and keeps it to try again.\n- If your settings file is broken, the last good one is used.\n- Your saved sign-in is now locked with Windows\u0027 own data protection.\n\n**Honest numbers**\n- A difference is only called better or worse when it is bigger than how much your matches differ anyway.\n- FPS measuring leaves out the moments where Windows dropped readings, instead of showing them as stutters.\n- A benchmark now says when the graphics driver changed between the two runs.\n- The connection test knows a weak Wi-Fi signal, a download during the test and too few replies, and shows jitter and the Wi-Fi band.\n- A crash report names the part of Windows or the graphics driver the game crashed in, where Windows recorded it.\n\n**While you play**\n- Discord and other voice chat are left alone by \"Catch CPU hogs\". Screen readers and other accessibility tools are never slowed.\n- No animations while a game runs, and the app does less while minimised.\n- Boost and UltraRocket updates stay out of each other\u0027s way during a game.\n\n**Make it yours**\n- Two new looks, Midnight and Graphite, \"OLED black\", and your own accent colour with a check that text stays readable.\n- You can delete or save as a table just one game\u0027s history.\n\nEverything that was free stays free, and nothing was removed.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "# 8.1.0\n\n**Safer**\n- Frozen apps run again by themselves if UltraRocket is force-closed or stops responding.\n- A new version now waits in a protected folder before it starts.\n- The files that remember your settings can do less harm if something else edits them.\n\n**Fixed**\n- Opening a newer download now installs it, even when UltraRocket is closed.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
     "older":  [
+                  {
+                      "version":  "8.0.0",
+                      "lines":  [
+                                    "More of your games get FPS numbers",
+                                    "Direct3D 9 games, and games that use Vulkan or OpenGL, can now be counted through Windows\u0027 own graphics events. Nothing is put into the game.",
+                                    "Heat on more graphics cards",
+                                    "AMD and Intel cards show their temperature where their driver tells Windows. UltraRocket does not claim whether they slowed down because of it.",
+                                    "Your history, your choice",
+                                    "Delete one single match.",
+                                    "Keep all matches, or only the last year, 90 days or 30 days. It asks before anything is deleted.",
+                                    "Show only the days you choose.",
+                                    "Boost, game by game",
+                                    "Each game has its own \"Boost by itself\" switch. Until you change it, it follows the switch for all games.",
+                                    "After the PC wakes from sleep, the first seconds of a match are left out of the FPS numbers.",
+                                    "Potato graphics",
+                                    "It can no longer be turned on for Fortnite, where it did nothing. If it is on, you can still take it off.",
+                                    "Turning Boost off only puts back a priority or CPU cores that UltraRocket changed itself. What you changed by hand in the meantime stays.",
+                                    "A network adapter that was taken out, or a power plan copy that could not be deleted, no longer gets Boost stuck.",
+                                    "If a part of Boost fails, or something could not be put back, the app now says so and keeps it to try again.",
+                                    "If your settings file is broken, the last good one is used.",
+                                    "Your saved sign-in is now locked with Windows\u0027 own data protection.",
+                                    "Honest numbers",
+                                    "A difference is only called better or worse when it is bigger than how much your matches differ anyway.",
+                                    "FPS measuring leaves out the moments where Windows dropped readings, instead of showing them as stutters.",
+                                    "A benchmark now says when the graphics driver changed between the two runs.",
+                                    "The connection test knows a weak Wi-Fi signal, a download during the test and too few replies, and shows jitter and the Wi-Fi band.",
+                                    "A crash report names the part of Windows or the graphics driver the game crashed in, where Windows recorded it.",
+                                    "While you play",
+                                    "Discord and other voice chat are left alone by \"Catch CPU hogs\". Screen readers and other accessibility tools are never slowed.",
+                                    "No animations while a game runs, and the app does less while minimised.",
+                                    "Boost and UltraRocket updates stay out of each other\u0027s way during a game.",
+                                    "Make it yours",
+                                    "Two new looks, Midnight and Graphite, \"OLED black\", and your own accent colour with a check that text stays readable.",
+                                    "You can delete or save as a table just one game\u0027s history.",
+                                    "Everything that was free stays free, and nothing was removed."
+                                ]
+                  },
                   {
                       "version":  "6.2.0",
                       "lines":  [
@@ -56,21 +93,6 @@
                                     "Fixed: opening and closing the window used a little more memory each time.",
                                     "Everything that was free stays free.",
                                     "3D models (CC BY 4.0, changed to fit): keyboard and mouse by vinish.dev, PS5 Controller by Taohid Animation, DualShock 4 by shaielwolf, Xbox Elite Controller by Rusfort."
-                                ]
-                  },
-                  {
-                      "version":  "5.6.0",
-                      "lines":  [
-                                    "Five places, on the left. Home, Games, Performance, Tools and Settings. Everything that was in the app is still there.",
-                                    "A back button at the top. Alt+Left and the back button on your mouse do the same.",
-                                    "Search finds settings too. Press Ctrl+K and type \"start with Windows\", \"clips\" or \"lag\". UltraRocket opens the page and lights the setting up.",
-                                    "Tools you used lately are listed first under Tools.",
-                                    "Home tells you where you stand: whether Boost is ready, and which profile is used.",
-                                    "Simpler words for page names, in the app, on the website and in the help.",
-                                    "New players start with the simple view. If you already use UltraRocket, your view stays as it is.",
-                                    "The website says \"Incomplete information\" when it does not know how a part is doing, and shows when its numbers were last updated.",
-                                    "Fixed: opening and closing the window used a little more memory each time.",
-                                    "Everything that was free stays free."
                                 ]
                   }
               ]

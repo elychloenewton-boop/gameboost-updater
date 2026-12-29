@@ -2,6 +2,18 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 8.1.0 (2026-12-29)
+
+# 8.1.0
+
+**Safer**
+- Frozen apps run again by themselves if UltraRocket is force-closed or stops responding.
+- A new version now waits in a protected folder before it starts.
+- The files that remember your settings can do less harm if something else edits them.
+
+**Fixed**
+- Opening a newer download now installs it, even when UltraRocket is closed.
+
 ## 8.0.0 (2026-12-29)
 
 **More of your games get FPS numbers**
