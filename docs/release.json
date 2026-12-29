@@ -1,20 +1,29 @@
 {
-    "tag_name":  "v8.2.1",
-    "published_at":  "2026-12-29T18:10:51Z",
+    "tag_name":  "v8.3.0",
+    "published_at":  "2026-12-29T23:49:35Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  76203372,
-                       "digest":  "sha256:5574a4c25a70bea7bff0dbf8947e67111dd9aec7c4cfbc4f4d8ab900471de938"
+                       "size":  76227436,
+                       "digest":  "sha256:7af2fbdeb32c9cc4cdfad85f6f665691f3ff8897355e2fee1f680734872a6632"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  10501321,
-                       "digest":  "sha256:37bef5179bbda6088d211aa0755b754984361ea5b7d40804f803adb12b14ba3a"
+                       "size":  10525385,
+                       "digest":  "sha256:5a13d25926d3167c805bc627ad1a039b6cf21827ebfa5c93de087a0204e94608"
                    }
                ],
-    "body":  "# 8.2.1\n\n**Fixes**\n- A damaged or hand-edited settings file with empty entries no longer reaches the app. The usual value is used instead.\n- The undo file is read the same way, so an empty entry cannot stop a restore halfway.\n- The lowest 1% and 0.1% FPS are worked out more exactly.\n- A benchmark where the average got better and the slowest moments got worse, or the other way round, now says “Mixed results”.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime.\n",
+    "body":  "# 8.3.0\n\n**New**\n- **Game Doctor times your drivers.** For stutter, “less smooth” and input delay it watches Windows for 20 seconds and names a driver that keeps the processor to itself for too long. It only listens: nothing is installed or changed.\n\n**Fixes**\n- Turning Boost off now leaves your network card’s settings exactly as they were. Before, Windows left one new value behind.\n- “Do not disturb is off again” is only said when Windows confirms it.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC with a 64-bit Intel or AMD processor. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET 8 Desktop Runtime (64-bit).\n",
     "older":  [
+                  {
+                      "version":  "8.2.1",
+                      "lines":  [
+                                    "A damaged or hand-edited settings file with empty entries no longer reaches the app. The usual value is used instead.",
+                                    "The undo file is read the same way, so an empty entry cannot stop a restore halfway.",
+                                    "The lowest 1% and 0.1% FPS are worked out more exactly.",
+                                    "A benchmark where the average got better and the slowest moments got worse, or the other way round, now says “Mixed results”."
+                                ]
+                  },
                   {
                       "version":  "8.2.0",
                       "lines":  [
@@ -67,16 +76,6 @@
                                     "Make it yours",
                                     "Two new looks, Midnight and Graphite, \"OLED black\", and your own accent colour with a check that text stays readable.",
                                     "You can delete or save as a table just one game\u0027s history.",
-                                    "Everything that was free stays free, and nothing was removed."
-                                ]
-                  },
-                  {
-                      "version":  "6.2.0",
-                      "lines":  [
-                                    "Optimise replaces Tools and sits right under Home. Its page has three clear groups: fix and speed up, clean up and undo, and network, screen and devices.",
-                                    "Home gives one answer first: ready to play, scanning, how many improvements there are, or that Boost is active.",
-                                    "Home shows your last game, memory, graphics card and storage to start with, and has fewer links. Your own tile layout stays as it was.",
-                                    "The search (Ctrl+K) and Optimise find more everyday words, such as lag, stuttering, startup and background apps.",
                                     "Everything that was free stays free, and nothing was removed."
                                 ]
                   }

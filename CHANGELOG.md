@@ -2,6 +2,17 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 8.3.0 (2026-12-30)
+
+# 8.3.0
+
+**New**
+- **Game Doctor times your drivers.** For stutter, “less smooth” and input delay it watches Windows for 20 seconds and names a driver that keeps the processor to itself for too long. It only listens: nothing is installed or changed.
+
+**Fixes**
+- Turning Boost off now leaves your network card’s settings exactly as they were. Before, Windows left one new value behind.
+- “Do not disturb is off again” is only said when Windows confirms it.
+
 ## 8.2.1 (2026-12-29)
 
 # 8.2.1
@@ -132,7 +143,7 @@ Everything that was free stays free.
 
 **3D models** (CC BY 4.0, changed to fit): [keyboard and mouse](https://vinish.dev/free-3d-models/keyboards-and-mice) by vinish.dev, [PS5 Controller](https://sketchfab.com/3d-models/ps5-controller-b7bb9c5102a04cb0b1966c6d02bad7d6) by Taohid Animation, [DualShock 4](https://sketchfab.com/3d-models/dualshock-4-playstation-controller-e3c2f0dc16524fc19cdde45bad1de1a9) by shaielwolf, [Xbox Elite Controller](https://sketchfab.com/3d-models/xbox-elite-controller-32aad0ff25f7446b8afe649ea3cc9e43) by Rusfort.
 
-## 5.6.0 (2026-12-29)
+## 5.6.0 (2026-12-30)
 
 **New**
 - **Five places, on the left.** Home, Games, Performance, Tools and Settings. Everything that was in the app is still there.
