@@ -2,6 +2,51 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 8.0.0 (2026-12-29)
+
+**More of your games get FPS numbers**
+- Direct3D 9 games, and games that use Vulkan or OpenGL, can now be counted through Windows' own graphics events. Nothing is put into the game.
+
+**Heat on more graphics cards**
+- AMD and Intel cards show their temperature where their driver tells Windows. UltraRocket does not claim whether they slowed down because of it.
+
+**Your history, your choice**
+- Delete one single match.
+- Keep all matches, or only the last year, 90 days or 30 days. It asks before anything is deleted.
+- Show only the days you choose.
+
+**Boost, game by game**
+- Each game has its own "Boost by itself" switch. Until you change it, it follows the switch for all games.
+- After the PC wakes from sleep, the first seconds of a match are left out of the FPS numbers.
+
+**Potato graphics**
+- It can no longer be turned on for Fortnite, where it did nothing. If it is on, you can still take it off.
+
+**Safer undo**
+- Turning Boost off only puts back a priority or CPU cores that UltraRocket changed itself. What you changed by hand in the meantime stays.
+- A network adapter that was taken out, or a power plan copy that could not be deleted, no longer gets Boost stuck.
+- If a part of Boost fails, or something could not be put back, the app now says so and keeps it to try again.
+- If your settings file is broken, the last good one is used.
+- Your saved sign-in is now locked with Windows' own data protection.
+
+**Honest numbers**
+- A difference is only called better or worse when it is bigger than how much your matches differ anyway.
+- FPS measuring leaves out the moments where Windows dropped readings, instead of showing them as stutters.
+- A benchmark now says when the graphics driver changed between the two runs.
+- The connection test knows a weak Wi-Fi signal, a download during the test and too few replies, and shows jitter and the Wi-Fi band.
+- A crash report names the part of Windows or the graphics driver the game crashed in, where Windows recorded it.
+
+**While you play**
+- Discord and other voice chat are left alone by "Catch CPU hogs". Screen readers and other accessibility tools are never slowed.
+- No animations while a game runs, and the app does less while minimised.
+- Boost and UltraRocket updates stay out of each other's way during a game.
+
+**Make it yours**
+- Two new looks, Midnight and Graphite, "OLED black", and your own accent colour with a check that text stays readable.
+- You can delete or save as a table just one game's history.
+
+Everything that was free stays free, and nothing was removed.
+
 ## 6.2.0 (2026-12-28)
 
 **Simpler**
@@ -53,7 +98,7 @@ Everything that was free stays free.
 
 **3D models** (CC BY 4.0, changed to fit): [keyboard and mouse](https://vinish.dev/free-3d-models/keyboards-and-mice) by vinish.dev, [PS5 Controller](https://sketchfab.com/3d-models/ps5-controller-b7bb9c5102a04cb0b1966c6d02bad7d6) by Taohid Animation, [DualShock 4](https://sketchfab.com/3d-models/dualshock-4-playstation-controller-e3c2f0dc16524fc19cdde45bad1de1a9) by shaielwolf, [Xbox Elite Controller](https://sketchfab.com/3d-models/xbox-elite-controller-32aad0ff25f7446b8afe649ea3cc9e43) by Rusfort.
 
-## 5.6.0 (2026-12-28)
+## 5.6.0 (2026-12-29)
 
 **New**
 - **Five places, on the left.** Home, Games, Performance, Tools and Settings. Everything that was in the app is still there.

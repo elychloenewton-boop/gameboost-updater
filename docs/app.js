@@ -342,11 +342,11 @@ all(".download .full, .download .compact").forEach((link) => {
 // ---- Laptop ----
 // Real pictures of the app with example games and numbers in it. "until" is how far along the tour each one stays.
 const screens = [
-  { name: "Dashboard", file: "play", until: 0.18, head: "Just launch your game.", text: "Pick a game here, or let UltraRocket switch on by itself when one starts.", alt: "The Home page with the games side by side and one Boost button" },
+  { name: "Home", file: "play", until: 0.18, head: "Just launch your game.", text: "Pick a game here, or let UltraRocket switch on by itself when one starts.", alt: "The Home page with the games side by side and one Boost button" },
   { name: "Games", file: "games", until: 0.39, head: "All your games in one place.", text: "From every store, each with its own settings. The games here are examples.", alt: "The page of a game with its Boost and graphics settings" },
   { name: "Boost", file: "boost", until: 0.52, head: "You decide what steps back.", text: "Apps keep running, just slower. Nothing is frozen unless you ask for it.", alt: "Boost settings with a switch for each change" },
-  { name: "Performance", file: "live", until: 0.68, head: "See how hard your PC works.", text: "Live, on its own page or a second screen. These numbers are examples.", alt: "Live graphs of processor, memory, graphics card and network" },
-  { name: "Insights", file: "results", until: 0.84, head: "What caused that stutter?", text: "See which program was busy when your FPS dropped. These numbers are examples.", alt: "Results of a match with FPS, stutters and their causes" },
+  { name: "Performance", file: "live", until: 0.68, head: "See how hard your PC works.", text: "Live, on its own page or a second screen. These numbers are examples.", alt: "Live graphs of processor, graphics card and memory" },
+  { name: "Insights", file: "results", until: 0.84, head: "What caused that stutter?", text: "See which program was busy when your FPS dropped. These numbers are examples.", alt: "Your matches with FPS and stutters, and what held the PC back" },
   { name: "Network", file: "ping", until: 1, head: "Find out where the lag starts.", text: "Your Wi-Fi, your internet or the server. These numbers are examples.", alt: "A connection test with the ping to each part of the way" },
 ];
 const shots = screens.map(({ file, alt }) => {
