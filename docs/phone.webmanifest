@@ -1,0 +1,14 @@
+{
+  "name": "UltraRocket",
+  "short_name": "UltraRocket",
+  "description": "The newest version, game tips and the link for your PC",
+  "start_url": "phone.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d0e11",
+  "theme_color": "#0d0e11",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "rocket.png", "sizes": "256x256", "type": "image/png" }
+  ]
+}

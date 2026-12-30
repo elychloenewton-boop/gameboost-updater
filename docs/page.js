@@ -209,6 +209,21 @@ if (ask) {
   });
 }
 
+// ---- On your phone: the link for the PC, shared or copied ----
+const send = $("#send");
+send?.addEventListener("click", async () => {
+  const url = send.dataset.link,
+    sent = (words) => ($("#sent").textContent = words);
+  try {
+    if (navigator.share) return await navigator.share({ title: "UltraRocket", url });
+    await navigator.clipboard.writeText(url);
+    sent("Copied. Paste it in a message to yourself.");
+  } catch (error) {
+    // Closing the share window is not a mistake.
+    if (error.name !== "AbortError") sent("Copy this address: " + url);
+  }
+});
+
 // ---- Status: only what was really looked at ----
 const service = $("#service");
 if (service) {
