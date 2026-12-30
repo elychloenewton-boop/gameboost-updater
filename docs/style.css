@@ -706,6 +706,7 @@ footer {
 }
 .back img {
   width: 10cqw;
+  height: auto;
 }
 .lid:before,
 .lid:after {
