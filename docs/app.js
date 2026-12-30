@@ -69,14 +69,15 @@ function showOlder(older) {
   );
 }
 // How often UltraRocket was downloaded. GitHub counts that itself.
-const isApp = (a) => /^(UltraRocket|GameBoost)(-small)?\.exe$/.test(a.name);
-function showCounts({ downloads, versions, when }) {
-  if (!(downloads > 0 && versions > 0)) return;
-  $("#downloads").textContent = downloads.toLocaleString("en");
-  $("#versions").textContent = versions;
-  const day = new Date(when ?? NaN);
-  $("#counted").textContent = isNaN(day) ? "" : ` on ${day.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`;
-  $("#live").hidden = false;
+const isApp = (a) => /^(UltraRocket|GameBoost)(-small)?\.exe$/i.test(a.name);
+// The counts GitHub gave us (see showDownloads for which number is shown). An older or broken answer never replaces a newer one.
+let counts = null;
+function showCounts(next) {
+  if (!(isCount(next?.downloads) && isCount(next?.versions) && next.versions > 0)) return;
+  const at = stampOf(next.when) || -Infinity; // No usable time: still shown, but never preferred over one that has a time.
+  if (counts && at < counts.at) return;
+  counts = { downloads: next.downloads, versions: next.versions, at };
+  showDownloads();
 }
 function showAll({ stable, older, counts }) {
   display(stable);
@@ -113,14 +114,16 @@ async function askGitHub(known) {
       assets: first.assets.map(({ name, size, digest }) => ({ name, size, digest })),
     },
     older: stable.slice(1, 5).map((r) => ({ version: r.tag_name.slice(1), lines: linesOf(r) })),
-    counts: countOf(stable, releases.length === MOST ? known : null),
+    counts: countOf(good, releases.length === MOST ? known : null),
   };
 }
 // One answer holds the newest 100 versions. When there are more, the older ones are only in the count made with the last version:
 // then the higher of the two is shown, which is never too much.
 const MOST = 100;
-function countOf(stable, known) {
-  const downloads = stable.reduce((sum, r) => sum + r.assets.filter(isApp).reduce((all, a) => all + (Number(a.download_count) || 0), 0), 0);
+// Test versions count too, as they do in the live total: "Total downloads" must mean the same from both.
+function countOf(good, known) {
+  const stable = good.filter((r) => !r.prerelease);
+  const downloads = good.reduce((sum, r) => sum + r.assets.filter(isApp).reduce((all, a) => all + (Number(a.download_count) || 0), 0), 0);
   return known?.downloads > downloads ? known : { downloads, versions: Math.max(stable.length, known?.versions ?? 0), when: Date.now() };
 }
 // release.json goes online with every version, for when GitHub does not answer.
@@ -155,30 +158,76 @@ const WORDS = { online: "Online", degraded: "Degraded", offline: "Offline", unkn
 // All of it has to be known to be online before we say so. One part that is down or slow is said at once.
 const healthOf = (parts) =>
   parts.includes("offline") ? "offline" : parts.includes("degraded") ? "degraded" : parts.every((part) => part === "online") ? "online" : "unknown";
+// A count is a whole number, zero included. Anything else (missing, null, text, negative, NaN) is not a count.
+const isCount = (n) => typeof n === "number" && Number.isInteger(n) && n >= 0;
+// A time as milliseconds, or 0 when it is missing, malformed or from the future by more than a clock is usually wrong.
+const stampOf = (v) => {
+  const t = typeof v === "number" ? v : typeof v === "string" ? Date.parse(v) : NaN;
+  return Number.isFinite(t) && t > 0 && t < Date.now() + 5 * 60 * 1000 ? t : 0;
+};
+const LIVE = 10 * 60 * 1000;
+const timeOf = (t) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+const dayOf = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+// Only writes when something changed, so a screen reader is not told the same thing every minute.
+const say = (el, text) => el.textContent !== text && (el.textContent = text);
 let pulse = null,
   pulseFailed = false,
   isCounting = false;
+const isLive = () => !!stampOf(pulse?.at) && Date.now() - stampOf(pulse.at) < LIVE;
+// The one download total of the page, for both places that show it. The live answer counts while it is current, zero included;
+// otherwise GitHub's count; otherwise nothing, and never a made-up number. Switched off in the live answer: not shown anywhere.
+function downloadTotal() {
+  const numbers = pulse?.numbers;
+  if (numbers && typeof numbers === "object" && !("downloads" in numbers)) return { state: "hidden" };
+  if (isLive() && isCount(numbers.downloads)) return { state: "live", value: numbers.downloads, at: stampOf(pulse.at) };
+  if (counts) return { state: "counts", value: counts.downloads, at: counts.at };
+  if (!pulse && !pulseFailed) return { state: "loading" };
+  return { state: pulse && !isLive() ? "stale" : "unknown" };
+}
+function showDownloads() {
+  const total = downloadTotal(),
+    known = "value" in total,
+    text = known ? total.value.toLocaleString("en") : total.state === "loading" ? "…" : "—",
+    item = $('#pulse [data-number="downloads"]');
+  item.hidden = total.state === "hidden";
+  item.dataset.state = total.state;
+  say(item.querySelector("dd"), text);
+  // The link under "Talk to us": the same number, and only what GitHub counted for the versions line.
+  $("#downloadsLine").hidden = !known;
+  $("#versionsLine").hidden = !counts;
+  $("#liveNote").hidden = !known;
+  $("#live").hidden = !known && !counts;
+  say($("#downloads"), known ? text : "");
+  say($("#versions"), counts ? String(counts.versions) : "");
+  say($("#source"), total.state === "live" ? "Counted by GitHub, read by our live statistics" : "Counted by GitHub");
+  // The live answer's time is when the services were last looked at, not when this count was read, so it is not shown here.
+  say($("#counted"), !known || total.state === "live" ? "" : !total.at || total.at < 0 ? ", date not known" : ` on ${dayOf(total.at)}`);
+}
 function showPulse() {
-  const at = Date.parse(pulse?.at),
-    age = Date.now() - at,
-    // Not older than ten minutes, and not from the future by more than a clock is usually wrong.
-    usable = age < 10 * 60 * 1000 && age > -5 * 60 * 1000,
-    time = usable ? new Date(at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : "";
+  showDownloads();
   if (!pulse && !pulseFailed) return;
+  const at = stampOf(pulse?.at),
+    usable = isLive(),
+    age = Date.now() - at,
+    total = downloadTotal();
   for (const item of all("#pulse [data-number]")) {
     const name = item.dataset.number,
-      value = usable ? pulse.numbers?.[name] : null;
+      value = usable ? pulse.numbers[name] : null;
+    if (name === "downloads") continue;
     // Left out of the answer means switched off; null means not known just now.
-    item.hidden = usable && !(name in (pulse.numbers ?? {}));
-    item.querySelector("dd").textContent = typeof value === "number" ? value.toLocaleString("en") : value || "—";
+    item.hidden = usable && !(name in pulse.numbers);
+    item.querySelector("dd").textContent =
+      typeof value === "number" && Number.isFinite(value) && value >= 0 ? value.toLocaleString("en") : typeof value === "string" && value ? value.slice(0, 40) : "—";
   }
   const state = healthOf(usable ? [pulse.website, pulse.services] : [undefined]);
   $("#health").dataset.state = state;
   $("#health span").textContent = WORDS[state];
-  $("#pulseNote").textContent = !usable ? "The live numbers are not available right now." : pulseFailed || age > 3 * 60 * 1000 ? `These numbers are from ${time}.` : `Last updated ${time}.`;
-  // One download count on the whole page.
-  const downloads = usable ? pulse.numbers?.downloads : null;
-  if (downloads > 0 && !$("#live").hidden) $("#downloads").textContent = downloads.toLocaleString("en");
+  let note = !usable
+    ? "The live numbers are not available right now." + (at ? ` The last answer, from ${timeOf(at)}, is too old to show.` : "")
+    : pulseFailed || age > 3 * 60 * 1000 ? `These numbers are from ${timeOf(at)}.` : `Last updated ${timeOf(at)}.`;
+  if (total.state === "counts") note += ` Total downloads are GitHub's count${total.at > 0 ? " from " + dayOf(total.at) : ""}.`;
+  else if (total.state === "unknown" || total.state === "stale") note += " Total downloads are not known right now.";
+  say($("#pulseNote"), note);
 }
 async function countNow() {
   if (isCounting || document.hidden) return;
@@ -187,7 +236,9 @@ async function countNow() {
     const response = await fetch(STATS, { signal: AbortSignal.timeout(12000) });
     if (!response.ok) throw Error("stats: " + response.status);
     const now = await response.json();
-    if (!now?.numbers) throw Error("stats: no numbers");
+    if (!now?.numbers || typeof now.numbers !== "object" || Array.isArray(now.numbers)) throw Error("stats: no numbers");
+    // An answer older than the one we have, or without a time, does not replace it.
+    if (stampOf(pulse?.at) && stampOf(now.at) < stampOf(pulse.at)) throw Error("stats: older answer");
     pulse = now;
     pulseFailed = false;
   } catch {
@@ -211,6 +262,23 @@ setInterval(countNow, 60 * 1000);
 document.addEventListener("visibilitychange", countNow);
 setInterval(refresh, FRESH);
 document.addEventListener("visibilitychange", refresh);
+
+// ---- Is Pro for sale? ----
+// The page is written as "not yet". Only a clear yes from our own service changes that; off, an error or an odd answer
+// leaves it as written. No link to pay here: buying happens signed in, inside the app.
+(async () => {
+  try {
+    const answer = await fetch("https://ujwtfmkosqjxbylnjayu.supabase.co/functions/v1/prices", { signal: AbortSignal.timeout(12000) });
+    const { pro } = answer.ok ? await answer.json() : {};
+    if (pro?.onSale !== true || typeof pro.usd !== "number" || !(pro.usd >= 0.5 && pro.usd < 1000)) return;
+    say($("#plansTitle"), "Free, and Pro.");
+    say($("#proTitle"), "Pro");
+    const price = document.createElement("b");
+    price.textContent = `$${pro.usd.toFixed(2)}`;
+    $("#proPrice").replaceChildren(price, " a month");
+    say($("#proNote"), "Buy it only inside UltraRocket, on its Pro page. It renews every month until you cancel, which you can do any time at PayPal.");
+  } catch {}
+})();
 
 // ---- Snow ----
 const snowfall = new Snowfall($(".snowfall"));

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-version="8.3.1">
+<html lang="en" data-version="8.4.0">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,9 +32,9 @@
         "description": "Reduce stutters, optimise your PC and find out what holds your games back. Free for Windows 10 and 11, no ads, and every change can be undone.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Windows 10, Windows 11",
-        "softwareVersion": "8.3.1",
+        "softwareVersion": "8.4.0",
         "datePublished": "2026-12-30",
-        "fileSize": "76.2 MB",
+        "fileSize": "76.3 MB",
         "url": "https://elychloenewton-boop.github.io/gameboost-updater/",
         "image": "https://elychloenewton-boop.github.io/gameboost-updater/share.jpg",
         "downloadUrl": "https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket.exe",
@@ -129,11 +129,11 @@
             >
             <a class="key quiet" href="#how">See how it works</a>
           </div>
-          <small><span id="heroFull">8.3.1, 76.2 MB.</span> Free for Windows 10 and 11. No ads. Reversible optimisations. You sign in with Discord.</small>
+          <small><span id="heroFull">8.4.0, 76.3 MB.</span> Free for Windows 10 and 11. No ads. Reversible optimisations. You sign in with Discord.</small>
         </div>
         <div class="space" aria-hidden="true"></div>
         <dl class="glass facts" data-snow>
-          <div><dt>Newest version</dt><dd><a id="version" href="#updates">8.3.1</a></dd></div>
+          <div><dt>Newest version</dt><dd><a id="version" href="#updates">8.4.0</a></dd></div>
           <div><dt>Released</dt><dd><time id="heroDate" datetime="2026-12-30">30 December 2026</time></dd></div>
         </dl>
       </section>
@@ -149,7 +149,7 @@
             <div id="health"><dt>Service status</dt><dd><a href="status.html"><i class="dot" aria-hidden="true"></i><span>…</span></a></dd></div>
           </dl>
           <p id="pulseNote" role="status">Loading the live numbers.</p>
-          <small>Only totals, never a person. Downloads count files, automatic updates included, so they are not users.</small>
+          <small>Only totals, never a person. Active users had the app open in the last 4 minutes. Discord members is everyone in our server, as Discord counts it. Latest version is the newest release on GitHub. Downloads count files, automatic updates included, so they are not users.</small>
         </div>
       </section>
 
@@ -409,13 +409,13 @@
         <div class="wrap">
           <div class="reveal">
             <h2>Newest version</h2>
-            <a id="release" class="giant" href="https://github.com/elychloenewton-boop/gameboost-updater/releases/latest" target="_blank" rel="noopener">8.3.1</a>
-            <p id="released"><time datetime="2026-12-30">30 December 2026</time> · <span id="bothSizes">76.2 MB, or 10.5 MB without the .NET runtime</span></p>
+            <a id="release" class="giant" href="https://github.com/elychloenewton-boop/gameboost-updater/releases/latest" target="_blank" rel="noopener">8.4.0</a>
+            <p id="released"><time datetime="2026-12-30">30 December 2026</time> · <span id="bothSizes">76.3 MB, or 10.6 MB without the .NET runtime</span></p>
             <p id="status" role="status"></p>
             <a class="key small" href="#download">Download options</a>
           </div>
           <div class="reveal">
-            <ul id="changes"><li>Game Doctor no longer says “No slow driver” when one was slow again and again but Windows did not name it, and does not guess a name when it cannot tell which driver it was.</li><li>Safer saving of settings and undo files: nothing left under a temporary file’s name can send the save somewhere else.</li></ul>
+            <ul id="changes"><li>Try a stutter fix in one game first. When something running in the background looks like the cause of stutter, UltraRocket offers to slow it down for that game only. It keeps the change only if your next sessions show it helped, and you can undo it.</li><li>Home shows what held your last game back, what to do next and what Boost has changed.</li><li>Benchmarks no longer name a winner when something else changed too (graphics settings, driver or screen), and say what to record again.</li><li>Auto Tune compares like with like, and keeps your settings when the results are mixed.</li></ul>
             <div id="older"></div>
             <a class="read" href="changelog.html">Everything that changed <svg aria-hidden="true"><use href="#arrow" /></svg></a>
           </div>
@@ -424,7 +424,7 @@
 
       <section class="plans" id="plans">
         <div class="wrap">
-          <h2 class="reveal">Free. Pro comes later.</h2>
+          <h2 class="reveal" id="plansTitle">Free. Pro comes later.</h2>
           <div class="tiers reveal">
             <div class="glass tier">
               <h3>Free</h3>
@@ -439,8 +439,8 @@
               <a class="key small" href="#download">Download</a>
             </div>
             <div class="glass tier pro">
-              <h3>Pro, coming later</h3>
-              <p class="price">Planned: <b>$2.99</b> a month</p>
+              <h3 id="proTitle">Pro, coming later</h3>
+              <p class="price" id="proPrice">Planned: <b>$2.99</b> a month</p>
               <ul>
                 <li>Everything in Free</li>
                 <li>FPS boost: the performance settings in one press, and potato graphics on NVIDIA cards</li>
@@ -450,7 +450,7 @@
                 <li>A weekly report and colors for the app</li>
                 <li>A Pro role in our Discord</li>
               </ul>
-              <p>
+              <p id="proNote">
                 Not for sale yet, and the price can still change. Do not pay anyone who offers to sell it.
               </p>
             </div>
@@ -465,9 +465,9 @@
             <p>Help, ideas and news are all in one Discord server.</p>
             <a class="key" href="https://discord.gg/tJJMPaShnv">Join our Discord</a>
             <div id="live" hidden>
-              <p><b id="downloads"></b> downloads, automatic updates included</p>
-              <p><b id="versions"></b> versions released</p>
-              <small>Counted by GitHub<span id="counted"></span>. These are downloads, not people: one person can count many times.</small>
+              <p id="downloadsLine"><b id="downloads"></b> downloads, automatic updates included</p>
+              <p id="versionsLine"><b id="versions"></b> versions released</p>
+              <small id="liveNote"><span id="source">Counted by GitHub</span><span id="counted"></span>. These are downloads, not people: one person can count many times.</small>
             </div>
           </div>
           <dl class="reveal">
@@ -531,11 +531,11 @@
             <a class="key full" href="https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket.exe"
               ><svg class="solid" aria-hidden="true"><use href="#win" /></svg><span>UltraRocket.exe</span></a
             >
-            <small id="fullSize">8.3.1, 76.2 MB</small>
+            <small id="fullSize">8.4.0, 76.3 MB</small>
             <p>Includes everything you need. Works right away.</p>
             <div class="other">
               <a class="compact" href="https://github.com/elychloenewton-boop/gameboost-updater/releases/latest/download/UltraRocket-small.exe"><span>UltraRocket-small.exe</span></a>
-              <small id="smallSize">8.3.1, 10.5 MB</small>
+              <small id="smallSize">8.4.0, 10.6 MB</small>
               <p>
                 A much smaller file, if you have the
                 <a href="https://dotnet.microsoft.com/en-us/download/dotnet/8.0" target="_blank" rel="noopener">.NET 8 Desktop Runtime (x64)</a>.

@@ -1,20 +1,27 @@
 {
-    "tag_name":  "v8.3.1",
-    "published_at":  "2026-12-30T08:47:33Z",
+    "tag_name":  "v8.4.0",
+    "published_at":  "2026-12-30T15:46:10Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  76229484,
-                       "digest":  "sha256:6e3240eddec193b38eccca84490beb4494f0978def8ec31b95f842ee611609ea"
+                       "size":  76285292,
+                       "digest":  "sha256:db86bfd1a164d02e91ed30cb7cdda9e5157846da7f971b711cdf4cd1bc720e92"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  10527433,
-                       "digest":  "sha256:61407e971fd4e6ab58e97e4303cf1cd32d2f8f7315f97f3a777067267b85e6e2"
+                       "size":  10583241,
+                       "digest":  "sha256:fc2f16d4dd3ddd4411427074aba72d283629c392c6e76d82ad7b5c51995df8b5"
                    }
                ],
-    "body":  "# 8.3.1\n\n**Fixes**\n- **Game Doctor** no longer says “No slow driver” when one was slow again and again but Windows did not name it, and does not guess a name when it cannot tell which driver it was.\n- Safer saving of settings and undo files: nothing left under a temporary file’s name can send the save somewhere else.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC with a 64-bit Intel or AMD processor. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime, version 8 or newer (64-bit).\n",
+    "body":  "# 8.4.0\n\n**New**\n- **Try a stutter fix in one game first.** When something running in the background looks like the cause of stutter, UltraRocket offers to slow it down for that game only. It keeps the change only if your next sessions show it helped, and you can undo it.\n- **Home shows what held your last game back**, what to do next and what Boost has changed.\n\n**Fixed**\n- **Benchmarks** no longer name a winner when something else changed too (graphics settings, driver or screen), and say what to record again.\n- **Auto Tune** compares like with like, and keeps your settings when the results are mixed.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC with a 64-bit Intel or AMD processor. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime, version 8 or newer (64-bit).\n",
     "older":  [
+                  {
+                      "version":  "8.3.1",
+                      "lines":  [
+                                    "Game Doctor no longer says “No slow driver” when one was slow again and again but Windows did not name it, and does not guess a name when it cannot tell which driver it was.",
+                                    "Safer saving of settings and undo files: nothing left under a temporary file’s name can send the save somewhere else."
+                                ]
+                  },
                   {
                       "version":  "8.3.0",
                       "lines":  [
@@ -39,15 +46,6 @@
                                     "Installed as an app, it opens without a Windows prompt.",
                                     "Programs that run as administrator themselves are no longer slowed down by Boost.",
                                     "If you go back to 8.1.0, switch “Start with Windows” off and on again, or Windows asks each time you sign in."
-                                ]
-                  },
-                  {
-                      "version":  "8.1.0",
-                      "lines":  [
-                                    "Frozen apps run again by themselves if UltraRocket is force-closed or stops responding.",
-                                    "A new version now waits in a protected folder before it starts.",
-                                    "The files that remember your settings can do less harm if something else edits them.",
-                                    "Opening a newer download now installs it, even when UltraRocket is closed."
                                 ]
                   }
               ]

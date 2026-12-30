@@ -2,6 +2,18 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 8.4.0 (2026-12-30)
+
+# 8.4.0
+
+**New**
+- **Try a stutter fix in one game first.** When something running in the background looks like the cause of stutter, UltraRocket offers to slow it down for that game only. It keeps the change only if your next sessions show it helped, and you can undo it.
+- **Home shows what held your last game back**, what to do next and what Boost has changed.
+
+**Fixed**
+- **Benchmarks** no longer name a winner when something else changed too (graphics settings, driver or screen), and say what to record again.
+- **Auto Tune** compares like with like, and keeps your settings when the results are mixed.
+
 ## 8.3.1 (2026-12-30)
 
 # 8.3.1
