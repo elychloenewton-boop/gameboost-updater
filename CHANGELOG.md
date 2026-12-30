@@ -2,6 +2,14 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 8.3.1 (2026-12-30)
+
+# 8.3.1
+
+**Fixes**
+- **Game Doctor** no longer says “No slow driver” when one was slow again and again but Windows did not name it, and does not guess a name when it cannot tell which driver it was.
+- Safer saving of settings and undo files: nothing left under a temporary file’s name can send the save somewhere else.
+
 ## 8.3.0 (2026-12-30)
 
 # 8.3.0

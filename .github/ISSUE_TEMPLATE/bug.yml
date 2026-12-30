@@ -10,7 +10,7 @@ body:
     attributes:
       label: Version of UltraRocket
       description: It is under App settings.
-      placeholder: "8.3.0"
+      placeholder: "8.3.1"
     validations:
       required: true
   - type: dropdown
