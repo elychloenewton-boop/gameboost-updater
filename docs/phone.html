@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-version="8.4.0">
+<html lang="en" data-version="8.5.0">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://ujwtfmkosqjxbylnjayu.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
@@ -49,7 +49,7 @@
     </svg>
     <a class="skip" href="#main">Skip to the content</a>
     <header>
-      <div class="glass bar" data-snow="19">
+      <div class="bar">
         <a class="brand" href="./"><img src="icon-48.png" alt="" width="28" height="28" />UltraRocket</a>
         <nav id="menu" popover aria-label="Main">
           <a href="./#features">Features</a>
@@ -63,11 +63,11 @@
           <a class="only-menu" href="status.html">Status</a>
         </nav>
         <button class="round look-key" popovertarget="look" aria-label="Animation and season">
-          <svg><use href="#motion" /></svg>
+          <svg aria-hidden="true"><use href="#motion" /></svg>
         </button>
         <a class="key small" href="./#download">Download</a>
         <button class="round menu-key" popovertarget="menu" aria-label="Menu">
-          <svg><use href="#menu-sign" /></svg>
+          <svg aria-hidden="true"><use href="#menu-sign" /></svg>
         </button>
       </div>
     </header>
@@ -91,8 +91,14 @@
 <p>UltraRocket cannot speed up a phone: iPhone and Android do not let one app do that to another. The app is for Windows. This page is for when you are away from your PC.</p>
 
 <h2>The newest version</h2>
-<p><b>8.4.0</b>, from 30 December 2026. <a href="changelog.html">What changed</a></p>
+<p><b>8.5.0</b>, from 31 December 2026. <a href="changelog.html">What changed</a></p>
 <p><a href="status.html">Does our service work right now?</a></p>
+
+<h2>Test your connection</h2>
+<p>For this phone or tablet, on the network it is using now. It takes a few seconds and asks only our own website.</p>
+<p><button type="button" class="key" id="test">Test my connection</button></p>
+<p id="result" role="status"></p>
+<p>This is the delay to a server near you, not the ping in your game. The test finds a shaky connection; it does not make it faster.</p>
 
 <h2>Get it on your PC</h2>
 <p>Send yourself the download link, and open it on your Windows PC.</p>

@@ -209,19 +209,60 @@ if (ask) {
   });
 }
 
-// ---- On your phone: the link for the PC, shared or copied ----
-const send = $("#send");
-send?.addEventListener("click", async () => {
-  const url = send.dataset.link,
-    sent = (words) => ($("#sent").textContent = words);
-  try {
-    if (navigator.share) return await navigator.share({ title: "UltraRocket", url });
-    await navigator.clipboard.writeText(url);
-    sent("Copied. Paste it in a message to yourself.");
-  } catch (error) {
-    // Closing the share window is not a mistake.
-    if (error.name !== "AbortError") sent("Copy this address: " + url);
+// ---- The link for the PC, shared or copied ----
+for (const send of all("#send, .send")) {
+  send.addEventListener("click", async () => {
+    const url = send.dataset.link,
+      sent = (words) => ((send.closest(".elsewhere-note")?.querySelector(".sent") ?? $("#sent")).textContent = words);
+    try {
+      if (navigator.share) return await navigator.share({ title: "UltraRocket", url });
+      await navigator.clipboard.writeText(url);
+      sent("Copied. Paste it in a message to yourself.");
+    } catch (error) {
+      // Closing the share window is not a mistake.
+      if (error.name !== "AbortError") sent("Copy this address: " + url);
+    }
+  });
+}
+
+// A phone, a Mac or anything else that is not Windows is told so, and offered the link instead.
+const system = navigator.userAgentData?.platform || navigator.userAgent;
+document.documentElement.classList.toggle("elsewhere", !/^Windows$|Windows NT/.test(system));
+
+// ---- On your phone: how steady the connection is. Twenty small questions to our own website, nothing is kept ----
+const test = $("#test");
+test?.addEventListener("click", async () => {
+  const say = (words) => ($("#result").textContent = words),
+    times = [];
+  let lost = 0;
+  test.disabled = true;
+  // The first one also sets up the connection, so it does not count.
+  for (let i = 0; i <= 20; i++) {
+    if (i) say(`Testing, ${i} of 20`);
+    const start = performance.now();
+    try {
+      const answer = await fetch("phone.webmanifest?" + Date.now() + i, { cache: "no-store", signal: AbortSignal.timeout(3000) });
+      if (!answer.ok) throw Error("test: " + answer.status);
+      await answer.text();
+      if (i) times.push(performance.now() - start);
+    } catch {
+      if (i) lost++;
+    }
+    await new Promise((done) => setTimeout(done, 200));
   }
+  test.disabled = false;
+  if (times.length < 2) return say("No answer. Check that you are online and try again.");
+  const delay = Math.round([...times].sort((a, b) => a - b)[times.length >> 1]),
+    // How much one answer differs from the one before it.
+    swing = Math.round(times.slice(1).reduce((sum, time, i) => sum + Math.abs(time - times[i]), 0) / (times.length - 1)),
+    verdict = lost
+      ? "Some answers never came. Move closer to the router, or try another network."
+      : swing > 30
+        ? "The delay jumps around. Move closer to the router, use 5 GHz Wi-Fi, or stop downloads on your network."
+        : delay > 150
+          ? "Steady, but slow to answer. Try another network and compare."
+          : "Looks steady.";
+  say(`Delay ${delay} ms, changes by ${swing} ms, ${lost} of 20 lost. ${verdict}`);
 });
 
 // ---- Status: only what was really looked at ----

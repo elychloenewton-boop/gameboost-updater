@@ -36,7 +36,7 @@ function display(r) {
     }
   }
   $("#changes").replaceChildren(...linesOf(r).map((text) => node("li", text)));
-  $("#heroFull").textContent = full ? `${version}, ${megabytes(full)}.` : "";
+  $("#heroFull").textContent = full ? `${megabytes(full)}.` : "";
   $("#bothSizes").textContent = full && small ? `${megabytes(full)}, or ${megabytes(small)} without the .NET runtime` : full ? megabytes(full) : "";
   for (const [bytes, file, links, note] of [
     [full, "UltraRocket.exe", ".full", "#fullSize"],
@@ -282,82 +282,24 @@ document.addEventListener("visibilitychange", refresh);
 
 // ---- Snow ----
 const snowfall = new Snowfall($(".snowfall"));
-let stageCold = 0; // How light the tour's background is right now.
-snowfall.quiet = all(".hero h1, .get, .caption h2, .boost h2, .features h2, .download h2, .facts, .intro p, .intro small, .board, .panels, .bars, .bench h2 + p, .boost h2 + p, .hint, .download p, .download small, .caption p, .how li, .people dl, .also, .tier").map((node) => ({
+snowfall.quiet = all(".intro, .proof, .steps-how, .head, .caption, .shots, .board, .panels, .bench .wrap, .gamelist .finder, .games, .sides, .folds, .updates .wrap, .pulse .wrap, .tiers, .people .wrap, .faq .wrap, .take").map((node) => ({
   node,
-  keys: node.matches(".get") ? [] : [...node.querySelectorAll(".key")],
-  light: node.matches(".glass") ? 0.16 : 0.3,
+  keys: [],
+  light: 0.16,
 }));
-snowfall.grounds = [
-  { node: $("#features"), cold: () => 1, over: 32 },
-  { node: $("#games"), cold: () => 1 },
-  { node: $("#faq"), cold: () => 1, over: 32 },
-  { node: $(".stage"), cold: () => stageCold },
-];
-snowBank($("#benchmarks"), "#e4eaf1", "#b4c1d1");
-snowBank($("#support"), "#f3f6f9", "#bccad9");
 all(".key:not(.small)").forEach((key) => key.addEventListener("click", () => snowfall.knock(key, 110)));
 function setSeason() {
   const season = seasonNow();
   if (season in DRESSES) snowfall.dress(season);
-  if (snowfall.heaps && !snowfall.ledges.length) snowfall.ledges = all("[data-snow], .key:not(.small), .wasd button").map((panel) => new Ledge(panel));
+  if (snowfall.heaps && !snowfall.ledges.length) snowfall.ledges = all("[data-snow], .key:not(.small)").map((panel) => new Ledge(panel));
   document.documentElement.classList.toggle("no-snow", !snowfall.heaps || season === "none");
   snowfall.on = season in DRESSES;
 }
 setSeason();
 addEventListener("season", setSeason);
 
-// ---- First screen: both lines as wide as each other, whatever font this device has ----
 const clamp = (x) => Math.max(0, Math.min(x, 1));
 const follow = (v, to, rate) => (Math.abs(v - to) < 0.0001 ? to : v + (to - v) * rate);
-const hero = $(".hero"),
-  title = $(".hero h1"),
-  intro = $(".intro"),
-  space = $(".space"),
-  narrow = matchMedia("(max-width: 900px)");
-function fitTitle() {
-  const lines = all(".line span"),
-    others = [...intro.children].slice(1).reduce((sum, part) => sum + part.offsetHeight + parseFloat(getComputedStyle(part).marginTop), 0),
-    room = narrow.matches ? innerHeight * 0.24 : intro.clientHeight - others - 12;
-  lines.forEach((line) => (line.style.fontSize = "100px"));
-  const sizes = lines.map((line) => (100 * title.clientWidth) / line.offsetWidth),
-    tall = sizes.reduce((sum, size) => sum + size * 0.8, 0),
-    fit = Math.min(1, room / tall);
-  lines.forEach((line, i) => (line.style.fontSize = sizes[i] * fit + "px"));
-}
-new ResizeObserver(fitTitle).observe(hero);
-document.fonts?.ready.then(fitTitle);
-
-// ---- The rocket: flies in, waits, and takes off when you scroll ----
-let mouseX = 0,
-  mouseY = 0,
-  leaning = [0, 0],
-  gone = 0;
-const flightTime = 1.35;
-const flying = new Rocket($(".flight canvas"), (time, seconds, w, h) => {
-  const calm = calmly.matches,
-    lift = calm ? 0 : clamp(scrollY / hero.offsetHeight);
-  const rate = 1 - Math.exp(-seconds / 0.16);
-  leaning = [follow(leaning[0], calm ? 0 : mouseX, rate), follow(leaning[1], calm ? 0 : mouseY, rate)];
-  gone = calm ? 0 : follow(gone, lift, 1 - Math.exp(-seconds / 0.07));
-  // Slows down into its place, a little past it and back.
-  const left = 1 - clamp(calm ? 1 : time / flightTime),
-    arriving = left ** 3 - 0.35 * left * (1 - left) ** 2 * 0.5;
-  const tilt = narrow.matches ? -0.5 : -0.62,
-    unit = narrow.matches ? Math.min(w * 0.2, space.offsetHeight * 0.32) : Math.min(h * 0.27, w * 0.16),
-    away = -arriving * h * 1.35 + gone ** 1.7 * h * 1.5,
-    x = (narrow.matches ? 0.53 : 0.775) * w,
-    y = narrow.matches ? space.offsetTop + space.offsetHeight * 0.45 : 0.43 * h;
-  return {
-    x: x + Math.sin(-tilt) * away + leaning[0] * 14,
-    y: y - Math.cos(tilt) * away + Math.sin(time * 1.1) * h * 0.009 + leaning[1] * 10,
-    unit,
-    tilt: tilt + Math.sin(time * 0.8) * 0.025,
-    pitch: 0.2 + leaning[1] * 0.16,
-    spin: 0.32 + Math.sin(time * 0.5) * 0.22 + leaning[0] * 0.4 + left * 3.4,
-    flame: 1.25 + left * 1.6 + gone * 3,
-  };
-});
 
 // ---- The rocket on its pad: burns while you point at the download, and leaves when you take it ----
 const pad = $(".pad"),
@@ -407,19 +349,19 @@ all(".download .full, .download .compact").forEach((link) => {
   });
 });
 
-// ---- Laptop ----
-// Real pictures of the app with example games and numbers in it. "until" is how far along the tour each one stays.
+// ---- Inside the app ----
+// Real pictures of the app with example games and numbers in it.
 const screens = [
-  { name: "Home", file: "play", until: 0.18, head: "Just launch your game.", text: "Pick a game here, or let UltraRocket switch on by itself when one starts.", alt: "The Home page with the games side by side and one Boost button" },
-  { name: "Games", file: "games", until: 0.39, head: "All your games in one place.", text: "From every store, each with its own settings. The games here are examples.", alt: "The page of a game with its Boost and graphics settings" },
-  { name: "Boost", file: "boost", until: 0.52, head: "You decide what steps back.", text: "Apps keep running, just slower. Nothing is frozen unless you ask for it.", alt: "Boost settings with a switch for each change" },
-  { name: "Performance", file: "live", until: 0.68, head: "See how hard your PC works.", text: "Live, on its own page or a second screen. These numbers are examples.", alt: "Live graphs of processor, graphics card and memory" },
-  { name: "Insights", file: "results", until: 0.84, head: "What caused that stutter?", text: "See which program was busy when your FPS dropped. These numbers are examples.", alt: "Your matches with FPS and stutters, and what held the PC back" },
-  { name: "Network", file: "ping", until: 1, head: "Find out where the lag starts.", text: "Your Wi-Fi, your internet or the server. These numbers are examples.", alt: "A connection test with the ping to each part of the way" },
+  { name: "Home", file: "play", head: "Just launch your game.", text: "Pick a game here, or let UltraRocket switch on by itself when one starts.", alt: "The Home page with the games side by side and one Boost button" },
+  { name: "Games", file: "games", head: "All your games in one place.", text: "From every store, each with its own settings. The games here are examples.", alt: "The page of a game with its Boost and graphics settings" },
+  { name: "Boost", file: "boost", head: "You decide what steps back.", text: "Apps keep running, just slower. Nothing is frozen unless you ask for it.", alt: "Boost settings with a switch for each change" },
+  { name: "Performance", file: "live", head: "See how hard your PC works.", text: "Live, on its own page or a second screen. These numbers are examples.", alt: "Live graphs of processor, graphics card and memory" },
+  { name: "Tips", file: "results", head: "What should you change first?", text: "After a few matches, Rocket Coach reads them and gives one next step. This match is an example.", alt: "Rocket Coach with one suggested change for a game and why" },
+  { name: "Network", file: "ping", head: "Find out where the lag starts.", text: "Your Wi-Fi, your internet or the server. These numbers are examples.", alt: "A connection test with the ping to each part of the way" },
 ];
 const shots = screens.map(({ file, alt }) => {
   const img = new Image(1200, 720);
-  Object.assign(img, { loading: "lazy", decoding: "async", alt, sizes: "(max-width: 900px) 82vw, min(62vw, 940px)" });
+  Object.assign(img, { loading: "lazy", decoding: "async", alt, sizes: "(max-width: 1100px) 92vw, 1040px" });
   img.srcset = `pictures/${file}-640.webp 640w, pictures/${file}-1200.webp 1200w`;
   img.src = `pictures/${file}-1200.webp`;
   $(".shots").append(img);
@@ -428,33 +370,55 @@ const shots = screens.map(({ file, alt }) => {
 const viewer = $("#viewer"),
   controls = all("#viewer button"),
   steps = $(".steps");
-// How far along the tour each page is best seen.
-const stops = [0, 0.3, 0.455, 0.6, 0.76, 1];
-let section = -1,
+let section = 0,
   zoomIndex = 0;
 screens.forEach(({ name }, i) => {
   const button = document.createElement("button");
   button.textContent = name;
-  button.onclick = () => (calmly.matches ? show((section = i)) : scrollTo({ top: origin + span * stops[i] }));
+  button.onclick = () => show((section = i));
   steps.append(button);
 });
 function show(i) {
   shots.forEach((img, k) => img.classList.toggle("current", k === i));
   [...steps.children].forEach((button, k) => markNow(button, k === i, "step"));
   $(".shots").setAttribute("aria-label", "Enlarge the picture of " + screens[i].name);
-  $(".caption h2").textContent = screens[i].head;
+  $(".caption h3").textContent = screens[i].head;
   $(".caption p").textContent = screens[i].text;
 }
+show(0);
+// Crop the actual screenshots around the control or graph that explains each page.
+const detailsByScreen = {
+  play: ["PC readings", "14% 67%"],
+  games: ["Game settings", "94% 23%"],
+  boost: ["Background apps", "97% 19%"],
+  live: ["CPU activity", "23% 30%"],
+  results: ["The next step", "20% 27%"],
+  ping: ["Connection spikes", "22% 51%"],
+};
+const crop = document.createElement("figure"),
+  detailButton = document.createElement("button");
+detailButton.className = "inspect";
+detailButton.setAttribute("aria-pressed", "false");
+viewer.prepend(crop, detailButton);
+crop.append(viewer.querySelector("img"));
+detailButton.onclick = () => {
+  detailButton.setAttribute("aria-pressed", String(crop.classList.toggle("magnified")));
+};
 function zoom(i) {
   zoomIndex = (i + shots.length) % shots.length;
   const source = shots[zoomIndex],
     image = viewer.querySelector("img");
+  const [label, origin] = detailsByScreen[screens[zoomIndex].file];
+  detailButton.textContent = "2× close-up · " + label;
+  image.style.transformOrigin = origin;
   image.src = source.src;
   image.alt = source.alt;
   viewer.querySelector("span").textContent = screens[zoomIndex].name + " · " + (zoomIndex + 1) + " / " + shots.length;
 }
 $(".shots").onclick = () => {
-  zoom(Math.max(section, 0));
+  crop.classList.remove("magnified");
+  detailButton.setAttribute("aria-pressed", "false");
+  zoom(section);
   viewer.showModal();
 };
 controls[0].onclick = () => zoom(zoomIndex - 1);
@@ -481,6 +445,7 @@ steps.onkeydown = (e) => {
   const next = steps.children[([...steps.children].indexOf(document.activeElement) + way + shots.length) % shots.length];
   next.focus({ preventScroll: true });
   next.click();
+  next.scrollIntoView({ block: "nearest", inline: "nearest" }); // The row scrolls on a phone.
 };
 viewer.onclick = (e) => {
   if (e.target === viewer) viewer.close();
@@ -489,143 +454,6 @@ viewer.onkeydown = (e) => {
   if (e.key === "ArrowRight") zoom(zoomIndex + 1);
   if (e.key === "ArrowLeft") zoom(zoomIndex - 1);
 };
-const keyRows = [
-  "esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 ⏻",
-  "~ 1 2 3 4 5 6 7 8 9 0 - = back",
-  "tab Q W E R T Y U I O P [ ] |",
-  'caps A S D F G H J K L : " enter',
-  "shift Z X C V B N M , . / shift",
-  "ctrl fn ⊞ alt _ alt ctrl ← ↑ ↓ →",
-];
-keyRows.forEach((row, k) => {
-  const line = document.createElement("div");
-  for (const name of row.split(" ")) {
-    const cap = document.createElement("i");
-    cap.textContent = name === "_" ? "" : name;
-    cap.style.flex = name === "_" ? 6 : name.length > 2 && k > 0 ? (k > 2 ? 2.25 : 1.5) : 1;
-    if ("WASD".includes(name)) cap.className = "play";
-    line.append(cap);
-  }
-  $(".keyboard").append(line);
-});
-
-function curve(a, b, p) {
-  const x = clamp((p - a) / (b - a));
-  return x * x * (3 - 2 * x);
-}
-const smooth = (a, b, t) => {
-  const k = clamp((t - a) / (b - a));
-  return k * k * k * (10 - 15 * k + 6 * k * k);
-};
-const mix = (a, b, t) => "rgb(" + a.map((n, i) => Math.round(n + (b[i] - n) * t)).join(",") + ")";
-const stage = $(".stage"),
-  story = $(".story"),
-  lid = $(".lid"),
-  machine = $(".computer"),
-  shadow = $(".shadow"),
-  caption = $(".caption"),
-  decor = $(".decor"),
-  caps = all(".cap");
-const night = [13, 14, 17],
-  live = [255, 77, 46],
-  frost = [214, 224, 235];
-let frame = 0,
-  lastTime = 0,
-  layout = true,
-  h = 1,
-  span = 1,
-  origin = 0,
-  heroHeight = 1,
-  lastP = 0,
-  x = 0,
-  y = 0,
-  first = true;
-function render(time) {
-  frame = 0;
-  const scroll = window.scrollY,
-    calm = calmly.matches;
-  if (layout) {
-    h = stage.offsetHeight;
-    span = Math.max(1, story.offsetHeight - h);
-    origin = story.getBoundingClientRect().top + scroll;
-    heroHeight = hero.offsetHeight;
-    layout = false;
-  }
-  const dt = Math.min(46, Math.max(1, time - lastTime || 16));
-  lastTime = time;
-  const target = calm ? 0 : clamp((scroll - origin) / span);
-  // Smooth only the illustration. Native scrolling, links and keyboard navigation stay immediate.
-  const p = first || calm || scroll > origin + span + h ? target : follow(lastP, target, 1 - Math.exp(-dt / 88));
-  first = false;
-  lastP = p;
-  const rate = 1 - Math.exp(-dt / 145);
-  x = calm ? 0 : follow(x, mouseX, rate);
-  y = calm ? 0 : follow(y, mouseY, rate);
-  if (scroll > origin - h && scroll < origin + span + h) {
-    const a = curve(0.025, 0.335, p),
-      b = smooth(0.365, 0.645, p),
-      c = smooth(0.685, 0.975, p);
-    const next = screens.findIndex(({ until }) => p < until || until === 1);
-    if (section < 0 || (!calm && section !== next)) show((section = next));
-    const red = smooth(0.125, 0.235, p),
-      cold = smooth(0.45, 0.56, p),
-      dark = smooth(0.78, 0.88, p);
-    stage.style.backgroundColor = p < 0.35 ? mix(night, live, red) : p < 0.66 ? mix(live, frost, cold) : mix(frost, night, dark);
-    stage.classList.toggle("day", red > 0.5 && dark < 0.5);
-    stageCold = p < 0.66 ? cold : 1 - dark;
-    const settle = calm ? 1 : curve(-0.75, 0, (scroll - origin) / h),
-      arc = Math.sin(Math.PI * a);
-    const pitch = -6 - 5 * arc - 4 * b + 4 * c + y * 0.85 - (1 - settle) * 14;
-    const yaw = 346 * a + 29 * b - 15 * c + x * 2.1;
-    const scale = 0.87 - 0.17 * arc - 0.075 * (a - c) - 0.06 * Math.sin(Math.PI * b);
-    machine.style.transform = `translate3d(0,${-settle * h * 0.035}px,0) scale(${scale}) rotateX(${pitch}deg) rotateY(${yaw}deg)`;
-    // Opens while it comes into view.
-    lid.style.transform = `rotateX(${-5 + 6 * a - 5 * b + Math.sin(Math.PI * c) * 31 - (1 - settle) * 62}deg)`;
-    shadow.style.transform = `scale(${scale - 0.13 * arc}) translateY(${-60 * settle}%)`;
-    shadow.style.opacity = 0.75 - 0.36 * arc;
-    const gap = Math.min(...screens.slice(0, -1).map(({ until }) => Math.abs(until - p))),
-      showText = curve(0.004, 0.04, gap);
-    caption.style.opacity = showText;
-    caption.style.transform = `translateY(${(1 - showText) * 10}px)`;
-  }
-  hero.classList.toggle("past", scroll > heroHeight);
-  if (scroll < heroHeight) {
-    const lift = calm ? 0 : curve(0, 0.95, scroll / heroHeight);
-    title.style.transform = `translateY(${lift * heroHeight * 0.16}px)`;
-    title.style.opacity = 1 - curve(0.5, 1, lift);
-    decor.style.opacity = 1 - curve(0.4, 1, lift);
-    caps.forEach((cap, i) => {
-      const gain = [1, 0.47, 0.72, 1.15, 0.39, 0.84][i],
-        dir = i % 2 ? -1 : 1;
-      cap.style.transform = `translate3d(${x * gain * 17 + dir * lift * gain * 90}px,${y * gain * 14 - lift * gain * 170}px,0) rotate(${dir * lift * gain * 40}deg)`;
-    });
-  }
-  if (!calm && (p !== target || x !== mouseX || y !== mouseY)) queue();
-}
-function queue() {
-  if (!frame) frame = requestAnimationFrame(render);
-}
-const measure = () => {
-  layout = true;
-  queue();
-};
-const resize = new ResizeObserver(measure);
-[hero, story, document.body].forEach((node) => resize.observe(node));
-addEventListener("resize", measure);
-addEventListener("scroll", queue, { passive: true });
-addEventListener("pointermove", (e) => {
-  if (e.pointerType !== "mouse" || calmly.matches || calmly.isLess || scrollY > origin + span + h) return;
-  mouseX = (e.clientX / innerWidth) * 2 - 1;
-  mouseY = (e.clientY / innerHeight) * 2 - 1;
-  queue();
-});
-document.documentElement.addEventListener("pointerleave", () => {
-  mouseX = mouseY = 0;
-  queue();
-});
-calmly.addEventListener("change", measure);
-queue();
-
 // ---- The Boost key ----
 const press = $("#press"),
   boost = $("#boost");
@@ -644,10 +472,8 @@ press.onclick = () => {
 
 // ---- W, A, S and D ----
 const tabs = all(".wasd button"),
-  panels = all(".panels article");
-tabs.forEach((tab) => tab.classList.add("key"));
+  panels = all(".panels [role=tabpanel]");
 function pick(i, focus) {
-  snowfall.knock(tabs[i], 110);
   tabs.forEach((tab, k) => {
     tab.setAttribute("aria-selected", k === i);
     tab.tabIndex = k === i ? 0 : -1;
@@ -692,25 +518,17 @@ all(".apps button").forEach((button) => {
   };
 });
 showFree();
-// ---- Coming into view ----
-const reveal = new IntersectionObserver(
-  (entries) =>
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      e.target.classList.remove("waiting");
-      reveal.unobserve(e.target);
-      // Shows once what the key does, unless somebody was faster.
-      if (e.target.classList.contains("board"))
-        setTimeout(() => {
-          if (!isTouched) setBoost(true);
-        }, 900);
-    }),
-  { threshold: 0.12 },
-);
-all(".reveal").forEach((el) => {
-  el.classList.add("waiting");
-  reveal.observe(el);
-});
+// ---- The board shows once what the key does, unless somebody was faster ----
+new IntersectionObserver(
+  (entries, board) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    board.disconnect();
+    setTimeout(() => {
+      if (!isTouched) setBoost(true);
+    }, 900);
+  },
+  { threshold: 0.5 },
+).observe($(".board"));
 const links = all('.bar nav a[href*="#"]:not(.only-menu)'),
   places = links.map((link) => $(link.hash));
 const reading = new IntersectionObserver(

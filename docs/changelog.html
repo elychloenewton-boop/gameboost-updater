@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-version="8.4.0">
+<html lang="en" data-version="8.5.0">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://ujwtfmkosqjxbylnjayu.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
@@ -49,7 +49,7 @@
     </svg>
     <a class="skip" href="#main">Skip to the content</a>
     <header>
-      <div class="glass bar" data-snow="19">
+      <div class="bar">
         <a class="brand" href="./"><img src="icon-48.png" alt="" width="28" height="28" />UltraRocket</a>
         <nav id="menu" popover aria-label="Main">
           <a href="./#features">Features</a>
@@ -63,11 +63,11 @@
           <a class="only-menu" href="status.html">Status</a>
         </nav>
         <button class="round look-key" popovertarget="look" aria-label="Animation and season">
-          <svg><use href="#motion" /></svg>
+          <svg aria-hidden="true"><use href="#motion" /></svg>
         </button>
         <a class="key small" href="./#download">Download</a>
         <button class="round menu-key" popovertarget="menu" aria-label="Menu">
-          <svg><use href="#menu-sign" /></svg>
+          <svg aria-hidden="true"><use href="#menu-sign" /></svg>
         </button>
       </div>
     </header>
@@ -89,6 +89,8 @@
     <main class="paper" id="main">
 <h1>Changelog</h1>
 <p>Every version since 3.0, newest first. The older ones are <a href="https://github.com/elychloenewton-boop/gameboost-updater/releases">on GitHub</a>.</p>
+<h2 id="v8.5.0">8.5.0<time datetime="2026-12-31">31 December 2026</time></h2>
+<ul><li>A warning when a game got worse. If a game runs clearly worse after a change, UltraRocket tells you (Pro).</li><li>A weekly report you can save, and a backup file of your profiles and game setups (Pro). Getting a backup back is free.</li><li>After a game you see the verdict: better, worse or no clear difference, what keeps holding the game back, and one next step.</li><li>Starts faster and uses less memory. The download is bigger for it: about 170 MB instead of 73 MB, also for updates.</li><li>Easier to find things. Tips are now in History, and the Game Doctor is inside Check my PC.</li><li>Easier to read, also in small windows, and better with screen readers. &quot;FPS boost&quot; is now &quot;Speed settings&quot;.</li><li>After Boost stops, the app says whether everything is back.</li><li>Ultra Lite uses much less memory when it is set to always.</li><li>A measurement that was badly interrupted no longer counts.</li><li>A very short match is no longer called slower than usual.</li><li>One damaged game record no longer hides your whole library.</li><li>A settings file that another program is holding is no longer written over, and a slow connection no longer makes sign-in fail.</li></ul>
 <h2 id="v8.4.0">8.4.0<time datetime="2026-12-30">30 December 2026</time></h2>
 <ul><li>Try a stutter fix in one game first. When something running in the background looks like the cause of stutter, UltraRocket offers to slow it down for that game only. It keeps the change only if your next sessions show it helped, and you can undo it.</li><li>Home shows what held your last game back, what to do next and what Boost has changed.</li><li>Benchmarks no longer name a winner when something else changed too (graphics settings, driver or screen), and say what to record again.</li><li>Auto Tune compares like with like, and keeps your settings when the results are mixed.</li></ul>
 <h2 id="v8.3.1">8.3.1<time datetime="2026-12-30">30 December 2026</time></h2>
@@ -109,7 +111,7 @@
 <ul><li>Your biggest problems are on Home. Up to three things you really notice while playing, such as slow memory, 2.4 GHz Wi-Fi or a screen running below its speed. Each has a fix, or the steps to do it yourself.</li><li>Did it help? When a problem is gone, UltraRocket compares your matches from before and after. It only says it helped when the difference is clear.</li><li>Slow memory was missed. Windows often reports the basic speed as the rated one, so a fast kit running slowly looked fine. UltraRocket now reads the speed from the kit&#39;s part number too.</li><li>Under Tools, the things that do not change how a game runs are folded away under More. Nothing was removed, and search still finds them.</li><li>Everything that was free stays free.</li></ul>
 <h2 id="v6.0.0">6.0.0<time datetime="2026-12-28">28 December 2026</time></h2>
 <ul><li>FPS boost (Games, then FPS boost). One press sets everything UltraRocket has for frames. Undo everything puts it back.</li><li>Potato graphics (NVIDIA cards). Blurry, flat textures for the game you pick: Light, Potato or Ultra potato, with a preview of each.</li><li>A game maker can forbid changing textures this way, so read the warning first. What it does to your FPS depends on your PC and game.</li><li>New for everyone</li><li>Drop a game&#39;s .exe on the window to add it.</li><li>Real-looking gear. New 3D models for PlayStation and Xbox Elite controllers, and one new keyboard and mouse for everyone. They still light up as you press.</li><li>F1 opens Help. Ctrl+1 to Ctrl+5 jump to the five places.</li><li>Five places, on the left. Home, Games, Performance, Tools and Settings. Everything that was in the app is still there.</li><li>A back button at the top. Alt+Left and the back button on your mouse do the same.</li><li>Search finds settings too. Press Ctrl+K and type &quot;start with Windows&quot;, &quot;clips&quot; or &quot;lag&quot;. UltraRocket opens the page and lights the setting up.</li><li>Tools you used lately are listed first under Tools.</li><li>Home tells you where you stand: whether Boost is ready, and which profile is used.</li><li>Simpler words for page names, in the app, on the website and in the help.</li><li>New players start with the simple view. If you already use UltraRocket, your view stays as it is.</li><li>The website says &quot;Incomplete information&quot; when it does not know how a part is doing, and shows when its numbers were last updated.</li><li>Fixed: opening and closing the window used a little more memory each time.</li><li>Everything that was free stays free.</li><li>3D models (CC BY 4.0, changed to fit): keyboard and mouse by vinish.dev, PS5 Controller by Taohid Animation, DualShock 4 by shaielwolf, Xbox Elite Controller by Rusfort.</li></ul>
-<h2 id="v5.6.0">5.6.0<time datetime="2026-12-30">30 December 2026</time></h2>
+<h2 id="v5.6.0">5.6.0<time datetime="2026-12-31">31 December 2026</time></h2>
 <ul><li>Five places, on the left. Home, Games, Performance, Tools and Settings. Everything that was in the app is still there.</li><li>A back button at the top. Alt+Left and the back button on your mouse do the same.</li><li>Search finds settings too. Press Ctrl+K and type &quot;start with Windows&quot;, &quot;clips&quot; or &quot;lag&quot;. UltraRocket opens the page and lights the setting up.</li><li>Tools you used lately are listed first under Tools.</li><li>Home tells you where you stand: whether Boost is ready, and which profile is used.</li><li>Simpler words for page names, in the app, on the website and in the help.</li><li>New players start with the simple view. If you already use UltraRocket, your view stays as it is.</li><li>The website says &quot;Incomplete information&quot; when it does not know how a part is doing, and shows when its numbers were last updated.</li><li>Fixed: opening and closing the window used a little more memory each time.</li><li>Everything that was free stays free.</li></ul>
 <h2 id="v5.5.0">5.5.0<time datetime="2026-12-28">28 December 2026</time></h2>
 <ul><li>UltraRocket live. The website, the app and our Discord show how many use UltraRocket right now, total downloads, members, the newest version and whether everything is running. Only totals, never a person.</li><li>Your clips, in one list (Pro). Play, rename, mark as favourite, save a copy or delete. You also pick the folder, the keys and the most room clips may take, and recording rests in Ultra Lite.</li><li>A community card for your dashboard. The same numbers and a button to our Discord. It is not there on its own: add it where you add the other cards.</li><li>The download count on the website covers every version ever released.</li><li>While you are signed in and UltraRocket runs, it tells our service every 90 seconds that it is open, so it can be counted. It sends your Discord account number and sign-in key, nothing about your PC or your games. The privacy page says what is saved.</li><li>Everything that was free stays free.</li></ul>

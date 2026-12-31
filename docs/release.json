@@ -1,20 +1,29 @@
 {
-    "tag_name":  "v8.4.0",
-    "published_at":  "2026-12-30T15:45:20Z",
+    "tag_name":  "v8.5.0",
+    "published_at":  "2026-12-31T10:15:45Z",
     "assets":  [
                    {
                        "name":  "UltraRocket.exe",
-                       "size":  76285292,
-                       "digest":  "sha256:db86bfd1a164d02e91ed30cb7cdda9e5157846da7f971b711cdf4cd1bc720e92"
+                       "size":  181712530,
+                       "digest":  "sha256:64db9a6327c3063080f98c446fb12f4ab7cdbaf8aca3a172bb9403298d406945"
                    },
                    {
                        "name":  "UltraRocket-small.exe",
-                       "size":  10583241,
-                       "digest":  "sha256:fc2f16d4dd3ddd4411427074aba72d283629c392c6e76d82ad7b5c51995df8b5"
+                       "size":  10665673,
+                       "digest":  "sha256:e1537dbaa0db85b431f31c51ee720eb629a01e49446a18e7c6b5e50dded54c41"
                    }
                ],
-    "body":  "# 8.4.0\n\n**New**\n- **Try a stutter fix in one game first.** When something running in the background looks like the cause of stutter, UltraRocket offers to slow it down for that game only. It keeps the change only if your next sessions show it helped, and you can undo it.\n- **Home shows what held your last game back**, what to do next and what Boost has changed.\n\n**Fixed**\n- **Benchmarks** no longer name a winner when something else changed too (graphics settings, driver or screen), and say what to record again.\n- **Auto Tune** compares like with like, and keeps your settings when the results are mixed.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC with a 64-bit Intel or AMD processor. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime, version 8 or newer (64-bit).\n",
+    "body":  "# 8.5.0\n\n**New**\n- **A warning when a game got worse.** If a game runs clearly worse after a change, UltraRocket tells you (Pro).\n- **A weekly report you can save, and a backup file** of your profiles and game setups (Pro). Getting a backup back is free.\n- **After a game you see the verdict**: better, worse or no clear difference, what keeps holding the game back, and one next step.\n\n**Better**\n- **Starts faster and uses less memory.** The download is bigger for it: about 170 MB instead of 73 MB, also for updates.\n- **Easier to find things.** Tips are now in History, and the Game Doctor is inside Check my PC.\n- **Easier to read**, also in small windows, and better with screen readers. \"FPS boost\" is now \"Speed settings\".\n- **After Boost stops**, the app says whether everything is back.\n- **Ultra Lite** uses much less memory when it is set to always.\n\n**Fixed**\n- A measurement that was badly interrupted no longer counts.\n- A very short match is no longer called slower than usual.\n- One damaged game record no longer hides your whole library.\n- A settings file that another program is holding is no longer written over, and a slow connection no longer makes sign-in fail.\n\n**Which file?**\n- **UltraRocket.exe** works on any Windows 10 or 11 PC with a 64-bit Intel or AMD processor. Take this one if unsure.\n- **UltraRocket-small.exe** is much smaller and needs the free .NET Desktop Runtime, version 8 or newer (64-bit).\n",
     "older":  [
+                  {
+                      "version":  "8.4.0",
+                      "lines":  [
+                                    "Try a stutter fix in one game first. When something running in the background looks like the cause of stutter, UltraRocket offers to slow it down for that game only. It keeps the change only if your next sessions show it helped, and you can undo it.",
+                                    "Home shows what held your last game back, what to do next and what Boost has changed.",
+                                    "Benchmarks no longer name a winner when something else changed too (graphics settings, driver or screen), and say what to record again.",
+                                    "Auto Tune compares like with like, and keeps your settings when the results are mixed."
+                                ]
+                  },
                   {
                       "version":  "8.3.1",
                       "lines":  [
@@ -37,15 +46,6 @@
                                     "The undo file is read the same way, so an empty entry cannot stop a restore halfway.",
                                     "The lowest 1% and 0.1% FPS are worked out more exactly.",
                                     "A benchmark where the average got better and the slowest moments got worse, or the other way round, now says “Mixed results”."
-                                ]
-                  },
-                  {
-                      "version":  "8.2.0",
-                      "lines":  [
-                                    "The window now runs without administrator rights. A small helper makes the changes that need them.",
-                                    "Installed as an app, it opens without a Windows prompt.",
-                                    "Programs that run as administrator themselves are no longer slowed down by Boost.",
-                                    "If you go back to 8.1.0, switch “Start with Windows” off and on again, or Windows asks each time you sign in."
                                 ]
                   }
               ]

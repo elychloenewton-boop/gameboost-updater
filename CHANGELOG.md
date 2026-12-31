@@ -2,6 +2,28 @@
 
 Newest first. Older versions than these are in the [releases](https://github.com/elychloenewton-boop/gameboost-updater/releases).
 
+## 8.5.0 (2026-12-31)
+
+# 8.5.0
+
+**New**
+- **A warning when a game got worse.** If a game runs clearly worse after a change, UltraRocket tells you (Pro).
+- **A weekly report you can save, and a backup file** of your profiles and game setups (Pro). Getting a backup back is free.
+- **After a game you see the verdict**: better, worse or no clear difference, what keeps holding the game back, and one next step.
+
+**Better**
+- **Starts faster and uses less memory.** The download is bigger for it: about 170 MB instead of 73 MB, also for updates.
+- **Easier to find things.** Tips are now in History, and the Game Doctor is inside Check my PC.
+- **Easier to read**, also in small windows, and better with screen readers. "FPS boost" is now "Speed settings".
+- **After Boost stops**, the app says whether everything is back.
+- **Ultra Lite** uses much less memory when it is set to always.
+
+**Fixed**
+- A measurement that was badly interrupted no longer counts.
+- A very short match is no longer called slower than usual.
+- One damaged game record no longer hides your whole library.
+- A settings file that another program is holding is no longer written over, and a slow connection no longer makes sign-in fail.
+
 ## 8.4.0 (2026-12-30)
 
 # 8.4.0
@@ -163,7 +185,7 @@ Everything that was free stays free.
 
 **3D models** (CC BY 4.0, changed to fit): [keyboard and mouse](https://vinish.dev/free-3d-models/keyboards-and-mice) by vinish.dev, [PS5 Controller](https://sketchfab.com/3d-models/ps5-controller-b7bb9c5102a04cb0b1966c6d02bad7d6) by Taohid Animation, [DualShock 4](https://sketchfab.com/3d-models/dualshock-4-playstation-controller-e3c2f0dc16524fc19cdde45bad1de1a9) by shaielwolf, [Xbox Elite Controller](https://sketchfab.com/3d-models/xbox-elite-controller-32aad0ff25f7446b8afe649ea3cc9e43) by Rusfort.
 
-## 5.6.0 (2026-12-30)
+## 5.6.0 (2026-12-31)
 
 **New**
 - **Five places, on the left.** Home, Games, Performance, Tools and Settings. Everything that was in the app is still there.

@@ -124,6 +124,31 @@ function showInbox(inbox) {
     line(`${one.rating} of 5`, [one.good && "Good: " + one.good, one.better && "Better: " + one.better, when(one.at)].filter(Boolean).join("\n"))));
 }
 
+const count = (given) => (given == null ? "–" : Number(given).toLocaleString());
+/** A share always says what it is a share of, and is a dash when that is nobody. */
+const share = (part, of) => (of ? `${Math.round((100 * part) / of)}% (${count(part)} of ${count(of)})` : "–");
+const PLANS = { ACTIVE: "Paying", SUSPENDED: "Payment failed", CANCELLED: "Cancelled", EXPIRED: "Ended", APPROVAL_PENDING: "Started, never paid", APPROVED: "Approved, not yet paid" };
+
+function showFigures(figures) {
+  const { people, subscriptions, versions, reliability, daily } = figures, rows = [];
+  const part = (title, note) => rows.push(line(title, note));
+  part("People who came back", [
+    `After a day or more: ${share(people.day.back, people.day.of)}`,
+    `After a week or more: ${share(people.week.back, people.week.of)}`,
+    `After 30 days or more: ${share(people.month.back, people.month.of)}`,
+    `New in 7 days: ${count(people.new7)} · in 30 days: ${count(people.new30)}`,
+  ].join("\n"));
+  part("Subscriptions", Object.entries(subscriptions).map(([status, many]) => `${PLANS[status] ?? status}: ${count(many)}`).join("\n") || "None yet.");
+  part("Downloads by version", versions.length
+    ? `${versions.map((one) => `${one.version}: ${count(one.downloads)}`).join("\n")}\nFiles downloaded, updates included. Which version a person has now is not recorded.`
+    : "Not counted yet.");
+  part("Checks that passed", reliability.checks
+    ? `Website: ${share(reliability.website, reliability.checks)}\nServices: ${share(reliability.services, reliability.checks)}\nOver ${reliability.days} recorded days. Checks happen when somebody asks for the numbers, so this is not uptime.`
+    : "Nothing checked yet.");
+  part("Day by day", daily.map((one) => `${one.day}: ${count(one.today)} used it · most at once ${count(one.peak)} · ${count(one.downloads)} new downloads`).join("\n") || "Nothing recorded yet.");
+  $("figures").replaceChildren(...rows);
+}
+
 async function refresh() {
   const now = await ask("overview");
   if (!now) return;
@@ -132,6 +157,9 @@ async function refresh() {
   const { people, pro, paid, testers, bans } = now.numbers;
   // A service that is older than this page sends neither.
   if (now.inbox) showInbox(now.inbox);
+  $("how").hidden = now.figures === undefined;
+  if (now.figures) showFigures(now.figures);
+  else if (now.figures === null) $("figures").replaceChildren(line("These could not be read just now.", ""));
   $("use").replaceChildren(...[["active", "using it now"], ["dau", "today"], ["wau", "this week"], ["mau", "this month"], ["downloads", "downloads"]].filter(() => now.use).map(([name, words]) => {
     const card = make("div", "", "glass");
     // A dash where nothing has been counted, never a made-up nought.
